@@ -23,6 +23,8 @@ class ServiceReading
                 ['href' => '/tile-roofs-in-houston-suburbs/', 'title' => 'Tile roofs in Houston suburbs', 'body' => 'Katy, Cypress, and the leak that starts under a tile that still looks fine.'],
             ],
             'residential-roofing--roof-repair' => [
+                ['href' => '/roof-repair-in-cypress/', 'title' => 'Roof repair in Cypress', 'body' => 'A boot, a flashing, or a valley. Tile on those streets does not get walked.'],
+                ['href' => '/do-roofers-replace-fascia/', 'title' => 'Do roofers replace fascia', 'body' => 'Yes, when the eave board is soft and the starter course depends on it.'],
                 ['href' => '/what-roof-repair-near-me-should-mean/', 'title' => 'What roof repair near me should mean', 'body' => 'A local crew that finds the leak, not a form that sells the address.'],
                 ['href' => '/when-a-roof-leak-is-an-emergency/', 'title' => 'When a roof leak is an emergency', 'body' => 'Water still coming in tonight is a tarp. A dry stain can wait.'],
                 ['href' => '/kickout-flashing-at-the-sidewall/', 'title' => 'Kickout flashing at the sidewall', 'body' => 'The small metal turn that keeps rain out from behind the siding.'],
@@ -30,6 +32,8 @@ class ServiceReading
                 ['href' => '/skylight-leak-that-is-the-flashing/', 'title' => 'When the skylight leak is the flashing', 'body' => 'New glass in the same hole does not fix a bad curb.'],
             ],
             'residential-roofing--roof-installation' => [
+                ['href' => '/replacing-a-roof-in-spring/', 'title' => 'Replacing a roof in Spring', 'body' => 'Tear-off and a look at the deck on the north side of Houston.'],
+                ['href' => '/what-a-tomball-roof-estimate-includes/', 'title' => 'What a Tomball roof estimate includes', 'body' => 'Tear-off, deck, flashing, permit, and dry-in. A street photo leaves those out.'],
                 ['href' => '/replacing-a-roof-in-tomball/', 'title' => 'Replacing a roof in Tomball', 'body' => 'Tear-off, a look at the deck, and a dry-in before the new shingles.'],
                 ['href' => '/what-changes-the-price-of-a-houston-roof/', 'title' => 'What changes the price of a Houston roof', 'body' => 'Pitch, layers, deck, and access move the number. A street photo does not.'],
                 ['href' => '/when-to-replace-a-roof-in-houston/', 'title' => 'When to replace a roof in Houston', 'body' => 'Pick a dry stretch. Do not open the roof the week a storm is named.'],
@@ -49,7 +53,14 @@ class ServiceReading
                 ['href' => '/tpo-seams-in-texas-heat/', 'title' => 'TPO seams in Texas heat', 'body' => 'The weld opens while the white field still looks new.'],
                 ['href' => '/parapet-coping-that-leaks/', 'title' => 'Parapet coping that leaks', 'body' => 'The stain along the outside wall starts at the cap, not in the middle of the roof.'],
             ],
+            'commercial-roofing--inspections-condition-reports' => [
+                ['href' => '/what-a-commercial-roof-inspection-includes/', 'title' => 'What a commercial roof inspection includes', 'body' => 'Seams, drains, curbs, and a core when the question is wet insulation.'],
+                ['href' => '/ponding-water-on-a-low-slope-roof/', 'title' => 'Ponding water on a low-slope roof', 'body' => 'Water still there two days later, even when the drains are open.'],
+                ['href' => '/tpo-seams-in-texas-heat/', 'title' => 'TPO seams in Texas heat', 'body' => 'The weld opens while the white field still looks new.'],
+            ],
             'commercial-roofing--roof-replacement-installation' => [
+                ['href' => '/pvc-or-tpo-on-a-houston-flat-roof/', 'title' => 'PVC or TPO on a Houston flat roof', 'body' => 'Both can look white from the lot. Grease and the size of the building decide.'],
+                ['href' => '/a-roof-wedge-for-ponding-in-houston/', 'title' => 'A roof wedge for ponding in Houston', 'body' => 'Tapered insulation moves the water. A new sheet over the same low spot does not.'],
                 ['href' => '/tpo-seams-in-texas-heat/', 'title' => 'TPO seams in Texas heat', 'body' => 'When a weld repair is enough, and when the sheet is finished.'],
                 ['href' => '/ponding-water-on-a-low-slope-roof/', 'title' => 'Ponding on a low-slope roof', 'body' => 'A new membrane over the same low spot reproduces the pond.'],
                 ['href' => '/commercial-roofing-in-humble-tx/', 'title' => 'Commercial roofing in Humble', 'body' => 'The commercial repair search we already show up for on the east side.'],

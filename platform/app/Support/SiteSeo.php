@@ -147,6 +147,8 @@ class SiteSeo
             'paying-for-a-roof-without-draining-savings' => 'Paying for a Roof Without Draining Savings | Core Four',
             'invest-92l-gulf-storm-and-your-roof' => 'Invest 92L: Check the Roof Before Friday | Core Four',
             'questions-for-a-tomball-roofing-contractor' => 'Tomball Roofing Contractor Questions | Core Four',
+            'what-a-commercial-roof-inspection-includes' => 'Commercial Roof Inspection in Houston | Core Four',
+            'hail-damage-roof-repair-north-of-houston' => 'Hail Damage Roof Repair North of Houston | Core Four',
             'what-changes-the-price-of-a-houston-roof' => 'What Changes a Houston Roof Price | Core Four',
             'a-leak-in-one-apartment' => 'Apartment Roof Leak Over One Unit | Core Four',
             'kickout-flashing-at-the-sidewall' => 'Kickout Flashing at the Sidewall | Core Four',
