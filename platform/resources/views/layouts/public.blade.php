@@ -18,9 +18,7 @@
         @endif
     </script>
     <!-- Google tag (gtag.js) -->
-    @if((string) config('services.turnstile.site_key') !== '')
-        <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
-    @endif
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-FNPBYXRVPE"></script>
     <script>
         window.dataLayer = window.dataLayer || [];

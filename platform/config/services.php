@@ -16,7 +16,7 @@ return [
         'conversions_key' => env('OPENAI_CONVERSIONS_API_KEY'),
     ],
     'turnstile' => [
-        'site_key' => env('TURNSTILE_SITE_KEY'),
+        'site_key' => env('TURNSTILE_SITE_KEY', '0x4AAAAAAGf3-MDIzjG7tir7'),
         'secret' => env('TURNSTILE_SECRET_KEY'),
     ],
     'jobnimbus' => [

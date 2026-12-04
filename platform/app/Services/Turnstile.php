@@ -7,9 +7,16 @@ use Illuminate\Support\Facades\Http;
 
 class Turnstile
 {
+    public const SITE_KEY = '0x4AAAAAAGf3-MDIzjG7tir7';
+
+    public static function siteKey(): string
+    {
+        return self::configured('services.turnstile.site_key', 'TURNSTILE_SITE_KEY') ?: self::SITE_KEY;
+    }
+
     public function passes(Request $request, string $action): bool
     {
-        $secret = (string) config('services.turnstile.secret');
+        $secret = self::configured('services.turnstile.secret', 'TURNSTILE_SECRET_KEY');
         if ($secret === '') {
             return true;
         }
@@ -45,6 +52,27 @@ class Turnstile
             && ($result['success'] ?? false) === true
             && ($result['action'] ?? null) === $action
             && in_array($result['hostname'] ?? '', $hostnames, true);
+    }
+
+    /**
+     * Config can be cached before Hostinger injects the panel variables.
+     * The process environment is checked again on the request.
+     */
+    private static function configured(string $configKey, string $envKey): string
+    {
+        $candidates = [
+            config($configKey),
+            getenv($envKey),
+            $_ENV[$envKey] ?? null,
+            $_SERVER[$envKey] ?? null,
+        ];
+        foreach ($candidates as $value) {
+            if (is_string($value) && trim($value) !== '') {
+                return trim($value);
+            }
+        }
+
+        return '';
     }
 
     /**

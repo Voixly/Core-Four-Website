@@ -100,6 +100,7 @@ function envForPhp() {
       }
     }
   }
+  if (!env.TURNSTILE_SITE_KEY) env.TURNSTILE_SITE_KEY = '0x4AAAAAAGf3-MDIzjG7tir7';
   if (!env.DB_CONNECTION) env.DB_CONNECTION = 'mysql';
   if (!env.DB_HOST || env.DB_HOST === '127.0.0.1') env.DB_HOST = 'localhost';
   if (!env.DB_PORT) env.DB_PORT = '3306';
@@ -147,7 +148,13 @@ function formatEnvLine(key, value) {
 }
 
 function writeMissingEnv(env) {
-  const file = path.join(appRoot, '.env');
+  for (const file of [path.join(appRoot, '.env'), path.join(appRoot, '.env.production')]) {
+    if (file.endsWith('.env.production') && !fs.existsSync(file)) continue;
+    writeMissingEnvFile(file, env);
+  }
+}
+
+function writeMissingEnvFile(file, env) {
   const wanted = Object.keys(parseEnvFile(path.join(appRoot, '.env.example')));
   const current = parseEnvFile(file);
   let text = '';
@@ -174,7 +181,7 @@ function writeMissingEnv(env) {
   if (!changed) return;
   try {
     fs.writeFileSync(file, text);
-    console.log('Copied Hostinger environment values into platform/.env');
+    console.log(`Copied Hostinger environment values into ${path.basename(file)}`);
   } catch (error) {
     console.error(`Could not update platform/.env: ${error.message}`);
   }
