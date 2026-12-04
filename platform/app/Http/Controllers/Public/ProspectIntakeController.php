@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Public;
 
 use App\Http\Controllers\Controller;
 use App\Services\LeadService;
+use App\Services\Turnstile;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\View\View;
@@ -15,8 +16,14 @@ class ProspectIntakeController extends Controller
         return view('public.prospects');
     }
 
-    public function store(Request $request, LeadService $leads): View
+    public function store(Request $request, LeadService $leads, Turnstile $turnstile): View
     {
+        if (! $turnstile->passes($request, 'prospect')) {
+            return view('public.prospects')->withErrors([
+                'cf-turnstile-response' => 'Confirm you are a person, then send the form again.',
+            ]);
+        }
+
         $validator = Validator::make($request->all(), [
             'name' => ['required', 'string', 'max:120'],
             'email' => ['required', 'email', 'max:190'],

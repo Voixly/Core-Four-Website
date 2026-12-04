@@ -52,6 +52,7 @@
                     <textarea name="comment" placeholder="Optional — especially if something felt off.">{{ old('comment') }}</textarea>
                 </label>
             </div>
+            @include('partials.turnstile', ['action' => 'review'])
             <button class="btn" type="submit">Submit private rating <i class="fas fa-arrow-right"></i></button>
             <p class="review-fine">4–5 stars: we’ll invite you to share that on Google or Yelp. 1–3 stars: a manager calls you. We never post a review for you.</p>
         </form>

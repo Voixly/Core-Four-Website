@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Public;
 use App\Http\Controllers\Controller;
 use App\Models\Review;
 use App\Services\ReviewService;
+use App\Services\Turnstile;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -28,8 +29,14 @@ class ReviewController extends Controller
         return view('public.reviews.form', compact('review'));
     }
 
-    public function store(Request $request, ReviewService $reviews, ?string $token = null): RedirectResponse
+    public function store(Request $request, ReviewService $reviews, Turnstile $turnstile, ?string $token = null): RedirectResponse
     {
+        if (! $turnstile->passes($request, 'review')) {
+            return back()->withInput()->withErrors([
+                'cf-turnstile-response' => 'Confirm you are a person, then send the form again.',
+            ]);
+        }
+
         $data = $request->validate([
             'stars' => ['required', 'integer', 'min:1', 'max:5'],
             'name' => ['nullable', 'string', 'max:120'],

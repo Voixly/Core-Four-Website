@@ -16,6 +16,7 @@
         <input name="zip" value="{{ old('zip') }}" autocomplete="postal-code">
     </label>
     <input type="hidden" name="type" value="{{ $guide->audience === 'commercial' ? 'commercial' : 'residential' }}">
+    @include('partials.turnstile', ['action' => 'guide'])
     <button class="btn" type="submit">{{ $guide->ctaLabel() }} <i class="fas fa-arrow-right"></i></button>
     <p class="form-note">We email the PDF and start the matching 12-month sequence. Unsubscribe anytime.</p>
 </form>

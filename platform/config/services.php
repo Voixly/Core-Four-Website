@@ -15,6 +15,10 @@ return [
         'pixel_id' => env('OPENAI_PIXEL_ID', 'YBTSntYAJvAaEKGCCSpymM'),
         'conversions_key' => env('OPENAI_CONVERSIONS_API_KEY'),
     ],
+    'turnstile' => [
+        'site_key' => env('TURNSTILE_SITE_KEY'),
+        'secret' => env('TURNSTILE_SECRET_KEY'),
+    ],
     'jobnimbus' => [
         'key' => env('JOBNIMBUS_API_KEY'),
         'actor' => env('JOBNIMBUS_ACTOR', 'bmedina@corefourroofing.com'),

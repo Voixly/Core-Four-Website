@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Guide;
 use App\Services\LeadService;
 use App\Services\OpenAiConversions;
+use App\Services\Turnstile;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\StreamedResponse;
@@ -20,8 +21,12 @@ class LeadFormController extends Controller
         'Office',
     ];
 
-    public function store(Request $request, LeadService $leads, OpenAiConversions $openai): RedirectResponse
+    public function store(Request $request, LeadService $leads, OpenAiConversions $openai, Turnstile $turnstile): RedirectResponse
     {
+        if (! $turnstile->passes($request, 'lead')) {
+            return $this->turnstileFailed();
+        }
+
         if ($request->filled('website')) {
             return redirect()->route('thanks');
         }
@@ -64,8 +69,12 @@ class LeadFormController extends Controller
         ]);
     }
 
-    public function hiring(Request $request, LeadService $leads): RedirectResponse
+    public function hiring(Request $request, LeadService $leads, Turnstile $turnstile): RedirectResponse
     {
+        if (! $turnstile->passes($request, 'hiring')) {
+            return $this->turnstileFailed();
+        }
+
         if ($request->filled('website')) {
             return redirect()->route('careers.thanks');
         }
@@ -97,8 +106,12 @@ class LeadFormController extends Controller
         return redirect()->route('careers.thanks');
     }
 
-    public function download(Request $request, string $slug, LeadService $leads, OpenAiConversions $openai)
+    public function download(Request $request, string $slug, LeadService $leads, OpenAiConversions $openai, Turnstile $turnstile)
     {
+        if (! $turnstile->passes($request, 'guide')) {
+            return $this->turnstileFailed();
+        }
+
         $guide = Guide::query()->where('slug', $slug)->where('is_active', true)->firstOrFail();
 
         $data = $request->validate([
@@ -141,6 +154,13 @@ class LeadFormController extends Controller
         $guide = Guide::query()->where('slug', $slug)->where('is_active', true)->firstOrFail();
 
         return $this->guideFile($guide);
+    }
+
+    private function turnstileFailed(): RedirectResponse
+    {
+        return back()->withInput()->withErrors([
+            'cf-turnstile-response' => 'Confirm you are a person, then send the form again.',
+        ]);
     }
 
     private function ensureGuideFile(Guide $guide): void

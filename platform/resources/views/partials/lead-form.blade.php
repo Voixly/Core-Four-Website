@@ -70,5 +70,6 @@
     <label>Comments
         <textarea name="message" maxlength="600" placeholder="Please let us know what's on your mind. Have a question for us? Ask away.">{{ old('message') }}</textarea>
     </label>
+    @include('partials.turnstile', ['action' => 'lead'])
     <button class="btn" type="submit">{{ $cta ?? 'Submit' }} <i class="fas fa-arrow-right"></i></button>
 </form>

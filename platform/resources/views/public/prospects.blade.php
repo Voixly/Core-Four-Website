@@ -43,6 +43,7 @@
                 <label>Note
                     <textarea name="notes" rows="4">{{ old('notes') }}</textarea>
                 </label>
+                @include('partials.turnstile', ['action' => 'prospect'])
                 <button class="btn" type="submit">Add prospect</button>
             </form>
         </div>

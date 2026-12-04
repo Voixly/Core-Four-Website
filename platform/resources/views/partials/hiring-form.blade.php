@@ -47,5 +47,6 @@
     <label>Experience
         <textarea name="message" maxlength="2000" placeholder="Years on a roof, licenses, and the kind of work you want.">{{ old('message') }}</textarea>
     </label>
+    @include('partials.turnstile', ['action' => 'hiring'])
     <button class="btn" type="submit">Send application <i class="fas fa-arrow-right"></i></button>
 </form>
