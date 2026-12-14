@@ -23,6 +23,7 @@ class ServiceReading
                 ['href' => '/tile-roofs-in-houston-suburbs/', 'title' => 'Tile roofs in Houston suburbs', 'body' => 'Katy, Cypress, and the leak that starts under a tile that still looks fine.'],
             ],
             'residential-roofing--roof-repair' => [
+                ['href' => '/golf-ball-hail-from-katy-to-tomball/', 'title' => 'Golf ball hail from Katy to Tomball', 'body' => 'The December 13 sizes, and what Cypress and Conroe were actually warned for.'],
                 ['href' => '/roof-repair-in-cypress/', 'title' => 'Roof repair in Cypress', 'body' => 'A boot, a flashing, or a valley. Tile on those streets does not get walked.'],
                 ['href' => '/do-roofers-replace-fascia/', 'title' => 'Do roofers replace fascia', 'body' => 'Yes, when the eave board is soft and the starter course depends on it.'],
                 ['href' => '/what-roof-repair-near-me-should-mean/', 'title' => 'What roof repair near me should mean', 'body' => 'A local crew that finds the leak, not a form that sells the address.'],
