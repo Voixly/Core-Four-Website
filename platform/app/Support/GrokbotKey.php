@@ -4,6 +4,12 @@ namespace App\Support;
 
 class GrokbotKey
 {
+    /**
+     * SHA-256 of the Grokbot API key. The raw key stays with Grokbot.
+     * Hostinger panel variables often never reach PHP, so this hash is the fallback.
+     */
+    public const DEFAULT_HASH = '7d472d12f8efb803b4fb159230f44eae22c8144176ee6868e0192094a4ea60ee';
+
     public static function configured(): bool
     {
         return self::expectedHash() !== '';
@@ -17,8 +23,11 @@ class GrokbotKey
         }
 
         $key = self::read('grokbot.key', 'GROKBOT_API_KEY');
+        if ($key !== '') {
+            return hash('sha256', $key);
+        }
 
-        return $key === '' ? '' : hash('sha256', $key);
+        return self::DEFAULT_HASH;
     }
 
     public static function matches(string $provided): bool

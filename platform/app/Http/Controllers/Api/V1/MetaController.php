@@ -10,10 +10,16 @@ class MetaController extends ApiController
 {
     public function health(): JsonResponse
     {
+        $fromEnv = strtolower(trim((string) config('grokbot.key_hash'))) !== ''
+            || trim((string) config('grokbot.key')) !== ''
+            || trim((string) getenv('GROKBOT_API_KEY_HASH')) !== ''
+            || trim((string) getenv('GROKBOT_API_KEY')) !== '';
+
         return response()->json([
             'ok' => true,
             'service' => 'core-four-grokbot',
             'configured' => GrokbotKey::configured(),
+            'hash_from_env' => $fromEnv,
         ]);
     }
 
