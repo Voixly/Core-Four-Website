@@ -30,6 +30,10 @@ use Illuminate\Support\Facades\Route;
 Route::get('/sitemap.xml', [PageController::class, 'sitemap']);
 Route::get('/robots.txt', [PageController::class, 'robots']);
 Route::get('/llms.txt', [PageController::class, 'llms']);
+Route::permanentRedirect('/page-sitemap.xml', '/sitemap.xml');
+Route::permanentRedirect('/sitemap_index.xml', '/sitemap.xml');
+Route::permanentRedirect('/voixly-pages-sitemap-residential-landing-pages.xml', '/sitemap.xml');
+Route::permanentRedirect('/voixly-pages-sitemap-commercial-landing-pages.xml', '/sitemap.xml');
 
 Route::permanentRedirect('/home/', '/');
 Route::permanentRedirect('/home', '/');

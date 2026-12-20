@@ -8,6 +8,8 @@ class SiteSeo
 
     public const DEFAULT_DESCRIPTION = 'Roof repair and commercial roofing across Greater Houston, from our Tomball shop. Metal, tile, TPO, and storm tarping. Austin and Dallas are scheduled.';
 
+    public const CONTENT_UPDATED = '2026-12-20';
+
     public const SHARE_PATH = '/images/social-share.webp';
 
     public const SHARE_WIDTH = 1200;
@@ -147,7 +149,11 @@ class SiteSeo
             'paying-for-a-roof-without-draining-savings' => 'Paying for a Roof Without Draining Savings | Core Four',
             'invest-92l-gulf-storm-and-your-roof' => 'Invest 92L: Check the Roof Before Friday | Core Four',
             'questions-for-a-tomball-roofing-contractor' => 'Tomball Roofing Contractor Questions | Core Four',
-            'what-a-commercial-roof-inspection-includes' => 'Commercial Roof Inspection in Houston | Core Four',
+            'what-a-commercial-roof-inspection-includes' => 'What a Commercial Roof Inspection Includes | Core Four',
+            'do-roofers-replace-fascia' => 'Do Roofers Replace Fascia in Houston? | Core Four',
+            'matching-shingles-after-a-repair' => 'Why New Shingles Do Not Match | Core Four',
+            'a-roof-wedge-for-ponding-in-houston' => 'Roof Wedge for Ponding in Houston | Core Four',
+            'roof-repair-in-cypress' => 'Roof Repair in Cypress, TX | Core Four',
             'hail-damage-roof-repair-north-of-houston' => 'Hail Damage Roof Repair North of Houston | Core Four',
             'golf-ball-hail-from-katy-to-tomball' => 'Golf Ball Hail in Katy and Tomball | Core Four',
             'what-changes-the-price-of-a-houston-roof' => 'What Changes a Houston Roof Price | Core Four',
@@ -376,22 +382,49 @@ class SiteSeo
     }
 
     /**
+     * Visible H1 overlays for captured WordPress pages.
+     */
+    public static function headingForPage(string $slug): ?string
+    {
+        return match ($slug) {
+            'residential-roofing' => 'Residential roof repair and replacement in Houston',
+            'commercial-roofing' => 'Commercial roofing across Greater Houston',
+            'service-areas' => 'Roofing across Greater Houston, city by city',
+            'storm-emergency' => '24/7 emergency roof repair in Greater Houston',
+            'financing' => 'Roof financing for Greater Houston homes and buildings',
+            'insurance-claims' => 'Roof insurance claim help in Greater Houston',
+            'residential-roofing--asphalt-shingles' => 'Asphalt shingle roofing in Greater Houston',
+            'residential-roofing--metal-roofs' => 'Metal roof replacement in Houston',
+            'residential-roofing--synthetic-roofs' => 'F-Wave synthetic roofing in Greater Houston',
+            'residential-roofing--stone-coated-steel' => 'Stone-coated steel roofing in Greater Houston',
+            'residential-roofing--roof-repair' => 'Residential roof repair and leak detection in Houston',
+            'residential-roofing--roof-installation' => 'Residential roof replacement in Greater Houston',
+            'residential-roofing--roof-inspections' => 'Residential roof inspections in Greater Houston',
+            'commercial-roofing--roof-replacement-installation' => 'Commercial roof replacement in Greater Houston',
+            'commercial-roofing--repair-preventative-maintenance' => 'Commercial roof repair in Greater Houston',
+            'commercial-roofing--inspections-condition-reports' => 'Commercial roof inspections in Greater Houston',
+            'commercial-roofing--coatings-restoration' => 'Commercial roof coatings in Greater Houston',
+            default => null,
+        };
+    }
+
+    /**
      * @return array<string, array{title: string, description: string}>
      */
     public static function pages(): array
     {
         return [
             'residential-roofing' => [
-                'title' => 'Residential Roofing in Texas | Core Four Roofing',
-                'description' => 'Roof repair and replacement for Texas homes. Shingles, metal, stone-coated steel, and synthetic across Houston, Dallas, and Austin.',
+                'title' => 'Residential Roofing in Houston | Core Four Roofing',
+                'description' => 'Roof repair and replacement for Greater Houston homes. Shingles, metal, tile, and stone-coated steel from our Tomball shop.',
             ],
             'commercial-roofing' => [
-                'title' => 'Commercial Roofing in Texas | Core Four Roofing',
-                'description' => 'TPO, metal, coatings, and maintenance for Texas buildings. Replacement and inspections with crews that work around your hours.',
+                'title' => 'Commercial Roofing in Houston | Core Four Roofing',
+                'description' => 'TPO, metal, coatings, and inspections for Greater Houston buildings. Crews work around tenants. The shop is in Tomball.',
             ],
             'service-areas' => [
-                'title' => 'Roofing Service Areas in Texas | Core Four Roofing',
-                'description' => 'Core Four roofs homes and buildings from Tomball across Houston, Dallas, and Austin. See the cities we cover and request an inspection.',
+                'title' => 'Greater Houston Roofing Service Areas | Core Four',
+                'description' => 'Core Four roofs homes and buildings across Greater Houston from Tomball. Austin and Dallas jobs are scheduled. See the cities we cover.',
             ],
             'about-core-four-roofing' => [
                 'title' => 'About Core Four Roofing | Texas Roofing Crew',
@@ -402,63 +435,63 @@ class SiteSeo
                 'description' => 'Request a free roof inspection. Tomball office, (281) 541-0027. Commercial bids and residential storm assessments within 24 hours.',
             ],
             'storm-emergency' => [
-                'title' => '24/7 Emergency Roof Repair in Texas | Core Four',
-                'description' => 'Storm damage? Same-day tarping, photo inspections, and insurance help for homes and buildings in Houston, Dallas, and Austin.',
+                'title' => '24/7 Emergency Roof Repair in Houston | Core Four',
+                'description' => 'Storm damage in Greater Houston? Same-day tarping, photo inspections, and insurance help from our Tomball shop.',
             ],
             'financing' => [
-                'title' => 'Roof Financing in Texas | Core Four Roofing',
+                'title' => 'Roof Financing in Houston | Core Four Roofing',
                 'description' => 'Flexible monthly payments for a new roof. Apply with Core Four’s lending partners without draining savings or operating capital.',
             ],
             'insurance-claims' => [
-                'title' => 'Roof Insurance Claims in Texas | Core Four Roofing',
-                'description' => 'Hail or wind damage? We document the roof, meet the adjuster, and fight for a full, code-compliant replacement — not a patch.',
+                'title' => 'Roof Insurance Claims in Houston | Core Four',
+                'description' => 'Hail or wind damage in Greater Houston? We document the roof, meet the adjuster, and fight for a full, code-compliant replacement.',
             ],
             'blog' => [
                 'title' => 'Roofing Advice from Core Four | Texas Roofing Blog',
                 'description' => 'Notes from the Core Four crew on Texas weather, commercial drainage, and keeping a tight roof over a home or building.',
             ],
             'residential-roofing--asphalt-shingles' => [
-                'title' => 'Asphalt Shingle Roofing in Texas | Core Four',
-                'description' => 'Architectural asphalt shingles built for Texas hail and heat, installed by Core Four with manufacturer warranties.',
+                'title' => 'Asphalt Shingle Roofing in Houston | Core Four',
+                'description' => 'Architectural asphalt shingles built for Houston hail and heat, installed by Core Four with manufacturer warranties.',
             ],
             'residential-roofing--metal-roofs' => [
                 'title' => 'Metal Roof Replacement in Houston | Core Four',
                 'description' => 'Standing-seam metal roofs for Houston houses. Hidden fasteners, a solid deck, and porch screw-down kept off the main roof.',
             ],
             'residential-roofing--synthetic-roofs' => [
-                'title' => 'F-Wave Synthetic Roofing in Texas | Core Four',
-                'description' => 'Granule-free F-Wave synthetic shingles that look like slate or shake and stand up to Texas hail without the weight.',
+                'title' => 'F-Wave Synthetic Roofing in Houston | Core Four',
+                'description' => 'Granule-free F-Wave synthetic shingles that look like slate or shake and stand up to Houston hail without the weight.',
             ],
             'residential-roofing--stone-coated-steel' => [
-                'title' => 'Stone-Coated Steel Roofing in Texas | Core Four',
+                'title' => 'Stone-Coated Steel Roofing in Houston | Core Four',
                 'description' => 'Steel roofs with the look of tile, shake, or shingles — no cracking, splitting, or fading in Houston heat and hail.',
             ],
             'residential-roofing--roof-repair' => [
-                'title' => 'Residential Roof Repair in Texas | Core Four',
-                'description' => 'Leak detection and storm repairs for Texas homes. Stop water now and keep a small leak from becoming a tear-off.',
+                'title' => 'Residential Roof Repair in Houston | Core Four',
+                'description' => 'Leak detection and storm repairs for Greater Houston homes. Stop water now and keep a small leak from becoming a tear-off.',
             ],
             'residential-roofing--roof-installation' => [
-                'title' => 'Residential Roof Replacement in Texas | Core Four',
-                'description' => 'Full tear-off and replacement for Texas homes. Premium materials, one-to-three day installs, lifetime workmanship.',
+                'title' => 'Roof Replacement in Houston | Core Four Roofing',
+                'description' => 'Full tear-off and replacement for Greater Houston homes. Premium materials, one-to-three day installs, lifetime workmanship.',
             ],
             'residential-roofing--roof-inspections' => [
-                'title' => 'Residential Roof Inspections in Texas | Core Four',
-                'description' => 'Photo-documented roof inspections for homeowners and buyers across Houston, Dallas, and Austin. Know the deck before you buy or replace.',
+                'title' => 'Residential Roof Inspections in Houston | Core Four',
+                'description' => 'Photo-documented roof inspections for Greater Houston homeowners and buyers. Know the deck before you buy or replace.',
             ],
             'commercial-roofing--roof-replacement-installation' => [
-                'title' => 'Commercial Roof Replacement in Texas | Core Four',
+                'title' => 'Commercial Roof Replacement in Houston | Core Four',
                 'description' => 'Full-scale commercial replacements and new installs — TPO, metal, and low-slope — without shutting the building down.',
             ],
             'commercial-roofing--repair-preventative-maintenance' => [
-                'title' => 'Commercial Roof Repair in Texas | Core Four',
-                'description' => 'Rapid leak repair and preventative maintenance for flat and low-slope roofs in Houston, Dallas, and Austin.',
+                'title' => 'Commercial Roof Repair in Houston | Core Four',
+                'description' => 'Rapid leak repair and preventative maintenance for flat and low-slope roofs across Greater Houston.',
             ],
             'commercial-roofing--inspections-condition-reports' => [
-                'title' => 'Commercial Roof Inspections in Texas | Core Four',
-                'description' => 'Photo-documented condition reports for property managers, investors, and owners buying or selling a building.',
+                'title' => 'Commercial Roof Inspection in Houston | Core Four',
+                'description' => 'Photo-documented commercial roof inspections and condition reports for Greater Houston property managers and owners.',
             ],
             'commercial-roofing--coatings-restoration' => [
-                'title' => 'Commercial Roof Coatings in Texas | Core Four',
+                'title' => 'Commercial Roof Coatings in Houston | Core Four',
                 'description' => 'Silicone and elastomeric coatings that waterproof a commercial roof and cut energy bills without a full tear-off.',
             ],
         ];
@@ -500,6 +533,11 @@ class SiteSeo
                     ],
                     'areaServed' => [
                         ['@type' => 'City', 'name' => 'Houston'],
+                        ['@type' => 'City', 'name' => 'Tomball'],
+                        ['@type' => 'City', 'name' => 'Cypress'],
+                        ['@type' => 'City', 'name' => 'Katy'],
+                        ['@type' => 'City', 'name' => 'Humble'],
+                        ['@type' => 'City', 'name' => 'The Woodlands'],
                         ['@type' => 'City', 'name' => 'Austin'],
                         ['@type' => 'City', 'name' => 'Dallas'],
                         ['@type' => 'State', 'name' => 'Texas'],

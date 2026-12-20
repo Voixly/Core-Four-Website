@@ -24,15 +24,15 @@ class CityPage
 
         $title = $isHub
             ? ($isRes
-                ? 'Residential Roofing Across Texas | Core Four Roofing'
-                : 'Commercial Roofing Across Texas | Core Four Roofing')
+                ? 'Residential Roofing Across Greater Houston | Core Four'
+                : 'Commercial Roofing Across Greater Houston | Core Four')
             : ($isRes
                 ? static::residentialTitle($name, $profile)
                 : 'Commercial Roofing in '.$name.', TX | Core Four Roofing');
 
         $description = static::description($city, $profile, $isRes, $isHub);
         $h1 = $isHub
-            ? ($isRes ? 'Residential roofing across Texas' : 'Commercial roofing across Texas')
+            ? ($isRes ? 'Residential roofing across Greater Houston' : 'Commercial roofing across Greater Houston')
             : ($isRes
                 ? 'Roof repair and replacement in '.$name.', Texas'
                 : 'Commercial roofing in '.$name.', Texas');
@@ -137,8 +137,8 @@ class CityPage
 
         if ($isHub) {
             return $isRes
-                ? 'Core Four Roofing repairs and replaces homes across Houston, Austin, and DFW from Tomball. Call '.$phone.'.'
-                : 'Commercial roof surveys, TPO, metal, and maintenance across Texas. Tomball-based crews. Call '.$phone.'.';
+                ? 'Core Four Roofing repairs and replaces homes across Greater Houston from Tomball. Austin and Dallas are scheduled. Call '.$phone.'.'
+                : 'Commercial roof surveys, TPO, metal, and maintenance across Greater Houston. Tomball shop. Call '.$phone.'.';
         }
 
         if ($city->slug === 'tomball' && $isRes) {
@@ -146,11 +146,27 @@ class CityPage
         }
 
         if ($city->slug === 'tomball') {
-            return 'Commercial roofing in Tomball, TX, from our Highway 249 shop. TPO, metal, and leak surveys for buildings along 249. Call '.$phone.'.';
+            return 'Commercial roofing and inspections in Tomball, TX, from our Highway 249 shop. TPO, metal, and leak surveys along 249. Call '.$phone.'.';
         }
 
         if ($city->slug === 'humble' && ! $isRes) {
             return 'Commercial roof repair in Humble, TX. TPO and metal surveys along US-59 and FM 1960, about 35 minutes from Tomball. Call '.$phone.'.';
+        }
+
+        if ($city->slug === 'houston' && $isRes) {
+            return 'Roof repair and replacement in Houston, TX. Tile, metal, and storm work in Champions and northwest Houston, from our Tomball shop. Call '.$phone.'.';
+        }
+
+        if ($city->slug === 'houston') {
+            return 'Commercial roofing in Houston, TX. TPO, metal, and tenant-friendly surveys. Northwest Houston is 15–30 minutes from the Tomball shop. Call '.$phone.'.';
+        }
+
+        if ($city->slug === 'cypress' && $isRes) {
+            return 'Roof repair in Cypress, TX. Tile, shingles, and storm damage in Bridgeland and nearby streets. Tile is checked without walking the field. Call '.$phone.'.';
+        }
+
+        if ($city->slug === 'katy' && $isRes) {
+            return 'Tile and shingle roof repair in Katy, TX. Cinco Ranch and nearby streets, with tile walked only on the courses that can take it. Call '.$phone.'.';
         }
 
         if ($isRes) {

@@ -674,6 +674,43 @@ class PageLayout
         $page['title'] = $seo['title'];
         $page['description'] = $seo['description'];
 
+        $heading = SiteSeo::headingForPage($slug);
+        $previous = is_string($page['h1'] ?? null) ? $page['h1'] : '';
+        if ($heading) {
+            $page['h1'] = $heading;
+            if ($previous !== '' && $previous !== $heading) {
+                $page = self::replaceText($page, $previous, $heading);
+                $page = self::replaceText($page, htmlspecialchars($previous, ENT_QUOTES | ENT_HTML5, 'UTF-8'), htmlspecialchars($heading, ENT_QUOTES | ENT_HTML5, 'UTF-8'));
+                $broken = preg_replace('/,\s+/', ',<br> ', $previous);
+                if (is_string($broken) && $broken !== $previous) {
+                    $page = self::replaceText($page, $broken, $heading);
+                }
+            }
+        }
+
+        if ($slug === 'commercial-roofing') {
+            $page = self::replaceText(
+                $page,
+                'Core Four Roofing operates dedicated branches across the state to provide rapid response and localized expertise.',
+                'Core Four Roofing works Greater Houston from the Tomball shop on Highway 249. Austin and Dallas jobs are scheduled from there.'
+            );
+            $page = self::replaceText($page, 'Proudly Serving Texas Commercial Properties', 'Commercial roofing across Greater Houston');
+            $page = self::replaceText($page, 'Austin, Dallas, Houston', 'Houston metro daily. Austin and Dallas scheduled.');
+        }
+
         return $page;
+    }
+
+    protected static function replaceText(mixed $value, string $from, string $to): mixed
+    {
+        if (is_string($value)) {
+            return str_replace($from, $to, $value);
+        }
+
+        if (is_array($value)) {
+            return array_map(fn ($item) => self::replaceText($item, $from, $to), $value);
+        }
+
+        return $value;
     }
 }

@@ -19,7 +19,15 @@ class PageController extends Controller
     public function home(): View
     {
         $resCities = City::query()->where('type', 'residential')->where('metro', 'Houston')->orderBy('name')->get();
-        $commCities = City::query()->where('type', 'commercial')->where('metro', 'Houston')->orderBy('name')->limit(12)->get();
+        $priority = ['tomball', 'houston', 'cypress', 'katy', 'humble', 'the-woodlands', 'spring', 'conroe', 'league-city', 'pearland', 'sugar-land', 'baytown'];
+        $commCities = City::query()->where('type', 'commercial')->where('metro', 'Houston')->get()
+            ->sortBy(function (City $city) use ($priority) {
+                $rank = array_search($city->slug, $priority, true);
+
+                return sprintf('%02d-%s', $rank === false ? 99 : $rank, $city->name);
+            })
+            ->take(12)
+            ->values();
 
         return view('public.home', compact('resCities', 'commCities'));
     }
@@ -174,7 +182,7 @@ TXT;
     {
         $lines = [
             '# Core Four Roofing',
-            '> Tomball, Texas roofing contractor. Residential asphalt, metal, stone-coated steel, synthetic, tile, and slate. Commercial TPO, metal, coatings, repair, and inspections. Storm tarping and insurance documentation.',
+            '> Greater Houston roofing contractor with the shop in Tomball, Texas. Residential asphalt, metal, stone-coated steel, synthetic, tile, and slate. Commercial TPO, metal, coatings, repair, and inspections. Storm tarping and insurance documentation. Austin and Dallas jobs are scheduled.',
             '',
             '- Office: 22955 State Highway 249 Suite 26, Tomball, TX 77375',
             '- Phone: '.config('app.office_phone'),

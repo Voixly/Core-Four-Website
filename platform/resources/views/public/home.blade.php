@@ -54,7 +54,7 @@
                 <div class="solution-card solution-card--green">
                     <span class="pill pill--white">Commercial</span>
                     <h3>Protecting Your Assets</h3>
-                    <p>From TPO to EPDM and Metal, we provide durable, energy-efficient commercial roofing systems designed to last decades. <a href="{{ url('/commercial-roofing/') }}">Commercial roofing</a></p>
+                    <p>From TPO to EPDM and Metal, we provide durable, energy-efficient commercial roofing systems designed to last decades. <a href="{{ url('/commercial-roofing/') }}">Commercial roofing</a> · <a href="{{ url('/commercial-roofing/inspections-condition-reports/') }}">Roof inspections</a></p>
                     <img src="/images/commercial-card.webp" alt="Commercial roofing project by Core Four Roofing">
                 </div>
                 @include('partials.before-after', [
@@ -67,8 +67,8 @@
             <div class="solutions-col">
                 <div class="solution-card solution-card--white">
                     <span class="pill pill--green">Residential</span>
-                    <h3>We Know Texas Roofs</h3>
-                    <p>Premium asphalt shingles and architectural metal roofs to boost curb appeal and weather protection. <a href="{{ url('/residential-roofing/') }}">Residential roofing</a></p>
+                    <h3>We Know Greater Houston Roofs</h3>
+                    <p>Premium asphalt shingles, tile repair, and architectural metal roofs to boost curb appeal and weather protection. <a href="{{ url('/residential-roofing/') }}">Residential roofing</a> · <a href="{{ url('/residential-roofing/tile-roofs/') }}">Tile roofs</a></p>
                     <div class="solution-media">
                         <img src="/images/residential-card.webp" alt="Residential roofing project by Core Four Roofing">
                     </div>
