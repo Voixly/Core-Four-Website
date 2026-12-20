@@ -322,6 +322,7 @@
                     <div><span>Impressions</span><strong>10,437 <small>↑ 15%</small></strong></div>
                     <div><span>Brand query clicks</span><strong>17 <small>↓ 50%</small></strong></div>
                     <div><span>Image search</span><strong>0 clicks <small>380 impressions</small></strong></div>
+                    <div><span>Generative AI</span><strong>3 clicks <small>455 impressions</small></strong></div>
                     <div><span>Prior window clicks</span><strong>62 <small>Oct 19 – Nov 14</small></strong></div>
                 </div>
             </div>
@@ -330,6 +331,46 @@
                 <p class="perf-sub">Clicks by country · Nov 15 – Dec 18 · 47 clicks</p>
                 <div class="perf-chart"><canvas id="deviceChart"></canvas></div>
             </div>
+        </div>
+        <div class="perf-split">
+            <div class="panel">
+                <h3>Generative AI features</h3>
+                <p class="perf-sub">Nov 15 – Dec 18 · AI Overviews and AI Mode · Source: Search Console</p>
+                <div class="perf-chart"><canvas id="genaiChart"></canvas></div>
+            </div>
+            <div class="panel">
+                <h3>Generative AI snapshot</h3>
+                <p class="perf-sub">Already counted in the 47 clicks and 10,437 impressions above</p>
+                <div class="perf-metrics">
+                    <div><span>Impressions</span><strong>455 <small>↑ 53% vs 297</small></strong></div>
+                    <div><span>Clicks</span><strong>3 <small>↓ 50% vs 6</small></strong></div>
+                    <div><span>CTR</span><strong>0.66% <small>prior window 2.02%</small></strong></div>
+                    <div><span>Desktop / mobile / tablet</span><strong>326 / 126 / 3</strong></div>
+                    <div><span>United States</span><strong>2 clicks <small>428 impressions</small></strong></div>
+                    <div><span>Multimodal generative AI</span><strong>1 click <small>28 impressions</small></strong></div>
+                </div>
+            </div>
+        </div>
+        <div class="perf-callout">
+            <strong>Generative AI:</strong>
+            Search Console’s generative AI report covers AI Overviews and AI Mode together. From Nov 15 to Dec 18 those features showed Core Four 455 times and sent 3 clicks. That is about 4% of search impressions and 3 of the 47 clicks. The prior window, Oct 19 – Nov 14, had 297 generative AI impressions and 6 clicks. Google does not break this report out by query or average position. Discover generative AI had no impressions. The three web clicks landed on the homepage, the Tomball residential page, and the golf-ball hail post.
+        </div>
+        <div class="panel">
+            <h3>Pages shown in generative AI features</h3>
+            <p class="perf-sub">Highest impression pages · Nov 15 – Dec 18 · page totals can differ from the property total</p>
+            <table>
+                <tr><th>Page</th><th>Clicks</th><th>Impressions</th></tr>
+                <tr><td>/</td><td>1</td><td>181</td></tr>
+                <tr><td>/a-roof-wedge-for-ponding-in-houston/</td><td>0</td><td>57</td></tr>
+                <tr><td>/matching-shingles-after-a-repair/</td><td>0</td><td>31</td></tr>
+                <tr><td>/residential-roofing/roof-inspections/</td><td>0</td><td>29</td></tr>
+                <tr><td>/storm-emergency/</td><td>0</td><td>29</td></tr>
+                <tr><td>/starter-shingles-and-wind/</td><td>0</td><td>20</td></tr>
+                <tr><td>/about-core-four-roofing/</td><td>0</td><td>17</td></tr>
+                <tr><td>/a-sagging-ridge-on-the-house/</td><td>0</td><td>16</td></tr>
+                <tr><td>/residential-roofing-in-tomball-tx/</td><td>1</td><td>14</td></tr>
+                <tr><td>/golf-ball-hail-from-katy-to-tomball/</td><td>1</td><td>2</td></tr>
+            </table>
         </div>
     </section>
 
@@ -602,6 +643,15 @@ document.querySelectorAll('[data-gsc]').forEach((btn) => {
     btn.classList.add('active');
     renderGsc(btn.dataset.gsc);
   });
+});
+
+new Chart(document.getElementById('genaiChart'), {
+  type: 'line',
+  data: {
+    labels: data.genai.map((d) => d.d),
+    datasets: [{ label: 'Generative AI impressions', data: data.genai.map((d) => d.i), borderColor: brand, backgroundColor: 'rgba(191,232,102,0.25)', fill: true, tension: 0.3, pointRadius: 2.5, borderWidth: 2.5 }]
+  },
+  options: lineOpts('Impressions')
 });
 
 new Chart(document.getElementById('deviceChart'), {

@@ -237,6 +237,7 @@
                             <tr><td>Clicks</td><td class="val">47 · −24%</td></tr>
                             <tr><td>Impressions</td><td class="val">10,437 · +15%</td></tr>
                             <tr><td>Image search</td><td class="val">0 clicks · 380 impressions</td></tr>
+                            <tr><td>Generative AI</td><td class="val">3 clicks · 455 impressions</td></tr>
                             <tr><td>United States clicks</td><td class="val">40 of 47</td></tr>
                             <tr><td>Prior window clicks</td><td class="val">62 · Oct 19 – Nov 14</td></tr>
                         </table>
@@ -258,6 +259,20 @@
                     </div>
                 </td>
             </tr>
+        </table>
+        <div class="box" style="margin-top:8px">
+            <h3>Generative AI features · AI Overviews and AI Mode</h3>
+            <p>From Nov 15 to Dec 18, Search generative AI features showed Core Four <strong>455 times</strong> and sent <strong>3 clicks</strong>, a <strong>0.66%</strong> CTR. That is up from 297 impressions and down from 6 clicks in Oct 19 – Nov 14. These figures are already inside the 47 clicks and 10,437 impressions above. Desktop had 326 impressions and 2 clicks. Mobile had 126 impressions and 1 click. Tablet had 3 impressions. The United States had 428 impressions and 2 clicks. Multimodal generative AI added 1 click and 28 impressions. Discover generative AI had none. Google does not report queries or average position here. The three web clicks landed on the homepage, the Tomball residential page, and the golf-ball hail post.</p>
+        </div>
+        <table class="data" style="margin-top:8px">
+            <tr><th>Generative AI page</th><th class="num">Clicks</th><th class="num">Impressions</th></tr>
+            <tr><td>/</td><td class="num">1</td><td class="num">181</td></tr>
+            <tr><td>/a-roof-wedge-for-ponding-in-houston/</td><td class="num">0</td><td class="num">57</td></tr>
+            <tr><td>/matching-shingles-after-a-repair/</td><td class="num">0</td><td class="num">31</td></tr>
+            <tr><td>/residential-roofing/roof-inspections/</td><td class="num">0</td><td class="num">29</td></tr>
+            <tr><td>/storm-emergency/</td><td class="num">0</td><td class="num">29</td></tr>
+            <tr><td>/residential-roofing-in-tomball-tx/</td><td class="num">1</td><td class="num">14</td></tr>
+            <tr><td>/golf-ball-hail-from-katy-to-tomball/</td><td class="num">1</td><td class="num">2</td></tr>
         </table>
     </div>
 

@@ -1,0 +1,92 @@
+{
+  "property": "sc-domain:corefourroofing.com",
+  "window": "2026-11-15 to 2026-12-18",
+  "prior_window": "2026-10-19 to 2026-11-14",
+  "source": "Search Console API scope=generativeAi dataState=final",
+  "web": {
+    "clicks": 3,
+    "impressions": 455,
+    "ctr": 0.006593406593406593
+  },
+  "web_prior": {
+    "clicks": 6,
+    "impressions": 297,
+    "ctr": 0.020202020202020204
+  },
+  "webMultimodal": {
+    "clicks": 1,
+    "impressions": 28,
+    "ctr": 0.03571428571428571
+  },
+  "discover": {
+    "clicks": 0,
+    "impressions": 0,
+    "ctr": 0
+  },
+  "devices": [
+    {
+      "device": "DESKTOP",
+      "clicks": 2,
+      "impressions": 326
+    },
+    {
+      "device": "MOBILE",
+      "clicks": 1,
+      "impressions": 126
+    },
+    {
+      "device": "TABLET",
+      "clicks": 0,
+      "impressions": 3
+    }
+  ],
+  "countries": [
+    {
+      "country": "usa",
+      "clicks": 2,
+      "impressions": 428
+    },
+    {
+      "country": "egy",
+      "clicks": 1,
+      "impressions": 1
+    }
+  ],
+  "daily": [
+    {"date": "2026-11-15", "clicks": 0, "impressions": 9},
+    {"date": "2026-11-16", "clicks": 0, "impressions": 9},
+    {"date": "2026-11-17", "clicks": 0, "impressions": 9},
+    {"date": "2026-11-18", "clicks": 0, "impressions": 11},
+    {"date": "2026-11-19", "clicks": 0, "impressions": 16},
+    {"date": "2026-11-20", "clicks": 0, "impressions": 7},
+    {"date": "2026-11-21", "clicks": 0, "impressions": 12},
+    {"date": "2026-11-22", "clicks": 0, "impressions": 7},
+    {"date": "2026-11-23", "clicks": 0, "impressions": 8},
+    {"date": "2026-11-24", "clicks": 0, "impressions": 8},
+    {"date": "2026-11-25", "clicks": 0, "impressions": 8},
+    {"date": "2026-11-26", "clicks": 0, "impressions": 6},
+    {"date": "2026-11-27", "clicks": 0, "impressions": 0},
+    {"date": "2026-11-28", "clicks": 0, "impressions": 7},
+    {"date": "2026-11-29", "clicks": 0, "impressions": 6},
+    {"date": "2026-11-30", "clicks": 0, "impressions": 9},
+    {"date": "2026-12-01", "clicks": 0, "impressions": 16},
+    {"date": "2026-12-02", "clicks": 0, "impressions": 11},
+    {"date": "2026-12-03", "clicks": 0, "impressions": 11},
+    {"date": "2026-12-04", "clicks": 0, "impressions": 14},
+    {"date": "2026-12-05", "clicks": 0, "impressions": 7},
+    {"date": "2026-12-06", "clicks": 0, "impressions": 6},
+    {"date": "2026-12-07", "clicks": 0, "impressions": 21},
+    {"date": "2026-12-08", "clicks": 0, "impressions": 16},
+    {"date": "2026-12-09", "clicks": 0, "impressions": 23},
+    {"date": "2026-12-10", "clicks": 1, "impressions": 22},
+    {"date": "2026-12-11", "clicks": 0, "impressions": 21},
+    {"date": "2026-12-12", "clicks": 0, "impressions": 15},
+    {"date": "2026-12-13", "clicks": 0, "impressions": 16},
+    {"date": "2026-12-14", "clicks": 1, "impressions": 34},
+    {"date": "2026-12-15", "clicks": 0, "impressions": 30},
+    {"date": "2026-12-16", "clicks": 0, "impressions": 26},
+    {"date": "2026-12-17", "clicks": 0, "impressions": 14},
+    {"date": "2026-12-18", "clicks": 1, "impressions": 20}
+  ],
+  "note": "AI Overviews and AI Mode are combined. Query and position are not available. Page rows use byPage aggregation."
+}
