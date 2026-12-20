@@ -35,9 +35,9 @@
         <div class="perf-gains">
             <article class="perf-gain">
                 <span>Facebook post views</span>
-                <b>1,122</b>
-                <em>12 posts · 29 clicks</em>
-                <small>Last verified · Oct 19 – Nov 14 · Meta post export</small>
+                <b>3,102</b>
+                <em>16 posts · 132 clicks</em>
+                <small>Nov 15 – Dec 18 · Meta post export</small>
             </article>
             <article class="perf-gain">
                 <span>Website visitors gained</span>
@@ -60,12 +60,12 @@
         </div>
         <div class="perf-callout">
             <strong>Client takeaway:</strong>
-            Search impressions rose 15% and clicks fell 24%. The homepage still takes most of the clicks. Analytics cooled, and about 98% of sessions still came from t.co. Listing and social figures below are still the last verified windows, through Nov 13 and Nov 14.
+            Search impressions rose 15% and clicks fell 24%. The homepage still takes most of the clicks. Analytics cooled, and about 98% of sessions still came from t.co. Facebook views on the new posts rose to 3,102. Listing figures below are still the last verified window, through Nov 13.
         </div>
         <div class="perf-stories">
             <article>
                 <h3>Social discovery</h3>
-                <p><strong>1,122</strong> Facebook views and <strong>29 clicks</strong> across 12 posts. That is quieter than the 1,608 views and 58 clicks in the Sep 21 – Oct 18 window. Instagram rose to <strong>529 views</strong>.</p>
+                <p><strong>3,102</strong> Facebook views and <strong>132 clicks</strong> across 16 posts. That is up from 1,382 views and 29 clicks on the Oct 19 – Nov 14 posts in this same export. Instagram rose to <strong>676 views</strong>.</p>
             </article>
             <article>
                 <h3>Local presence</h3>
@@ -199,45 +199,45 @@
 
     <section class="perf-section" id="facebook">
         <p class="perf-kicker">Facebook &amp; Instagram · Meta</p>
-        <h2>Twelve posts, one commercial plan out in front</h2>
-        <p class="perf-lead">These Facebook and Instagram figures are still the Oct 19 – Nov 14 export. The connected Meta accounts are not the Core Four page, and no newer Core Four export was available for Nov 15 – Dec 18. From Oct 19 to Nov 14, Core Four published <strong>12 Facebook posts</strong> with <strong>1,122 views</strong>, <strong>608 reach</strong>, and <strong>29 clicks</strong>. That is below the prior window’s 1,608 views and 58 clicks. The Oct 30 post — a commercial roof treated as a long-term property asset — did the heavy lifting.</p>
+        <h2>Sixteen posts, two jobs out in front</h2>
+        <p class="perf-lead">From Nov 15 to Dec 18, Core Four published <strong>16 Facebook posts</strong> with <strong>3,102 views</strong>, <strong>1,604 viewers</strong>, and <strong>132 clicks</strong>. In this same export, the Oct 19 – Nov 14 posts now show 1,382 views, 733 viewers, and 29 clicks. Those earlier posts were first reported at 1,122 views; lifetime counts kept growing after that report. The Dec 17 Central Texas mid-rise post and the Dec 14 storm post did the heavy lifting. The last post in the export is Dec 17.</p>
         <div class="perf-compare">
-            <div><span>Post views</span><b>1,122</b><em>12 photo posts · Oct 19 – Nov 14</em></div>
-            <div><span>Reach</span><b>608</b><em>Lifetime reach on those posts</em></div>
-            <div><span>Clicks on posts</span><b>29</b><em>10 of them on the Oct 30 post</em></div>
+            <div><span>Post views</span><b>3,102</b><em>16 photo posts · Nov 15 – Dec 18</em></div>
+            <div><span>Viewers</span><b>1,604</b><em>Lifetime viewers on those posts</em></div>
+            <div><span>Clicks on posts</span><b>132</b><em>69 of them on the Dec 17 mid-rise post</em></div>
         </div>
         <div class="perf-callout">
             <strong>Why this matters:</strong>
-            The page kept a photo cadence of about every other day. The Oct 30 commercial-planning post earned 347 views. The next post, on Oct 25, earned 112.
+            The page kept a photo cadence of about every other day. The Dec 17 mid-rise post earned 1,137 views. The Dec 14 storm post earned 961. Every other post in the window stayed at 153 views or fewer.
         </div>
         <div class="perf-split">
             <div class="panel">
                 <h3>Views by post</h3>
-                <p class="perf-sub">Oct 19 – Nov 14 · Lifetime views · Source: Meta post export</p>
+                <p class="perf-sub">Nov 15 – Dec 18 · Lifetime views · Source: Meta post export</p>
                 <div class="perf-chart tall"><canvas id="fbViewsChart"></canvas></div>
             </div>
             <div class="panel">
                 <h3>Latest window snapshot</h3>
-                <p class="perf-sub">Facebook posts published Oct 19 – Nov 14</p>
+                <p class="perf-sub">Facebook posts published Nov 15 – Dec 18</p>
                 <div class="perf-metrics">
-                    <div><span>Posts published</span><strong>12</strong></div>
-                    <div><span>Post reach</span><strong>608</strong></div>
-                    <div><span>Reactions</span><strong>26</strong></div>
-                    <div><span>Comments</span><strong>3</strong></div>
-                    <div><span>Shares</span><strong>2</strong></div>
+                    <div><span>Posts published</span><strong>16</strong></div>
+                    <div><span>Post viewers</span><strong>1,604</strong></div>
+                    <div><span>Reactions</span><strong>79</strong></div>
+                    <div><span>Comments</span><strong>6</strong></div>
+                    <div><span>Shares</span><strong>10</strong></div>
                 </div>
             </div>
         </div>
         <div class="perf-split">
             <div class="panel">
                 <h3>Engagement mix</h3>
-                <p class="perf-sub">Oct 19 – Nov 14 Facebook posts</p>
+                <p class="perf-sub">Nov 15 – Dec 18 Facebook posts</p>
                 <div class="perf-metrics">
-                    <div><span>Reactions</span><strong>26</strong></div>
-                    <div><span>Comments</span><strong>3</strong></div>
-                    <div><span>Shares</span><strong>2</strong></div>
-                    <div><span>Link / photo clicks</span><strong>29</strong></div>
-                    <div><span>Prior window post views</span><strong>1,608 <small>Sep 21 – Oct 18</small></strong></div>
+                    <div><span>Reactions</span><strong>79</strong></div>
+                    <div><span>Comments</span><strong>6</strong></div>
+                    <div><span>Shares</span><strong>10</strong></div>
+                    <div><span>Link / photo clicks</span><strong>132</strong></div>
+                    <div><span>Prior window post views</span><strong>1,382 <small>Oct 19 – Nov 14, this export</small></strong></div>
                 </div>
             </div>
             <div class="panel">
@@ -256,40 +256,40 @@
                 </table>
                 <div class="perf-callout" style="margin-top:1.1rem">
                     <strong>Content win:</strong>
-                    The Oct 30 commercial-planning post is the standout — 347 views and 10 clicks. The Oct 25 repair post was next, at 112 views.
+                    The Dec 17 mid-rise post is the standout — 1,137 views and 69 clicks. The Dec 14 storm post was next, at 961 views and 26 clicks.
                 </div>
             </div>
         </div>
         <div class="perf-split">
             <div class="panel">
                 <h3>Instagram · same window</h3>
-                <p class="perf-sub">Oct 19 – Nov 14 · 12 posts · Source: Meta IG insights</p>
+                <p class="perf-sub">Nov 15 – Dec 18 · 16 posts · Source: Meta IG insights</p>
                 <div class="perf-chart"><canvas id="igReachChart"></canvas></div>
             </div>
             <div class="panel">
                 <h3>Instagram snapshot</h3>
                 <p class="perf-sub">Cross-posted project content picking up a second audience</p>
                 <div class="perf-metrics">
-                    <div><span>IG views</span><strong>529</strong></div>
-                    <div><span>IG reach</span><strong>345</strong></div>
-                    <div><span>Likes</span><strong>25</strong></div>
-                    <div><span>Comments</span><strong>4</strong></div>
-                    <div><span>Top IG post</span><strong>199 <small>Oct 30 commercial plan</small></strong></div>
+                    <div><span>IG views</span><strong>676</strong></div>
+                    <div><span>IG reach</span><strong>375</strong></div>
+                    <div><span>Likes</span><strong>49</strong></div>
+                    <div><span>Comments</span><strong>8</strong></div>
+                    <div><span>Top IG post</span><strong>297 <small>Dec 14 storm carousel</small></strong></div>
                 </div>
             </div>
         </div>
         <div class="perf-stories">
             <article>
                 <h3>YTD awareness</h3>
-                <p>Through Sep 21 the page total stood at <strong>35.1K</strong> views. This export is lifetime views on the 12 new posts, <strong>1,122</strong>, not a new page-wide year-to-date.</p>
+                <p>Through Sep 21 the page total stood at <strong>35.1K</strong> views. This export is lifetime views on the 16 new posts, <strong>3,102</strong>, not a new page-wide year-to-date.</p>
             </article>
             <article>
                 <h3>Clicks, not just likes</h3>
-                <p><strong>29 clicks</strong> still beat the 26 reactions. Ten of those clicks sat on the Oct 30 post.</p>
+                <p><strong>132 clicks</strong> beat the 79 reactions. Sixty-nine of those clicks sat on the Dec 17 mid-rise post, and 26 sat on the Dec 14 storm post.</p>
             </article>
             <article>
                 <h3>Photos still win</h3>
-                <p>All 12 Facebook posts were photos. The matching Instagram posts added 529 views, led by the same Oct 30 post at 199. Veterans Day was next on Instagram, at 125.</p>
+                <p>All 16 Facebook posts were photos. The matching Instagram posts added 676 views, led by the Dec 14 storm carousel at 297. The Dec 17 mid-rise carousel was next, at 101.</p>
             </article>
         </div>
     </section>

@@ -15,7 +15,7 @@ class PerformanceReport
 
     public string $gaWindow = 'Nov 15 – Dec 18, 2026';
 
-    public string $ytd = 'Search and analytics through Dec 18, 2026';
+    public string $ytd = 'Search, analytics, and social through Dec 18, 2026';
 
     public string $prepared = 'Dec 20, 2026';
 
@@ -145,11 +145,11 @@ class PerformanceReport
     public function posts(): array
     {
         return [
-            ['posted' => 'Oct 30', 'theme' => 'A commercial roof as a long-term property asset', 'views' => 347, 'engagement' => 8],
-            ['posted' => 'Oct 25', 'theme' => 'How a commercial repair meets the existing roof', 'views' => 112, 'engagement' => 1],
-            ['posted' => 'Oct 21', 'theme' => 'What sits under a residential roof', 'views' => 104, 'engagement' => 3],
-            ['posted' => 'Oct 28', 'theme' => 'Checking a roof after severe weather', 'views' => 79, 'engagement' => 2],
-            ['posted' => 'Oct 23', 'theme' => 'Roofing an outdoor structure', 'views' => 78, 'engagement' => 4],
+            ['posted' => 'Dec 17', 'theme' => 'Central Texas mid-rise Carlisle roof replacement', 'views' => 1137, 'engagement' => 34],
+            ['posted' => 'Dec 14', 'theme' => 'Storm damage, without the rush', 'views' => 961, 'engagement' => 26],
+            ['posted' => 'Dec 12', 'theme' => 'What the commercial inspection found', 'views' => 153, 'engagement' => 4],
+            ['posted' => 'Dec 2', 'theme' => 'Tomball porch roof slope', 'views' => 105, 'engagement' => 4],
+            ['posted' => 'Nov 23', 'theme' => 'Commercial work while the building stays open', 'views' => 104, 'engagement' => 4],
         ];
     }
 
@@ -297,14 +297,16 @@ class PerformanceReport
                 'data' => [40, 1, 1, 1, 1, 1, 1, 1],
             ],
             'facebook' => [
-                ['d' => 'Oct 19', 'v' => 70], ['d' => 'Oct 21', 'v' => 104], ['d' => 'Oct 23', 'v' => 78],
-                ['d' => 'Oct 25', 'v' => 112], ['d' => 'Oct 28', 'v' => 79], ['d' => 'Oct 30', 'v' => 347],
-                ['d' => 'Nov 4', 'v' => 75], ['d' => 'Nov 6', 'v' => 63], ['d' => 'Nov 7', 'v' => 66],
-                ['d' => 'Nov 9', 'v' => 70], ['d' => 'Nov 11', 'v' => 31], ['d' => 'Nov 14', 'v' => 27],
+                ['d' => 'Nov 17', 'v' => 45], ['d' => 'Nov 19', 'v' => 29], ['d' => 'Nov 21', 'v' => 71],
+                ['d' => 'Nov 23', 'v' => 104], ['d' => 'Nov 24', 'v' => 53], ['d' => 'Nov 26', 'v' => 36],
+                ['d' => 'Nov 30', 'v' => 66], ['d' => 'Dec 2', 'v' => 105], ['d' => 'Dec 3', 'v' => 65],
+                ['d' => 'Dec 7', 'v' => 52], ['d' => 'Dec 9', 'v' => 86], ['d' => 'Dec 12', 'v' => 153],
+                ['d' => 'Dec 14', 'v' => 961], ['d' => 'Dec 15', 'v' => 52], ['d' => 'Dec 17', 'v' => 87],
+                ['d' => 'Dec 17 pm', 'v' => 1137],
             ],
             'instagram' => [
-                'labels' => ['Oct 19', 'Oct 21', 'Oct 23', 'Oct 25', 'Oct 28', 'Oct 30', 'Nov 4', 'Nov 6', 'Nov 7', 'Nov 9', 'Nov 11', 'Nov 14'],
-                'data' => [35, 24, 31, 32, 12, 199, 10, 18, 19, 17, 125, 7],
+                'labels' => ['Nov 17', 'Nov 19', 'Nov 21', 'Nov 23', 'Nov 24', 'Nov 26', 'Nov 30', 'Dec 2', 'Dec 3', 'Dec 7', 'Dec 9', 'Dec 12', 'Dec 14', 'Dec 15', 'Dec 17', 'Dec 17 pm'],
+                'data' => [19, 10, 24, 42, 19, 21, 36, 18, 8, 13, 12, 23, 297, 12, 21, 101],
             ],
         ];
     }
