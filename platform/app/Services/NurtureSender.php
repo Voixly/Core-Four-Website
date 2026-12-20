@@ -230,7 +230,7 @@ class NurtureSender
         }
 
         try {
-            Mail::to($send->lead->email)->send(new NurtureMail($send->step, $send->lead));
+            $this->sendWithRateLimit($send);
             $send->update(['status' => 'sent', 'sent_at' => now(), 'error' => null]);
 
             return 'sent';
@@ -240,6 +240,25 @@ class NurtureSender
             Setting::put('mail_send_last_error', $message);
 
             return 'failed';
+        }
+    }
+
+    private function sendWithRateLimit(EmailSend $send): void
+    {
+        $attempt = 0;
+        while (true) {
+            try {
+                Mail::to($send->lead->email)->send(new NurtureMail($send->step, $send->lead));
+                usleep(120000);
+
+                return;
+            } catch (\Throwable $e) {
+                $attempt++;
+                if ($attempt >= 3 || ! str_contains(strtolower($e->getMessage()), 'too many requests')) {
+                    throw $e;
+                }
+                usleep(1100000);
+            }
         }
     }
 
