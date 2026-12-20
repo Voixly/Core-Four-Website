@@ -9,15 +9,15 @@ class PerformanceReport
 {
     public string $title = 'Performance report 2026';
 
-    public string $window = 'Oct 19 – Nov 14, 2026';
+    public string $window = 'Nov 15 – Dec 18, 2026';
 
     public string $gbpWindow = 'Oct 19 – Nov 13, 2026';
 
-    public string $gaWindow = 'Oct 19 – Nov 15, 2026';
+    public string $gaWindow = 'Nov 15 – Dec 18, 2026';
 
-    public string $ytd = 'Search and social through Nov 14, 2026';
+    public string $ytd = 'Search and analytics through Dec 18, 2026';
 
-    public string $prepared = 'Nov 16, 2026';
+    public string $prepared = 'Dec 20, 2026';
 
     public string $filename = 'core-four-performance-report-2026.pdf';
 
@@ -56,14 +56,9 @@ class PerformanceReport
     public function queries(): array
     {
         return [
-            ['query' => 'core four roofing', 'clicks' => 34, 'change' => '+42%'],
-            ['query' => 'tile roofing sugar land', 'clicks' => 3, 'change' => 'New'],
-            ['query' => 'core roofing systems', 'clicks' => 1, 'change' => 'New'],
-            ['query' => 'roofing companies in houston tx', 'clicks' => 1, 'change' => 'New'],
-            ['query' => 'roofing contractors in austin', 'clicks' => 1, 'change' => 'New'],
-            ['query' => 'paid training jobs near me', 'clicks' => 1, 'change' => 'New'],
-            ['query' => 'project coordinator jobs near me', 'clicks' => 1, 'change' => 'New'],
-            ['query' => 'where can i get a personal loan of up to $15000 to repair my roof in texas?', 'clicks' => 1, 'change' => 'New'],
+            ['query' => 'core four roofing', 'clicks' => 17, 'change' => '−50%'],
+            ['query' => 'roofing in austin tx', 'clicks' => 1, 'change' => 'New'],
+            ['query' => 'tile roof repairs', 'clicks' => 1, 'change' => 'New'],
         ];
     }
 
@@ -73,24 +68,32 @@ class PerformanceReport
     public function pages(): array
     {
         return [
-            ['page' => '/', 'clicks' => 46, 'change' => '+21%'],
-            ['page' => 'www.corefourroofing.com/', 'clicks' => 5, 'change' => '+25%'],
-            ['page' => 'http://www.corefourroofing.com/', 'clicks' => 3, 'change' => 'New'],
-            ['page' => '/residential-roofing-in-sugar-land-tx/', 'clicks' => 3, 'change' => 'New'],
-            ['page' => '/financing/', 'clicks' => 2, 'change' => 'New'],
-            ['page' => '/service-areas/', 'clicks' => 2, 'change' => '+100%'],
-            ['page' => '/residential-roofing-in-conroe-tx/', 'clicks' => 1, 'change' => 'New'],
+            ['page' => '/', 'clicks' => 38, 'change' => '−17%'],
+            ['page' => '/residential-roofing-in-tomball-tx/', 'clicks' => 2, 'change' => 'New'],
+            ['page' => 'www.corefourroofing.com/', 'clicks' => 1, 'change' => '−80%'],
+            ['page' => '/a-sagging-ridge-on-the-house/', 'clicks' => 1, 'change' => 'New'],
+            ['page' => '/about-core-four-roofing/', 'clicks' => 1, 'change' => 'New'],
+            ['page' => '/golf-ball-hail-from-katy-to-tomball/', 'clicks' => 1, 'change' => 'New'],
+            ['page' => '/residential-roofing/tile-roofs/', 'clicks' => 1, 'change' => 'New'],
+            ['page' => '/service-areas/', 'clicks' => 1, 'change' => '−50%'],
+            ['page' => '/the-flat-roof-lifespan-battle-choosing-the-right-system-for-your-texas-facility/', 'clicks' => 1, 'change' => 'New'],
         ];
     }
 
     /**
-     * Articles that name Core Four, checked on the publications’ sites Oct 19, 2026.
+     * Articles that name Core Four, checked on the publications’ sites Dec 20, 2026.
      *
      * @return list<array{date: string, publication: string, title: string, url: string}>
      */
     public function press(): array
     {
         return [
+            [
+                'date' => 'Dec 4, 2026',
+                'publication' => 'Texas Gazette',
+                'title' => 'After a Texas Storm: How to Check Your Roof and Pick a Roofer',
+                'url' => 'https://txgazette.com/articles/after-a-texas-storm-how-to-check-your-roof-and-pick-a-roofer',
+            ],
             [
                 'date' => 'Oct 19, 2026',
                 'publication' => 'Texas Gazette',
@@ -235,37 +238,44 @@ class PerformanceReport
     {
         return [
             'gsc' => [
-                ['week' => 'Oct 19', 'clicks' => 8, 'impressions' => 455, 'position' => 23.4, 'ctr' => 1.76],
-                ['week' => 'Oct 20', 'clicks' => 3, 'impressions' => 242, 'position' => 40.3, 'ctr' => 1.24],
-                ['week' => 'Oct 21', 'clicks' => 3, 'impressions' => 282, 'position' => 42.1, 'ctr' => 1.06],
-                ['week' => 'Oct 22', 'clicks' => 1, 'impressions' => 345, 'position' => 33.7, 'ctr' => 0.29],
-                ['week' => 'Oct 23', 'clicks' => 4, 'impressions' => 275, 'position' => 42.9, 'ctr' => 1.45],
-                ['week' => 'Oct 24', 'clicks' => 2, 'impressions' => 309, 'position' => 40.5, 'ctr' => 0.65],
-                ['week' => 'Oct 25', 'clicks' => 1, 'impressions' => 378, 'position' => 39.2, 'ctr' => 0.26],
-                ['week' => 'Oct 26', 'clicks' => 1, 'impressions' => 360, 'position' => 34.7, 'ctr' => 0.28],
-                ['week' => 'Oct 27', 'clicks' => 5, 'impressions' => 363, 'position' => 39.2, 'ctr' => 1.38],
-                ['week' => 'Oct 28', 'clicks' => 2, 'impressions' => 342, 'position' => 39.2, 'ctr' => 0.58],
-                ['week' => 'Oct 29', 'clicks' => 6, 'impressions' => 499, 'position' => 32.1, 'ctr' => 1.20],
-                ['week' => 'Oct 30', 'clicks' => 2, 'impressions' => 502, 'position' => 37.4, 'ctr' => 0.40],
-                ['week' => 'Oct 31', 'clicks' => 2, 'impressions' => 336, 'position' => 43.1, 'ctr' => 0.60],
-                ['week' => 'Nov 1', 'clicks' => 2, 'impressions' => 476, 'position' => 39.0, 'ctr' => 0.42],
-                ['week' => 'Nov 2', 'clicks' => 3, 'impressions' => 455, 'position' => 36.0, 'ctr' => 0.66],
-                ['week' => 'Nov 3', 'clicks' => 2, 'impressions' => 340, 'position' => 38.9, 'ctr' => 0.59],
-                ['week' => 'Nov 4', 'clicks' => 6, 'impressions' => 579, 'position' => 33.0, 'ctr' => 1.04],
-                ['week' => 'Nov 5', 'clicks' => 1, 'impressions' => 350, 'position' => 36.6, 'ctr' => 0.29],
-                ['week' => 'Nov 6', 'clicks' => 0, 'impressions' => 196, 'position' => 18.3, 'ctr' => 0],
-                ['week' => 'Nov 7', 'clicks' => 0, 'impressions' => 196, 'position' => 19.5, 'ctr' => 0],
-                ['week' => 'Nov 8', 'clicks' => 0, 'impressions' => 292, 'position' => 23.8, 'ctr' => 0],
-                ['week' => 'Nov 9', 'clicks' => 2, 'impressions' => 234, 'position' => 15.1, 'ctr' => 0.85],
-                ['week' => 'Nov 10', 'clicks' => 3, 'impressions' => 236, 'position' => 23.9, 'ctr' => 1.27],
-                ['week' => 'Nov 11', 'clicks' => 0, 'impressions' => 289, 'position' => 24.9, 'ctr' => 0],
-                ['week' => 'Nov 12', 'clicks' => 0, 'impressions' => 228, 'position' => 25.9, 'ctr' => 0],
-                ['week' => 'Nov 13', 'clicks' => 3, 'impressions' => 258, 'position' => 35.9, 'ctr' => 1.16],
-                ['week' => 'Nov 14', 'clicks' => 0, 'impressions' => 280, 'position' => 28.9, 'ctr' => 0],
+                ['week' => 'Nov 15', 'clicks' => 0, 'impressions' => 231, 'position' => 39.2, 'ctr' => 0],
+                ['week' => 'Nov 16', 'clicks' => 0, 'impressions' => 272, 'position' => 41.4, 'ctr' => 0],
+                ['week' => 'Nov 17', 'clicks' => 2, 'impressions' => 241, 'position' => 32.3, 'ctr' => 0.83],
+                ['week' => 'Nov 18', 'clicks' => 1, 'impressions' => 268, 'position' => 34, 'ctr' => 0.37],
+                ['week' => 'Nov 19', 'clicks' => 1, 'impressions' => 243, 'position' => 30.1, 'ctr' => 0.41],
+                ['week' => 'Nov 20', 'clicks' => 1, 'impressions' => 107, 'position' => 29.8, 'ctr' => 0.93],
+                ['week' => 'Nov 21', 'clicks' => 1, 'impressions' => 120, 'position' => 35.1, 'ctr' => 0.83],
+                ['week' => 'Nov 22', 'clicks' => 1, 'impressions' => 125, 'position' => 36.5, 'ctr' => 0.8],
+                ['week' => 'Nov 23', 'clicks' => 0, 'impressions' => 152, 'position' => 30.9, 'ctr' => 0],
+                ['week' => 'Nov 24', 'clicks' => 0, 'impressions' => 189, 'position' => 37.5, 'ctr' => 0],
+                ['week' => 'Nov 25', 'clicks' => 0, 'impressions' => 154, 'position' => 37.0, 'ctr' => 0],
+                ['week' => 'Nov 26', 'clicks' => 0, 'impressions' => 190, 'position' => 35.9, 'ctr' => 0],
+                ['week' => 'Nov 27', 'clicks' => 0, 'impressions' => 197, 'position' => 31.5, 'ctr' => 0],
+                ['week' => 'Nov 28', 'clicks' => 0, 'impressions' => 171, 'position' => 35.1, 'ctr' => 0],
+                ['week' => 'Nov 29', 'clicks' => 0, 'impressions' => 167, 'position' => 37.1, 'ctr' => 0],
+                ['week' => 'Nov 30', 'clicks' => 2, 'impressions' => 223, 'position' => 30.3, 'ctr' => 0.9],
+                ['week' => 'Dec 1', 'clicks' => 3, 'impressions' => 411, 'position' => 28.4, 'ctr' => 0.73],
+                ['week' => 'Dec 2', 'clicks' => 2, 'impressions' => 409, 'position' => 35.5, 'ctr' => 0.49],
+                ['week' => 'Dec 3', 'clicks' => 2, 'impressions' => 457, 'position' => 33.4, 'ctr' => 0.44],
+                ['week' => 'Dec 4', 'clicks' => 4, 'impressions' => 384, 'position' => 28.1, 'ctr' => 1.04],
+                ['week' => 'Dec 5', 'clicks' => 0, 'impressions' => 330, 'position' => 32.4, 'ctr' => 0],
+                ['week' => 'Dec 6', 'clicks' => 5, 'impressions' => 381, 'position' => 31.1, 'ctr' => 1.31],
+                ['week' => 'Dec 7', 'clicks' => 1, 'impressions' => 527, 'position' => 28.9, 'ctr' => 0.19],
+                ['week' => 'Dec 8', 'clicks' => 2, 'impressions' => 498, 'position' => 32.3, 'ctr' => 0.4],
+                ['week' => 'Dec 9', 'clicks' => 2, 'impressions' => 523, 'position' => 31.3, 'ctr' => 0.38],
+                ['week' => 'Dec 10', 'clicks' => 3, 'impressions' => 453, 'position' => 30.2, 'ctr' => 0.66],
+                ['week' => 'Dec 11', 'clicks' => 2, 'impressions' => 369, 'position' => 32.6, 'ctr' => 0.54],
+                ['week' => 'Dec 12', 'clicks' => 0, 'impressions' => 361, 'position' => 34.2, 'ctr' => 0],
+                ['week' => 'Dec 13', 'clicks' => 0, 'impressions' => 532, 'position' => 32.9, 'ctr' => 0],
+                ['week' => 'Dec 14', 'clicks' => 1, 'impressions' => 604, 'position' => 29.3, 'ctr' => 0.17],
+                ['week' => 'Dec 15', 'clicks' => 7, 'impressions' => 433, 'position' => 31.2, 'ctr' => 1.62],
+                ['week' => 'Dec 16', 'clicks' => 3, 'impressions' => 253, 'position' => 28.0, 'ctr' => 1.19],
+                ['week' => 'Dec 17', 'clicks' => 0, 'impressions' => 248, 'position' => 31.0, 'ctr' => 0],
+                ['week' => 'Dec 18', 'clicks' => 1, 'impressions' => 214, 'position' => 31.0, 'ctr' => 0.47],
             ],
             'ga' => [
-                'labels' => ['Oct 19', 'Oct 20', 'Oct 21', 'Oct 22', 'Oct 23', 'Oct 24', 'Oct 25', 'Oct 26', 'Oct 27', 'Oct 28', 'Oct 29', 'Oct 30', 'Oct 31', 'Nov 1', 'Nov 2', 'Nov 3', 'Nov 4', 'Nov 5', 'Nov 6', 'Nov 7', 'Nov 8', 'Nov 9', 'Nov 10', 'Nov 11', 'Nov 12', 'Nov 13', 'Nov 14', 'Nov 15'],
-                'current' => [22, 6316, 24, 16, 12641, 22, 14, 6649, 6851, 35, 12229, 26, 28, 7480, 32, 26, 6184, 39, 24, 7218, 9, 24, 7090, 22, 5715, 34, 6184, 11],
+                'labels' => ['Nov 15', 'Nov 16', 'Nov 17', 'Nov 18', 'Nov 19', 'Nov 20', 'Nov 21', 'Nov 22', 'Nov 23', 'Nov 24', 'Nov 25', 'Nov 26', 'Nov 27', 'Nov 28', 'Nov 29', 'Nov 30', 'Dec 1', 'Dec 2', 'Dec 3', 'Dec 4', 'Dec 5', 'Dec 6', 'Dec 7', 'Dec 8', 'Dec 9', 'Dec 10', 'Dec 11', 'Dec 12', 'Dec 13', 'Dec 14', 'Dec 15', 'Dec 16', 'Dec 17', 'Dec 18'],
+                'current' => [11, 20, 6370, 27, 22, 5875, 6, 22, 5529, 32, 14, 5559, 46, 43, 5550, 25, 50, 5685, 55, 58, 5596, 20, 30, 6039, 50, 31, 5459, 12, 63, 5460, 145, 103, 96, 67],
                 'previous' => [],
             ],
             'gbp' => [
@@ -279,12 +289,12 @@ class PerformanceReport
                 ],
             ],
             'sources' => [
-                'labels' => ['t.co 89,455', 'Direct 724', 'Not set 95', 'Google organic 88', 'Bing 16', 'Facebook 6'],
-                'data' => [89455, 724, 95, 88, 16, 6],
+                'labels' => ['t.co 57,536', 'Direct 1,049', 'Facebook paid 296', 'Google organic 100', 'Not set 23', 'Instagram paid 19'],
+                'data' => [57536, 1049, 296, 100, 23, 19],
             ],
             'countries' => [
-                'labels' => ['United States 54', 'Pakistan 3', 'United Kingdom 2', 'Bangladesh 1', 'India 1', 'Mexico 1'],
-                'data' => [54, 3, 2, 1, 1, 1],
+                'labels' => ['United States 40', 'Egypt 1', 'United Kingdom 1', 'Honduras 1', 'Morocco 1', 'Pakistan 1', 'Philippines 1', 'South Africa 1'],
+                'data' => [40, 1, 1, 1, 1, 1, 1, 1],
             ],
             'facebook' => [
                 ['d' => 'Oct 19', 'v' => 70], ['d' => 'Oct 21', 'v' => 104], ['d' => 'Oct 23', 'v' => 78],

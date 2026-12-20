@@ -37,30 +37,30 @@
                 <span>Facebook post views</span>
                 <b>1,122</b>
                 <em>12 posts · 29 clicks</em>
-                <small>Oct 19 – Nov 14 · Meta post export</small>
+                <small>Last verified · Oct 19 – Nov 14 · Meta post export</small>
             </article>
             <article class="perf-gain">
                 <span>Website visitors gained</span>
-                <b data-count="84846">84,846</b>
-                <em>84,080 first visits from t.co</em>
-                <small>Active users · Oct 19 – Nov 15</small>
+                <b data-count="58129">58,129</b>
+                <em>56,686 first visits from t.co</em>
+                <small>Active users · Nov 15 – Dec 18</small>
             </article>
             <article class="perf-gain">
                 <span>GBP interactions</span>
                 <b data-count="82">82</b>
                 <em>51 asked for directions</em>
-                <small>Oct 19 – Nov 13 · up 52%</small>
+                <small>Last verified · Oct 19 – Nov 13 · up 52%</small>
             </article>
             <article class="perf-gain">
                 <span>Brand query clicks</span>
-                <b>34</b>
-                <em>+42% vs Sep 21 – Oct 18</em>
-                <small>“core four roofing” · Oct 19 – Nov 14</small>
+                <b>17</b>
+                <em>−50% vs Oct 19 – Nov 14</em>
+                <small>“core four roofing” · Nov 15 – Dec 18</small>
             </article>
         </div>
         <div class="perf-callout">
             <strong>Client takeaway:</strong>
-            Search clicks rose 35% and impressions slipped 4%. The homepage still takes almost every click. Analytics jumped again, and about 99% of sessions still came from t.co. On the listing, interactions rose 52% even though views slipped 5%. Facebook’s 12 posts drew 1,122 views, while Instagram rose to 529.
+            Search impressions rose 15% and clicks fell 24%. The homepage still takes most of the clicks. Analytics cooled, and about 98% of sessions still came from t.co. Listing and social figures below are still the last verified windows, through Nov 13 and Nov 14.
         </div>
         <div class="perf-stories">
             <article>
@@ -73,7 +73,7 @@
             </article>
             <article>
                 <h3>Brand ownership</h3>
-                <p><em>core four roofing</em> led search with <strong>34 clicks, up from 24</strong>. The average position for that query moved from <strong>1.6 to 3.3</strong>.</p>
+                <p><em>core four roofing</em> led search with <strong>17 clicks, down from 34</strong>. The average position for that query moved from <strong>3.3 to 1.2</strong>.</p>
             </article>
         </div>
     </section>
@@ -81,7 +81,7 @@
     <section class="perf-section" id="gbp">
         <p class="perf-kicker">Google Business Profile</p>
         <h2>Fewer people saw it. More of them acted.</h2>
-        <p class="perf-lead">From Oct 19 to Nov 13 the Tomball profile was viewed <strong>207 times, down 5%</strong>. <strong>82 people did something with it, up 52% from 54</strong> — about 2 in 5 viewers. Direction requests were <strong>51</strong>. Another <strong>26 clicked through</strong> to the website and <strong>5 called</strong>. Messaging was 0.</p>
+        <p class="perf-lead">These listing figures are still Oct 19 – Nov 13. Google Business Profile was not connected for a Nov 14 – Dec 18 pull. From Oct 19 to Nov 13 the Tomball profile was viewed <strong>207 times, down 5%</strong>. <strong>82 people did something with it, up 52% from 54</strong> — about 2 in 5 viewers. Direction requests were <strong>51</strong>. Another <strong>26 clicked through</strong> to the website and <strong>5 called</strong>. Messaging was 0.</p>
         <div class="perf-compare">
             <div><span>Profile views</span><b>207</b><em>↓ 5% · Oct 19 – Nov 13</em></div>
             <div><span>People who acted</span><b>82</b><em>↑ 52% · about 2 in 5 viewers</em></div>
@@ -147,12 +147,12 @@
 
     <section class="perf-section" id="website">
         <p class="perf-kicker">Website · Google Analytics 4</p>
-        <h2>A spike, mostly from t.co</h2>
-        <p class="perf-lead">From Oct 19 to Nov 15, Analytics recorded <strong>84,846 active users</strong>, <strong>97,835 new users</strong>, and <strong>90,305 sessions</strong>. <strong>89,455 sessions — about 99% — came from t.co</strong>, the Twitter link shortener. Average engagement was <strong>2.3 seconds</strong>. Direct sessions were <strong>724</strong>, down from 916. Google organic was <strong>88</strong>, up from 67.</p>
+        <h2>Still a spike, mostly from t.co</h2>
+        <p class="perf-lead">From Nov 15 to Dec 18, Analytics recorded <strong>58,129 active users</strong>, <strong>67,333 new users</strong>, and <strong>58,911 sessions</strong>. <strong>57,536 sessions — about 98% — came from t.co</strong>, the Twitter link shortener. Average engagement was <strong>2.2 seconds</strong>. Direct sessions were <strong>1,049</strong>, up from 724. Google organic was <strong>100</strong>, up from 88. Paid Facebook sent 296 sessions.</p>
         <div class="perf-compare">
-            <div><span>Active users</span><b>84,846</b><em>Oct 19 – Nov 15</em></div>
-            <div><span>Sessions from t.co</span><b>89,455</b><em>About 99% of 90,305 sessions</em></div>
-            <div><span>Avg. engagement</span><b>2.3s</b><em>Per active user</em></div>
+            <div><span>Active users</span><b>58,129</b><em>Nov 15 – Dec 18 · down 31%</em></div>
+            <div><span>Sessions from t.co</span><b>57,536</b><em>About 98% of 58,911 sessions</em></div>
+            <div><span>Avg. engagement</span><b>2.2s</b><em>Per active user</em></div>
         </div>
         <div class="perf-split">
             <div class="panel">
@@ -164,15 +164,15 @@
                 <h3>This window</h3>
                 <p class="perf-sub">{{ $perf['meta']['ga_window'] }} · Source: GA4 snapshot</p>
                 <div class="perf-metrics">
-                    <div><span>Active users</span><strong>84,846</strong></div>
-                    <div><span>New users</span><strong>97,835</strong></div>
-                    <div><span>Sessions</span><strong>90,305</strong></div>
-                    <div><span>First visits from t.co</span><strong>84,080</strong></div>
-                    <div><span>Prior window active users</span><strong>8,741 <small>Sep 21 – Oct 18</small></strong></div>
+                    <div><span>Active users</span><strong>58,129</strong></div>
+                    <div><span>New users</span><strong>67,333</strong></div>
+                    <div><span>Sessions</span><strong>58,911</strong></div>
+                    <div><span>First visits from t.co</span><strong>56,686</strong></div>
+                    <div><span>Prior window active users</span><strong>84,846 <small>Oct 19 – Nov 15</small></strong></div>
                 </div>
                 <div class="perf-callout" style="margin-top:1.1rem">
                     <strong>Read this carefully:</strong>
-                    The jump is not a wave of homeowners. t.co sent about 99% of the sessions, and the average visit lasted about 2.3 seconds. Key events are still 0. One session came from chatgpt.com.
+                    The volume is still not a wave of homeowners. t.co sent about 98% of the sessions, and the average visit lasted about 2.2 seconds. Key events are still 0. Daily users jumped above 5,000 on the t.co days, then sat in the teens to low hundreds otherwise. Dec 15 reached 145.
                 </div>
             </div>
         </div>
@@ -184,12 +184,13 @@
             </div>
             <div class="panel">
                 <h3>Channel mix</h3>
-                <p class="perf-sub">90,305 sessions · Source: GA4</p>
+                <p class="perf-sub">58,911 sessions · Source: GA4</p>
                 <div class="perf-metrics">
-                    <div><span>t.co / referral</span><strong>89,455 <small>Twitter links</small></strong></div>
-                    <div><span>Direct</span><strong>724 <small>was 916</small></strong></div>
-                    <div><span>Google organic</span><strong>88 <small>was 67</small></strong></div>
-                    <div><span>Bing organic</span><strong>16 <small>was 6</small></strong></div>
+                    <div><span>t.co / referral</span><strong>57,536 <small>Twitter links</small></strong></div>
+                    <div><span>Direct</span><strong>1,049 <small>was 724</small></strong></div>
+                    <div><span>Facebook paid</span><strong>296 <small>new this window</small></strong></div>
+                    <div><span>Google organic</span><strong>100 <small>was 88</small></strong></div>
+                    <div><span>Bing organic</span><strong>10 <small>was 16</small></strong></div>
                     <div><span>Key events tracked</span><strong>0</strong></div>
                 </div>
             </div>
@@ -199,7 +200,7 @@
     <section class="perf-section" id="facebook">
         <p class="perf-kicker">Facebook &amp; Instagram · Meta</p>
         <h2>Twelve posts, one commercial plan out in front</h2>
-        <p class="perf-lead">From Oct 19 to Nov 14, Core Four published <strong>12 Facebook posts</strong> with <strong>1,122 views</strong>, <strong>608 reach</strong>, and <strong>29 clicks</strong>. That is below the prior window’s 1,608 views and 58 clicks. The Oct 30 post — a commercial roof treated as a long-term property asset — did the heavy lifting.</p>
+        <p class="perf-lead">These Facebook and Instagram figures are still the Oct 19 – Nov 14 export. The connected Meta accounts are not the Core Four page, and no newer Core Four export was available for Nov 15 – Dec 18. From Oct 19 to Nov 14, Core Four published <strong>12 Facebook posts</strong> with <strong>1,122 views</strong>, <strong>608 reach</strong>, and <strong>29 clicks</strong>. That is below the prior window’s 1,608 views and 58 clicks. The Oct 30 post — a commercial roof treated as a long-term property asset — did the heavy lifting.</p>
         <div class="perf-compare">
             <div><span>Post views</span><b>1,122</b><em>12 photo posts · Oct 19 – Nov 14</em></div>
             <div><span>Reach</span><b>608</b><em>Lifetime reach on those posts</em></div>
@@ -295,12 +296,12 @@
 
     <section class="perf-section" id="search">
         <p class="perf-kicker">Google Search Console</p>
-        <h2>Clicks up. Impressions slipped. The homepage still takes the click.</h2>
-        <p class="perf-lead">Final Search Console data runs Oct 19 – Nov 14, one day short of yesterday. It shows <strong>62 clicks, up 35%</strong> from 46, and <strong>9,097 impressions, down 4%</strong> from 9,491. That is about <strong>337 impressions a day</strong> and <strong>2.3 clicks a day</strong>. <em>core four roofing</em> accounted for <strong>34</strong> of the clicks, up from 24.</p>
+        <h2>Impressions up. Clicks slipped. The homepage still takes the click.</h2>
+        <p class="perf-lead">Final Search Console data runs Nov 15 – Dec 18. It shows <strong>47 clicks, down 24%</strong> from 62, and <strong>10,437 impressions, up 15%</strong> from 9,097. That is about <strong>307 impressions a day</strong> and <strong>1.4 clicks a day</strong>. Average position improved from 33.7 to 32.3. <em>core four roofing</em> accounted for <strong>17</strong> of the clicks, down from 34.</p>
         <div class="perf-compare">
-            <div><span>Impressions</span><b>9,097</b><em>↓ 4% vs Sep 21 – Oct 18</em></div>
-            <div><span>Clicks</span><b>62</b><em>↑ 35% · about 2.3 a day</em></div>
-            <div><span>Homepage clicks</span><b>54</b><em>46 on the main URL · 5 on www · 3 on http www</em></div>
+            <div><span>Impressions</span><b>10,437</b><em>↑ 15% vs Oct 19 – Nov 14</em></div>
+            <div><span>Clicks</span><b>47</b><em>↓ 24% · about 1.4 a day</em></div>
+            <div><span>Homepage clicks</span><b>39</b><em>38 on the main URL · 1 on www</em></div>
         </div>
         <div class="perf-tabs" role="tablist" aria-label="Search charts">
             <button class="perf-tab active" type="button" data-gsc="position">Avg. position</button>
@@ -310,24 +311,24 @@
         </div>
         <div class="panel">
             <h3 id="gscTitle">Daily average position</h3>
-            <p class="perf-sub" id="gscSub">Oct 19 – Nov 14, 2026 · final data · Source: Google Search Console</p>
+            <p class="perf-sub" id="gscSub">Nov 15 – Dec 18, 2026 · final data · Source: Google Search Console</p>
             <div class="perf-chart tall"><canvas id="gscChart"></canvas></div>
         </div>
         <div class="perf-split">
             <div class="panel">
                 <h3>Latest window snapshot</h3>
-                <p class="perf-sub">Oct 19 – Nov 14 · domain property · final data</p>
+                <p class="perf-sub">Nov 15 – Dec 18 · domain property · final data</p>
                 <div class="perf-metrics">
-                    <div><span>Clicks</span><strong>62 <small>↑ 35%</small></strong></div>
-                    <div><span>Impressions</span><strong>9,097 <small>↓ 4%</small></strong></div>
-                    <div><span>Brand query clicks</span><strong>34 <small>↑ 42%</small></strong></div>
-                    <div><span>Image search</span><strong>0 clicks <small>78 impressions</small></strong></div>
-                    <div><span>Prior window clicks</span><strong>46 <small>Sep 21 – Oct 18</small></strong></div>
+                    <div><span>Clicks</span><strong>47 <small>↓ 24%</small></strong></div>
+                    <div><span>Impressions</span><strong>10,437 <small>↑ 15%</small></strong></div>
+                    <div><span>Brand query clicks</span><strong>17 <small>↓ 50%</small></strong></div>
+                    <div><span>Image search</span><strong>0 clicks <small>380 impressions</small></strong></div>
+                    <div><span>Prior window clicks</span><strong>62 <small>Oct 19 – Nov 14</small></strong></div>
                 </div>
             </div>
             <div class="panel">
                 <h3>Where the clicks came from</h3>
-                <p class="perf-sub">Clicks by country · Oct 19 – Nov 14 · 62 clicks</p>
+                <p class="perf-sub">Clicks by country · Nov 15 – Dec 18 · 47 clicks</p>
                 <div class="perf-chart"><canvas id="deviceChart"></canvas></div>
             </div>
         </div>
@@ -336,13 +337,13 @@
     <section class="perf-section" id="keywords">
         <p class="perf-kicker">Queries &amp; pages</p>
         <h2>The brand query, then the homepage</h2>
-        <p class="perf-lead">Search Console attached 43 of the 62 clicks to a query. <em>core four roofing</em> led with 34. The homepage addresses took 54 clicks. Sugar Land, financing, service areas, and Conroe also recorded clicks. Two of the single clicks were job queries, not roofing searches.</p>
+        <p class="perf-lead">Search Console attached 19 of the 47 clicks to a query. <em>core four roofing</em> led with 17. The other two named queries were <em>roofing in austin tx</em> and <em>tile roof repairs</em>, one click each. The homepage addresses took 39 clicks. Tomball, the sagging-ridge post, About, the golf-ball hail post, tile roofs, service areas, and the flat-roof lifespan post also recorded a click.</p>
         <div class="perf-split">
             <div class="panel">
                 <h3>Top search queries</h3>
                 <p class="perf-sub">{{ $perf['meta']['window'] }} · Google Search Console</p>
                 <table>
-                    <tr><th>Query</th><th>Clicks</th><th>Vs Sep 21 – Oct 18</th></tr>
+                    <tr><th>Query</th><th>Clicks</th><th>Vs Oct 19 – Nov 14</th></tr>
                     @foreach($perf['queries'] as $query)
                         <tr>
                             <td>{{ $query['query'] }}</td>
@@ -356,7 +357,7 @@
                 <h3>Top landing pages</h3>
                 <p class="perf-sub">Highest click &amp; impression pages this window</p>
                 <table>
-                    <tr><th>Page</th><th>Clicks</th><th>Vs Sep 21 – Oct 18</th></tr>
+                    <tr><th>Page</th><th>Clicks</th><th>Vs Oct 19 – Nov 14</th></tr>
                     @foreach($perf['pages'] as $page)
                         <tr>
                             <td>{{ $page['page'] }}</td>
@@ -371,8 +372,8 @@
 
     <section class="perf-section" id="press">
         <p class="perf-kicker">Press</p>
-        <h2>Seven articles this month name Core Four</h2>
-        <p class="perf-lead">Two ran in the Texas Gazette on Oct 19. Five ran in Dock Line Magazine between Oct 2 and Oct 13. The Gazette labels its pieces as partner articles. Each link opens the story.</p>
+        <h2>Eight articles name Core Four</h2>
+        <p class="perf-lead">A new Texas Gazette partner article ran Dec 4. Two Gazette pieces from Oct 19 were updated Nov 25 and Nov 26. Five Dock Line Magazine stories from Oct 2 to Oct 13 still name Core Four. Each link opens the story.</p>
         <div class="panel">
             <table>
                 <tr><th>Date</th><th>Publication</th><th>Article</th><th></th></tr>
@@ -399,7 +400,7 @@
             </article>
             <article>
                 <h3>Activate city landings</h3>
-                <p>71 residential &amp; commercial city pages are live. Next: internal links, GBP area posts, and local content so each market starts ranking.</p>
+                <p>{{ $perf['landings']['residential']['count'] + $perf['landings']['commercial']['count'] }} residential and commercial city pages are live. Next: internal links, GBP area posts, and local content so each market starts ranking.</p>
             </article>
             <article>
                 <h3>Track conversions</h3>
@@ -415,10 +416,10 @@
     <section class="perf-section" id="landings">
         <p class="perf-kicker">Local SEO expansion</p>
         <h2>Growing residential &amp; commercial landing pages</h2>
-        <p class="perf-lead">We’ve published <strong>71 city landing pages</strong> — {{ $perf['landings']['residential']['count'] }} residential in Houston metro and {{ $perf['landings']['commercial']['count'] }} commercial across Houston, Austin, and Dallas–Fort Worth — so Core Four Roofing can rank for local “roofing near me” demand in every priority market.</p>
+        <p class="perf-lead">We’ve published <strong>{{ $perf['landings']['residential']['count'] + $perf['landings']['commercial']['count'] }} city landing pages</strong> — {{ $perf['landings']['residential']['count'] }} residential in Houston metro and {{ $perf['landings']['commercial']['count'] }} commercial across Houston, Austin, and Dallas–Fort Worth — so Core Four Roofing can rank for local “roofing near me” demand in every priority market.</p>
         <div class="perf-compare">
-            <div><span>Residential landings</span><b>{{ $perf['landings']['residential']['count'] }}</b><em>Houston metro · live list, Oct 20, 2026</em></div>
-            <div><span>Commercial landings</span><b>{{ $perf['landings']['commercial']['count'] }}</b><em>Houston · Austin · DFW · live list, Oct 20, 2026</em></div>
+            <div><span>Residential landings</span><b>{{ $perf['landings']['residential']['count'] }}</b><em>Houston metro · live list, Dec 20, 2026</em></div>
+            <div><span>Commercial landings</span><b>{{ $perf['landings']['commercial']['count'] }}</b><em>Houston · Austin · DFW · live list, Dec 20, 2026</em></div>
             <div><span>Texas markets covered</span><b>3</b><em>Houston · Austin · DFW metros</em></div>
         </div>
         <div class="perf-callout">
@@ -554,7 +555,7 @@ new Chart(document.getElementById('gaChart'), {
   data: {
     labels: data.ga.labels,
     datasets: [
-      { label: 'Oct 19 – Nov 15', data: data.ga.current, borderColor: brand, backgroundColor: 'rgba(191,232,102,0.22)', fill: true, tension: 0.3, pointRadius: 2.5, borderWidth: 2.5 }
+      { label: 'Nov 15 – Dec 18', data: data.ga.current, borderColor: brand, backgroundColor: 'rgba(191,232,102,0.22)', fill: true, tension: 0.3, pointRadius: 2.5, borderWidth: 2.5 }
     ]
   },
   options: {
@@ -575,10 +576,10 @@ new Chart(document.getElementById('gaSourceChart'), {
 
 let gscChart;
 const gscMeta = {
-  position: { title: 'Daily average position', sub: 'Oct 19 – Nov 14, 2026 · final data · Lower is better', y: 'Avg. position', reverse: true, color: brandMid, key: 'position' },
-  ctr: { title: 'Daily click-through rate', sub: 'Oct 19 – Nov 14, 2026 · final data', y: 'CTR (%)', reverse: false, color: brand, key: 'ctr' },
-  clicks: { title: 'Daily clicks', sub: 'Oct 19 – Nov 14, 2026 · final data', y: 'Clicks', reverse: false, color: brand, key: 'clicks' },
-  impressions: { title: 'Daily impressions', sub: 'Oct 19 – Nov 14, 2026 · final data', y: 'Impressions', reverse: false, color: muted, key: 'impressions' }
+  position: { title: 'Daily average position', sub: 'Nov 15 – Dec 18, 2026 · final data · Lower is better', y: 'Avg. position', reverse: true, color: brandMid, key: 'position' },
+  ctr: { title: 'Daily click-through rate', sub: 'Nov 15 – Dec 18, 2026 · final data', y: 'CTR (%)', reverse: false, color: brand, key: 'ctr' },
+  clicks: { title: 'Daily clicks', sub: 'Nov 15 – Dec 18, 2026 · final data', y: 'Clicks', reverse: false, color: brand, key: 'clicks' },
+  impressions: { title: 'Daily impressions', sub: 'Nov 15 – Dec 18, 2026 · final data', y: 'Impressions', reverse: false, color: muted, key: 'impressions' }
 };
 
 function renderGsc(mode = 'position') {

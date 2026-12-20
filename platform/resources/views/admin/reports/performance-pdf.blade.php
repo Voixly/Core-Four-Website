@@ -54,26 +54,26 @@
         <p>Since analytics and local optimization went live mid-May, Core Four Roofing built a measurable digital footprint — across Maps, Search, the website, and Facebook brand discovery.</p>
         <table class="cards">
             <tr>
-                <td><div class="k">Facebook post views</div><div class="v">1,122</div><div class="d">12 posts · Oct 19 – Nov 14</div></td>
-                <td><div class="k">Website active users</div><div class="v">84,846</div><div class="d">99% of sessions from t.co</div></td>
-                <td><div class="k">GBP interactions</div><div class="v">82</div><div class="d">51 directions · up 52%</div></td>
-                <td><div class="k">Brand query clicks</div><div class="v">34</div><div class="d">+42% · Oct 19 – Nov 14</div></td>
+                <td><div class="k">Facebook post views</div><div class="v">1,122</div><div class="d">Last verified · Oct 19 – Nov 14</div></td>
+                <td><div class="k">Website active users</div><div class="v">58,129</div><div class="d">98% of sessions from t.co</div></td>
+                <td><div class="k">GBP interactions</div><div class="v">82</div><div class="d">Last verified · Oct 19 – Nov 13</div></td>
+                <td><div class="k">Brand query clicks</div><div class="v">17</div><div class="d">−50% · Nov 15 – Dec 18</div></td>
             </tr>
         </table>
-        <div class="callout"><strong>Client takeaway:</strong> Search clicks rose 35% and impressions slipped 4%. The homepage still takes almost every click. On the listing, interactions rose 52% even though views slipped 5%. Facebook’s 12 posts drew 1,122 views, while Instagram rose to 529.</div>
+        <div class="callout"><strong>Client takeaway:</strong> Search impressions rose 15% and clicks fell 24%. The homepage still takes most of the clicks. Analytics cooled, and about 98% of sessions still came from t.co. Listing and social figures are still the last verified windows.</div>
         <table class="split">
             <tr>
                 <td><div class="box"><h3>Social discovery</h3><p><strong>1,122</strong> Facebook views and <strong>29 clicks</strong> across 12 posts. Instagram rose to <strong>529</strong> views.</p></div></td>
                 <td><div class="box"><h3>Local presence</h3><p>From Oct 19 to Nov 13 the listing was viewed <strong>207 times, down 5%</strong>. <strong>82 people acted, up 52%</strong>, and <strong>51</strong> of those actions were direction requests.</p></div></td>
             </tr>
         </table>
-        <div class="box" style="margin-top:8px"><h3>Brand ownership</h3><p><em>core four roofing</em> led with <strong>34 clicks, up from 24</strong>. The average position for that query moved from <strong>1.6 to 3.3</strong>.</p></div>
+        <div class="box" style="margin-top:8px"><h3>Brand ownership</h3><p><em>core four roofing</em> led with <strong>17 clicks, down from 34</strong>. The average position for that query moved from <strong>3.3 to 1.2</strong>.</p></div>
     </div>
 
     <div class="section">
         <div class="kicker">Google Business Profile</div>
         <h2>Fewer people saw it. More of them acted.</h2>
-        <p>From Oct 19 to Nov 13 the Tomball profile was viewed <strong>207 times, down 5%</strong>. <strong>82 people did something with it, up 52% from 54</strong> — about 2 in 5 viewers. Direction requests were <strong>51</strong>. Another <strong>26 clicked through</strong> to the website and <strong>5 called</strong>. Messaging was 0.</p>
+        <p>These listing figures are still Oct 19 – Nov 13. Google Business Profile was not connected for a newer pull. From Oct 19 to Nov 13 the Tomball profile was viewed <strong>207 times, down 5%</strong>. <strong>82 people did something with it, up 52% from 54</strong> — about 2 in 5 viewers. Direction requests were <strong>51</strong>. Another <strong>26 clicked through</strong> to the website and <strong>5 called</strong>. Messaging was 0.</p>
         <table class="cards">
             <tr>
                 <td><div class="k">Profile views</div><div class="v">207</div><div class="d">↓ 5% · Oct 19 – Nov 13</div></td>
@@ -119,14 +119,14 @@
 
     <div class="section page-break">
         <div class="kicker">Website · Google Analytics 4</div>
-        <h2>A spike, mostly from t.co</h2>
-        <p>From Oct 19 to Nov 15, Analytics recorded <strong>84,846 active users</strong>, <strong>97,835 new users</strong>, and <strong>90,305 sessions</strong>. <strong>89,455 sessions — about 99% — came from t.co</strong>. Average engagement was <strong>2.3 seconds</strong>. Direct sessions were 724, down from 916. Google organic was 88, up from 67.</p>
+        <h2>Still a spike, mostly from t.co</h2>
+        <p>From Nov 15 to Dec 18, Analytics recorded <strong>58,129 active users</strong>, <strong>67,333 new users</strong>, and <strong>58,911 sessions</strong>. <strong>57,536 sessions — about 98% — came from t.co</strong>. Average engagement was <strong>2.2 seconds</strong>. Direct sessions were 1,049, up from 724. Google organic was 100, up from 88. Paid Facebook sent 296 sessions.</p>
         <table class="cards">
             <tr>
-                <td><div class="k">Active users</div><div class="v">84,846</div><div class="d">Oct 19 – Nov 15</div></td>
-                <td><div class="k">Sessions from t.co</div><div class="v">89,455</div><div class="d">About 99% of sessions</div></td>
-                <td><div class="k">Avg. engagement</div><div class="v">2.3s</div><div class="d">Per active user</div></td>
-                <td><div class="k">New users</div><div class="v">97,835</div><div class="d">Key events still 0</div></td>
+                <td><div class="k">Active users</div><div class="v">58,129</div><div class="d">Nov 15 – Dec 18 · down 31%</div></td>
+                <td><div class="k">Sessions from t.co</div><div class="v">57,536</div><div class="d">About 98% of sessions</div></td>
+                <td><div class="k">Avg. engagement</div><div class="v">2.2s</div><div class="d">Per active user</div></td>
+                <td><div class="k">New users</div><div class="v">67,333</div><div class="d">Key events still 0</div></td>
             </tr>
         </table>
         <table class="split">
@@ -135,35 +135,36 @@
                     <div class="box">
                         <h3>This window</h3>
                         <table class="row">
-                            <tr><td>Active users</td><td class="val">84,846</td></tr>
-                            <tr><td>New users</td><td class="val">97,835</td></tr>
-                            <tr><td>Sessions</td><td class="val">90,305</td></tr>
-                            <tr><td>First visits from t.co</td><td class="val">84,080</td></tr>
-                            <tr><td>Prior window active users</td><td class="val">8,741</td></tr>
+                            <tr><td>Active users</td><td class="val">58,129</td></tr>
+                            <tr><td>New users</td><td class="val">67,333</td></tr>
+                            <tr><td>Sessions</td><td class="val">58,911</td></tr>
+                            <tr><td>First visits from t.co</td><td class="val">56,686</td></tr>
+                            <tr><td>Prior window active users</td><td class="val">84,846</td></tr>
                         </table>
                     </div>
                 </td>
                 <td>
                     <div class="box">
-                        <h3>Channel mix · 90,305 sessions</h3>
+                        <h3>Channel mix · 58,911 sessions</h3>
                         <table class="row">
-                            <tr><td>t.co / referral</td><td class="val">89,455</td></tr>
-                            <tr><td>Direct</td><td class="val">724 · was 916</td></tr>
-                            <tr><td>Google organic</td><td class="val">88 · was 67</td></tr>
-                            <tr><td>Bing organic</td><td class="val">16 · was 6</td></tr>
+                            <tr><td>t.co / referral</td><td class="val">57,536</td></tr>
+                            <tr><td>Direct</td><td class="val">1,049 · was 724</td></tr>
+                            <tr><td>Facebook paid</td><td class="val">296 · new</td></tr>
+                            <tr><td>Google organic</td><td class="val">100 · was 88</td></tr>
+                            <tr><td>Bing organic</td><td class="val">10 · was 16</td></tr>
                             <tr><td>Key events tracked</td><td class="val">0</td></tr>
                         </table>
                     </div>
                 </td>
             </tr>
         </table>
-        <div class="callout"><strong>Read this carefully:</strong> The jump is not a wave of homeowners. t.co sent about 99% of the sessions, and the average visit lasted about 2.3 seconds. Key events are still 0. One session came from chatgpt.com.</div>
+        <div class="callout"><strong>Read this carefully:</strong> The volume is still not a wave of homeowners. t.co sent about 98% of the sessions, and the average visit lasted about 2.2 seconds. Key events are still 0.</div>
     </div>
 
     <div class="section">
         <div class="kicker">Facebook &amp; Instagram · Meta</div>
         <h2>Twelve posts, one commercial plan out in front</h2>
-        <p>From Oct 19 to Nov 14, 12 Facebook posts added <strong>1,122 views</strong>, <strong>608 reach</strong>, and <strong>29 clicks</strong>. That is below the prior window’s 1,608 views and 58 clicks. Instagram rose to <strong>529 views</strong> and <strong>345 reach</strong>.</p>
+        <p>These Facebook and Instagram figures are still the Oct 19 – Nov 14 export. No newer Core Four Meta export was available for Nov 15 – Dec 18. From Oct 19 to Nov 14, 12 Facebook posts added <strong>1,122 views</strong>, <strong>608 reach</strong>, and <strong>29 clicks</strong>. That is below the prior window’s 1,608 views and 58 clicks. Instagram rose to <strong>529 views</strong> and <strong>345 reach</strong>.</p>
         <table class="cards">
             <tr>
                 <td><div class="k">Facebook post views</div><div class="v">1,122</div><div class="d">12 photo posts</div></td>
@@ -217,14 +218,14 @@
 
     <div class="section page-break">
         <div class="kicker">Google Search Console</div>
-        <h2>Clicks up. Impressions slipped. The homepage still takes the click.</h2>
-        <p>Final Search Console data runs Oct 19 – Nov 14, one day short of yesterday. It shows <strong>62 clicks, up 35%</strong> from 46, and <strong>9,097 impressions, down 4%</strong> from 9,491. That is about 337 impressions a day. <em>core four roofing</em> accounted for <strong>34</strong> of the clicks, up from 24.</p>
+        <h2>Impressions up. Clicks slipped. The homepage still takes the click.</h2>
+        <p>Final Search Console data runs Nov 15 – Dec 18. It shows <strong>47 clicks, down 24%</strong> from 62, and <strong>10,437 impressions, up 15%</strong> from 9,097. That is about 307 impressions a day. Average position improved from 33.7 to 32.3. <em>core four roofing</em> accounted for <strong>17</strong> of the clicks, down from 34.</p>
         <table class="cards">
             <tr>
-                <td><div class="k">Impressions</div><div class="v">9,097</div><div class="d">↓ 4% vs Sep 21 – Oct 18</div></td>
-                <td><div class="k">Clicks</div><div class="v">62</div><div class="d">↑ 35% · about 2.3 / day</div></td>
-                <td><div class="k">Homepage clicks</div><div class="v">54</div><div class="d">46 main · 5 www · 3 http www</div></td>
-                <td><div class="k">Brand query clicks</div><div class="v">34</div><div class="d">+42%</div></td>
+                <td><div class="k">Impressions</div><div class="v">10,437</div><div class="d">↑ 15% vs Oct 19 – Nov 14</div></td>
+                <td><div class="k">Clicks</div><div class="v">47</div><div class="d">↓ 24% · about 1.4 / day</div></td>
+                <td><div class="k">Homepage clicks</div><div class="v">39</div><div class="d">38 main · 1 www</div></td>
+                <td><div class="k">Brand query clicks</div><div class="v">17</div><div class="d">−50%</div></td>
             </tr>
         </table>
         <table class="split">
@@ -233,11 +234,11 @@
                     <div class="box">
                         <h3>Window snapshot</h3>
                         <table class="row">
-                            <tr><td>Clicks</td><td class="val">62 · +35%</td></tr>
-                            <tr><td>Impressions</td><td class="val">9,097 · −4%</td></tr>
-                            <tr><td>Image search</td><td class="val">0 clicks · 78 impressions</td></tr>
-                            <tr><td>United States clicks</td><td class="val">54 of 62</td></tr>
-                            <tr><td>Prior window clicks</td><td class="val">46 · Sep 21 – Oct 18</td></tr>
+                            <tr><td>Clicks</td><td class="val">47 · −24%</td></tr>
+                            <tr><td>Impressions</td><td class="val">10,437 · +15%</td></tr>
+                            <tr><td>Image search</td><td class="val">0 clicks · 380 impressions</td></tr>
+                            <tr><td>United States clicks</td><td class="val">40 of 47</td></tr>
+                            <tr><td>Prior window clicks</td><td class="val">62 · Oct 19 – Nov 14</td></tr>
                         </table>
                     </div>
                 </td>
@@ -245,12 +246,14 @@
                     <div class="box">
                         <h3>Clicks by country</h3>
                         <table class="row">
-                            <tr><td>United States</td><td class="val">54</td></tr>
-                            <tr><td>Pakistan</td><td class="val">3</td></tr>
-                            <tr><td>United Kingdom</td><td class="val">2</td></tr>
-                            <tr><td>Bangladesh</td><td class="val">1</td></tr>
-                            <tr><td>India</td><td class="val">1</td></tr>
-                            <tr><td>Mexico</td><td class="val">1</td></tr>
+                            <tr><td>United States</td><td class="val">40</td></tr>
+                            <tr><td>Egypt</td><td class="val">1</td></tr>
+                            <tr><td>United Kingdom</td><td class="val">1</td></tr>
+                            <tr><td>Honduras</td><td class="val">1</td></tr>
+                            <tr><td>Morocco</td><td class="val">1</td></tr>
+                            <tr><td>Pakistan</td><td class="val">1</td></tr>
+                            <tr><td>Philippines</td><td class="val">1</td></tr>
+                            <tr><td>South Africa</td><td class="val">1</td></tr>
                         </table>
                     </div>
                 </td>
@@ -261,7 +264,7 @@
     <div class="section">
         <div class="kicker">Queries &amp; pages</div>
         <h2>The brand query, then the homepage</h2>
-        <p>Search Console attached 43 of the 62 clicks to a query. <em>core four roofing</em> led with 34. The homepage addresses took 54 clicks. Sugar Land, financing, service areas, and Conroe also recorded clicks. Two of the single clicks were job queries, not roofing searches.</p>
+        <p>Search Console attached 19 of the 47 clicks to a query. <em>core four roofing</em> led with 17. The homepage addresses took 39 clicks. Tomball, the sagging-ridge post, About, the golf-ball hail post, tile roofs, service areas, and the flat-roof lifespan post also recorded a click.</p>
         <table class="split">
             <tr>
                 <td>
@@ -296,8 +299,8 @@
 
     <div class="section">
         <div class="kicker">Press</div>
-        <h2>Seven articles this month name Core Four</h2>
-        <p>Two ran in the Texas Gazette on Oct 19. Five ran in Dock Line Magazine between Oct 2 and Oct 13. The Gazette labels its pieces as partner articles.</p>
+        <h2>Eight articles name Core Four</h2>
+        <p>A new Texas Gazette partner article ran Dec 4. Two Gazette pieces from Oct 19 were updated Nov 25 and Nov 26. Five Dock Line Magazine stories from Oct 2 to Oct 13 still name Core Four.</p>
         <table class="data">
             <tr><th>Date</th><th>Publication</th><th>Article</th><th></th></tr>
             @foreach($perf['press'] as $story)
@@ -317,7 +320,7 @@
         <table class="split">
             <tr>
                 <td><div class="box"><h3>Double down on Maps</h3><p>Maps accounts for 120 of 207 listing views in this window, up 32%, and 51 of the 82 actions were direction requests. Photos, posts, and review replies keep that path full.</p></div></td>
-                <td><div class="box"><h3>Activate city landings</h3><p>71 residential &amp; commercial city pages are live. Next: internal links, GBP area posts, and local content so each market starts ranking.</p></div></td>
+                <td><div class="box"><h3>Activate city landings</h3><p>{{ $perf['landings']['residential']['count'] + $perf['landings']['commercial']['count'] }} residential and commercial city pages are live. Next: internal links, GBP area posts, and local content so each market starts ranking.</p></div></td>
             </tr>
         </table>
         <div class="box" style="margin-top:8px"><h3>Track conversions</h3><p>Key events in GA4 are still at zero. Wiring form submits and call clicks will show not just traffic gained — but leads gained. Paid residential leads sit on the Ads plan; review protection sits on Review Shield.</p></div>
@@ -326,13 +329,13 @@
     <div class="section page-break">
         <div class="kicker">Local SEO expansion</div>
         <h2>Residential &amp; commercial landing pages</h2>
-        <p>We’ve published <strong>71 city landing pages</strong> — {{ $perf['landings']['residential']['count'] }} residential in Houston metro and {{ $perf['landings']['commercial']['count'] }} commercial across Houston, Austin, and Dallas–Fort Worth.</p>
+        <p>We’ve published <strong>{{ $perf['landings']['residential']['count'] + $perf['landings']['commercial']['count'] }} city landing pages</strong> — {{ $perf['landings']['residential']['count'] }} residential in Houston metro and {{ $perf['landings']['commercial']['count'] }} commercial across Houston, Austin, and Dallas–Fort Worth.</p>
         <table class="cards">
             <tr>
                 <td><div class="k">Residential landings</div><div class="v">{{ $perf['landings']['residential']['count'] }}</div><div class="d">Houston metro</div></td>
                 <td><div class="k">Commercial landings</div><div class="v">{{ $perf['landings']['commercial']['count'] }}</div><div class="d">Houston · Austin · DFW</div></td>
                 <td><div class="k">Texas markets</div><div class="v">3</div><div class="d">Houston · Austin · DFW</div></td>
-                <td><div class="k">Updated</div><div class="v">Oct 20</div><div class="d">2026</div></td>
+                <td><div class="k">Updated</div><div class="v">Dec 20</div><div class="d">2026</div></td>
             </tr>
         </table>
         @foreach(['residential' => 'Residential landing pages', 'commercial' => 'Commercial landing pages'] as $type => $title)
