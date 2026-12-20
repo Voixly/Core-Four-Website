@@ -142,7 +142,7 @@ class EmailThreadService
         $lead->log(null, 'email', 'Email reply: '.mb_substr(trim((string) $snippet), 0, 180));
     }
 
-    public function sendStaffReply(Conversation $conversation, User $user, string $body): void
+    public function sendStaffReply(Conversation $conversation, ?User $user, string $body): void
     {
         $email = strtolower(trim((string) $conversation->email));
         if ($conversation->channel !== 'email' || ! filter_var($email, FILTER_VALIDATE_EMAIL)) {
@@ -172,7 +172,7 @@ class EmailThreadService
         $sent = Mail::to($email)->send(new StaffReplyMail(
             $body,
             $subject,
-            $user->name,
+            $user?->name ?: 'Core Four Roofing',
             $replyTo,
             $previous ? (string) $previous : null,
         ));
@@ -185,12 +185,12 @@ class EmailThreadService
 
         $conversation->messages()->create([
             'sender' => 'staff',
-            'user_id' => $user->id,
+            'user_id' => $user?->id,
             'body' => $body,
             'external_id' => $resendId !== '' ? $resendId : null,
         ]);
         $conversation->update([
-            'assigned_to' => $user->id,
+            'assigned_to' => $user?->id,
             'status' => 'open',
             'awaiting_staff' => false,
             'last_message_at' => now(),

@@ -137,6 +137,7 @@ Disallow: /login
 Disallow: /account
 Disallow: /preview
 Disallow: /reviews
+Disallow: /api
 
 User-agent: Googlebot
 Allow: /

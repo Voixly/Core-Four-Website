@@ -229,17 +229,17 @@ class JobService
         return $user;
     }
 
-    public function storeDocument(Job $job, UploadedFile $file, User $actor, array $data): JobDocument
+    public function storeDocument(Job $job, UploadedFile $file, ?User $actor, array $data): JobDocument
     {
         $path = $file->store((string) $job->id, 'documents');
-        $visibility = $data['visibility'] ?? ($actor->isCustomer() ? 'customer' : 'staff');
+        $visibility = $data['visibility'] ?? ($actor?->isCustomer() ? 'customer' : 'staff');
         $requestId = $data['request_id'] ?? null;
         if ($requestId && ! $job->documentRequests()->whereKey($requestId)->exists()) {
             $requestId = null;
         }
 
         $document = $job->documents()->create([
-            'user_id' => $actor->id,
+            'user_id' => $actor?->id,
             'request_id' => $requestId,
             'category' => $data['category'] ?? 'other',
             'path' => $path,
@@ -256,7 +256,7 @@ class JobService
 
         $job->log($actor, 'document', $document->original_name, $visibility === 'customer');
 
-        if ($actor->isCustomer()) {
+        if ($actor?->isCustomer()) {
             $this->notifyOffice($job, $document);
         }
 
