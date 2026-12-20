@@ -9,7 +9,7 @@
 <div class="perf">
     <div class="perf-hero">
         <p class="perf-kicker">Prepared {{ $perf['meta']['prepared'] }} · Tomball HQ</p>
-        <h2>Year-to-date digital growth</h2>
+        <h2>Latest window digital growth</h2>
         <p>Website, Google Business, search, and Meta social reach for Tomball &amp; Greater Houston — the same areas as the original client report.</p>
     </div>
 
@@ -42,7 +42,7 @@
             <article class="perf-gain">
                 <span>Website visitors gained</span>
                 <b data-count="58129">58,129</b>
-                <em>56,686 first visits from t.co</em>
+                <em>56,686 active users first arrived from t.co</em>
                 <small>Active users · Nov 15 – Dec 18</small>
             </article>
             <article class="perf-gain">
@@ -129,8 +129,7 @@
                 <div class="perf-metrics">
                     <div><span>Profile rating</span><strong>4.9 <small>108 reviews</small></strong></div>
                     <div><span>New reviews</span><strong>9+ <small>on the profile</small></strong></div>
-                    <div><span>Insights average</span><strong>0 <small>this window’s card</small></strong></div>
-                    <div><span>Prior verified window</span><strong>207 <small>views · Oct 19 – Nov 13</small></strong></div>
+                    <div><span>Insights card rating</span><strong>0 <small>this window only · profile stays 4.9</small></strong></div>
                 </div>
             </div>
             <div class="panel">
@@ -147,7 +146,7 @@
     <section class="perf-section" id="website">
         <p class="perf-kicker">Website · Google Analytics 4</p>
         <h2>Still a spike, mostly from t.co</h2>
-        <p class="perf-lead">From Nov 15 to Dec 18, Analytics recorded <strong>58,129 active users</strong>, <strong>67,333 new users</strong>, and <strong>58,911 sessions</strong>. <strong>57,536 sessions — about 98% — came from t.co</strong>, the Twitter link shortener. Average engagement was <strong>2.2 seconds</strong>. Direct sessions were <strong>1,049</strong>, up from 724. Google organic was <strong>100</strong>, up from 88. Paid Facebook sent 296 sessions.</p>
+        <p class="perf-lead">From Nov 15 to Dec 18, Analytics recorded <strong>58,129 active users</strong>, <strong>67,333 new users</strong>, and <strong>58,911 sessions</strong>. <strong>57,536 sessions — about 98% — came from t.co</strong>, the Twitter link shortener. Average engagement was <strong>2.2 seconds</strong>. Direct sessions were <strong>1,049</strong>, up from 717. Google organic was <strong>100</strong>, up from 88. Paid Facebook sent 296 sessions.</p>
         <div class="perf-compare">
             <div><span>Active users</span><b>58,129</b><em>Nov 15 – Dec 18 · down 31%</em></div>
             <div><span>Sessions from t.co</span><b>57,536</b><em>About 98% of 58,911 sessions</em></div>
@@ -166,8 +165,8 @@
                     <div><span>Active users</span><strong>58,129</strong></div>
                     <div><span>New users</span><strong>67,333</strong></div>
                     <div><span>Sessions</span><strong>58,911</strong></div>
-                    <div><span>First visits from t.co</span><strong>56,686</strong></div>
-                    <div><span>Prior window active users</span><strong>84,846 <small>Oct 19 – Nov 15</small></strong></div>
+                    <div><span>Active users first from t.co</span><strong>56,686</strong></div>
+                    <div><span>Prior window active users</span><strong>84,811 <small>Oct 19 – Nov 14</small></strong></div>
                 </div>
                 <div class="perf-callout" style="margin-top:1.1rem">
                     <strong>Read this carefully:</strong>
@@ -186,7 +185,7 @@
                 <p class="perf-sub">58,911 sessions · Source: GA4</p>
                 <div class="perf-metrics">
                     <div><span>t.co / referral</span><strong>57,536 <small>Twitter links</small></strong></div>
-                    <div><span>Direct</span><strong>1,049 <small>was 724</small></strong></div>
+                    <div><span>Direct</span><strong>1,049 <small>was 717</small></strong></div>
                     <div><span>Facebook paid</span><strong>296 <small>new this window</small></strong></div>
                     <div><span>Google organic</span><strong>100 <small>was 88</small></strong></div>
                     <div><span>Bing organic</span><strong>10 <small>was 16</small></strong></div>
@@ -432,7 +431,7 @@
     <section class="perf-section" id="outlook">
         <p class="perf-kicker">Forward look</p>
         <h2>Keep the momentum</h2>
-        <p class="perf-lead">The foundation is in place. The gains below are the clearest proof points to carry into H2 — and the opportunities that will multiply them.</p>
+        <p class="perf-lead">The foundation is in place. The gains below are the clearest proof points to carry into the next stretch — and the opportunities that will multiply them.</p>
         <div class="perf-stories">
             <article>
                 <h3>Double down on Maps</h3>
@@ -491,7 +490,7 @@
         <h2>Business listings are live across the web</h2>
         <p class="perf-lead">The Tomball HQ listing — 22955 Texas 249 Ste 26, (281) 541-0027 — is <strong>connected on {{ $perf['listings']['count'] }} directories</strong>, including Google, Apple, Bing, Yelp, Nextdoor, MapQuest, and BBB. That’s NAP consistency at scale so customers find the same name, address, and phone wherever they search.</p>
         <div class="perf-compare">
-            <div><span>Directories connected</span><b>{{ $perf['listings']['count'] }}</b><em>Active listings · Sep 21, 2026</em></div>
+            <div><span>Directories connected</span><b>{{ $perf['listings']['count'] }}</b><em>Active listings · Dec 20, 2026</em></div>
             <div><span>Public listing links</span><b>{{ $perf['listings']['linked'] }}</b><em>Click any chip with a link to open</em></div>
             <div><span>Location published</span><b>1</b><em>Tomball HQ on every connected directory</em></div>
         </div>
@@ -656,7 +655,7 @@ new Chart(document.getElementById('genaiChart'), {
 
 new Chart(document.getElementById('deviceChart'), {
   type: 'doughnut',
-  data: { labels: data.countries.labels, datasets: [{ data: data.countries.data, backgroundColor: [brand, brandMid, lime, '#45664f', '#8aa890', '#dbd7cf'], borderWidth: 0 }] },
+  data: { labels: data.countries.labels, datasets: [{ data: data.countries.data, backgroundColor: [brand, brandMid, lime, '#45664f', '#8aa890', '#dbd7cf', '#7aa36a', '#c5d5b8'], borderWidth: 0 }] },
   options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, usePointStyle: true } } }, cutout: '62%' }
 });
 

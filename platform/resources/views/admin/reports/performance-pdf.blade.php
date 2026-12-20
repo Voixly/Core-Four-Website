@@ -26,7 +26,7 @@
         .callout strong { color: #fff; }
         table.data { width: 100%; border-collapse: collapse; margin: 6px 0 10px; }
         table.data th { text-align: left; font-size: 8px; text-transform: uppercase; letter-spacing: 0.08em; color: #3d6b4a; border-bottom: 1px solid #dbd7cf; padding: 5px 4px; }
-        table.data td { border-bottom: 1px solid #ece8e0; padding: 5px 4px; color: #144b24; }
+        table.data td { border-bottom: 1px solid #ece8e0; padding: 5px 4px; color: #144b24; word-break: break-word; }
         table.data .num { text-align: right; }
         .split { width: 100%; border-collapse: collapse; }
         .split > td { width: 50%; vertical-align: top; padding: 0 8px 0 0; }
@@ -44,7 +44,7 @@
     <div class="cover">
         <div class="meta">Confidential client report · Prepared {{ $perf['meta']['prepared'] }}</div>
         <h1>Performance report <span class="lime">2026</span></h1>
-        <p>Year-to-date digital growth — website, Google Business, search, and Meta social reach for Tomball &amp; Greater Houston.</p>
+        <p>Latest window digital growth — website, Google Business, search, and Meta social reach for Tomball &amp; Greater Houston.</p>
         <p style="margin-top:10px">{{ $perf['meta']['ytd'] }} · {{ $perf['meta']['location'] }}</p>
     </div>
 
@@ -112,7 +112,7 @@
         </table>
         <div class="box" style="margin-top:8px">
             <h3>The rating</h3>
-            <p>The profile shows <strong>4.9</strong> from <strong>108 reviews</strong>, with <strong>9+ new</strong>. This window’s insights card shows an average rating of <strong>0</strong>.</p>
+            <p>The profile shows <strong>4.9</strong> from <strong>108 reviews</strong>, with <strong>9+ new</strong>. This window’s insights card shows an average rating of <strong>0</strong>; that card is separate from the public 4.9.</p>
         </div>
         <div class="callout"><strong>Client takeaway:</strong> Views rose 8% from last year, and interactions fell 18%. About 1 in 5 people who saw the profile interacted. Maps views rose 34%, almost entirely because desktop Maps jumped 138%. Search views slipped 7%.</div>
     </div>
@@ -120,7 +120,7 @@
     <div class="section page-break">
         <div class="kicker">Website · Google Analytics 4</div>
         <h2>Still a spike, mostly from t.co</h2>
-        <p>From Nov 15 to Dec 18, Analytics recorded <strong>58,129 active users</strong>, <strong>67,333 new users</strong>, and <strong>58,911 sessions</strong>. <strong>57,536 sessions — about 98% — came from t.co</strong>. Average engagement was <strong>2.2 seconds</strong>. Direct sessions were 1,049, up from 724. Google organic was 100, up from 88. Paid Facebook sent 296 sessions.</p>
+        <p>From Nov 15 to Dec 18, Analytics recorded <strong>58,129 active users</strong>, <strong>67,333 new users</strong>, and <strong>58,911 sessions</strong>. <strong>57,536 sessions — about 98% — came from t.co</strong>. Average engagement was <strong>2.2 seconds</strong>. Direct sessions were 1,049, up from 717. Google organic was 100, up from 88. Paid Facebook sent 296 sessions.</p>
         <table class="cards">
             <tr>
                 <td><div class="k">Active users</div><div class="v">58,129</div><div class="d">Nov 15 – Dec 18 · down 31%</div></td>
@@ -138,8 +138,8 @@
                             <tr><td>Active users</td><td class="val">58,129</td></tr>
                             <tr><td>New users</td><td class="val">67,333</td></tr>
                             <tr><td>Sessions</td><td class="val">58,911</td></tr>
-                            <tr><td>First visits from t.co</td><td class="val">56,686</td></tr>
-                            <tr><td>Prior window active users</td><td class="val">84,846</td></tr>
+                            <tr><td>Active users first from t.co</td><td class="val">56,686</td></tr>
+                            <tr><td>Prior window · Oct 19 – Nov 14</td><td class="val">84,811</td></tr>
                         </table>
                     </div>
                 </td>
@@ -148,7 +148,7 @@
                         <h3>Channel mix · 58,911 sessions</h3>
                         <table class="row">
                             <tr><td>t.co / referral</td><td class="val">57,536</td></tr>
-                            <tr><td>Direct</td><td class="val">1,049 · was 724</td></tr>
+                            <tr><td>Direct</td><td class="val">1,049 · was 717</td></tr>
                             <tr><td>Facebook paid</td><td class="val">296 · new</td></tr>
                             <tr><td>Google organic</td><td class="val">100 · was 88</td></tr>
                             <tr><td>Bing organic</td><td class="val">10 · was 16</td></tr>
@@ -280,35 +280,27 @@
         <div class="kicker">Queries &amp; pages</div>
         <h2>The brand query, then the homepage</h2>
         <p>Search Console attached 19 of the 47 clicks to a query. <em>core four roofing</em> led with 17. The homepage addresses took 39 clicks. Tomball, the sagging-ridge post, About, the golf-ball hail post, tile roofs, service areas, and the flat-roof lifespan post also recorded a click.</p>
-        <table class="split">
-            <tr>
-                <td>
-                    <h3>Top search queries</h3>
-                    <table class="data">
-                        <tr><th>Query</th><th class="num">Clicks</th><th class="num">Vs prior</th></tr>
-                        @foreach($perf['queries'] as $query)
-                            <tr>
-                                <td>{{ $query['query'] }}</td>
-                                <td class="num">{{ $query['clicks'] }}</td>
-                                <td class="num">{{ $query['change'] }}</td>
-                            </tr>
-                        @endforeach
-                    </table>
-                </td>
-                <td>
-                    <h3>Top landing pages</h3>
-                    <table class="data">
-                        <tr><th>Page</th><th class="num">Clicks</th><th class="num">Vs prior</th></tr>
-                        @foreach($perf['pages'] as $page)
-                            <tr>
-                                <td>{{ $page['page'] }}</td>
-                                <td class="num">{{ $page['clicks'] }}</td>
-                                <td class="num">{{ $page['change'] }}</td>
-                            </tr>
-                        @endforeach
-                    </table>
-                </td>
-            </tr>
+        <h3>Top search queries</h3>
+        <table class="data">
+            <tr><th>Query</th><th class="num">Clicks</th><th class="num">Vs prior</th></tr>
+            @foreach($perf['queries'] as $query)
+                <tr>
+                    <td>{{ $query['query'] }}</td>
+                    <td class="num">{{ $query['clicks'] }}</td>
+                    <td class="num">{{ $query['change'] }}</td>
+                </tr>
+            @endforeach
+        </table>
+        <h3>Top landing pages</h3>
+        <table class="data">
+            <tr><th>Page</th><th class="num">Clicks</th><th class="num">Vs prior</th></tr>
+            @foreach($perf['pages'] as $page)
+                <tr>
+                    <td>{{ $page['page'] }}</td>
+                    <td class="num">{{ $page['clicks'] }}</td>
+                    <td class="num">{{ $page['change'] }}</td>
+                </tr>
+            @endforeach
         </table>
     </div>
 
@@ -369,7 +361,7 @@
         <p>The Tomball HQ listing — 22955 Texas 249 Ste 26, (281) 541-0027 — is connected on <strong>{{ $perf['listings']['count'] }} directories</strong>. Same name, address, and phone wherever customers search.</p>
         <table class="cards">
             <tr>
-                <td><div class="k">Directories connected</div><div class="v">{{ $perf['listings']['count'] }}</div><div class="d">Sep 21, 2026</div></td>
+                <td><div class="k">Directories connected</div><div class="v">{{ $perf['listings']['count'] }}</div><div class="d">Dec 20, 2026</div></td>
                 <td><div class="k">Public listing links</div><div class="v">{{ $perf['listings']['linked'] }}</div><div class="d">Openable profiles</div></td>
                 <td><div class="k">Location published</div><div class="v">1</div><div class="d">Tomball HQ</div></td>
                 <td><div class="k">Priority platforms</div><div class="v">{{ count($perf['listings']['featured']) }}</div><div class="d">Maps, Siri, Yelp, BBB</div></td>

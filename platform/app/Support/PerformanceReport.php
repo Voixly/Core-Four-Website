@@ -15,7 +15,7 @@ class PerformanceReport
 
     public string $gaWindow = 'Nov 15 – Dec 18, 2026';
 
-    public string $ytd = 'Search, analytics, social, and listing through Dec 18, 2026';
+    public string $ytd = 'Latest window · search, analytics, social, and listing through Dec 18, 2026';
 
     public string $prepared = 'Dec 20, 2026';
 
