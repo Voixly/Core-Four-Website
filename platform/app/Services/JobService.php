@@ -349,6 +349,8 @@ class JobService
             ->where('lead_id', $lead->id)
             ->where('status', 'scheduled')
             ->update(['status' => 'skipped', 'error' => 'Paused — active job']);
+
+        app(\App\Services\LeadService::class)->stopResidentialCampaign($lead, 'Inspection already booked.');
     }
 
     protected function notifyCustomers(Job $job, object $mailable): void

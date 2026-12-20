@@ -18,7 +18,7 @@
             <div class="guide-cta-head">
                 <p class="kicker">Free roofing guides</p>
                 <h2>Know what to do before you call.</h2>
-                <p>Leave your info, we email the PDF. A Tomball estimator can follow up — unsubscribe anytime.</p>
+                <p>Leave your info and we email the PDF. Unsubscribe anytime.</p>
             </div>
             <div class="guide-cta-grid">
                 @foreach($guides as $guide)

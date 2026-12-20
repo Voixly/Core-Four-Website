@@ -19,6 +19,7 @@ use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\PasswordResetController;
 use App\Http\Controllers\Public\ChatWidgetController;
+use App\Http\Controllers\Public\EmailUnsubscribeController;
 use App\Http\Controllers\Public\LeadFormController;
 use App\Http\Controllers\Public\PageController;
 use App\Http\Controllers\Public\ProspectIntakeController;
@@ -84,6 +85,9 @@ Route::permanentRedirect('/hiring', '/careers/');
 
 Route::get('/thank-you/', [PageController::class, 'thanks'])->name('thanks');
 Route::get('/privacy-policy/', [PageController::class, 'privacy'])->name('privacy');
+Route::match(['get', 'post'], '/email/unsubscribe/{lead}', EmailUnsubscribeController::class)
+    ->middleware('signed')
+    ->name('email.unsubscribe');
 Route::get('/terms/', [PageController::class, 'terms'])->name('terms');
 Route::get('/guides/', [PageController::class, 'guides'])->name('guides');
 Route::get('/guides/{slug}/', [PageController::class, 'guide'])->name('guides.show');

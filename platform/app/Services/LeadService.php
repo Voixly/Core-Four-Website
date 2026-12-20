@@ -8,6 +8,7 @@ use App\Models\EmailSend;
 use App\Models\Lead;
 use App\Models\User;
 use App\Support\LeadTypeColumn;
+use App\Support\ResidentialEmailSchema;
 use Database\Seeders\EmailSequenceSeeder;
 use Illuminate\Support\Facades\Mail;
 
@@ -53,6 +54,9 @@ class LeadService
         ]);
 
         $lead->log($actor, 'created', 'Lead captured from '.$lead->source);
+        if ($this->isInspectionRequest($lead)) {
+            $this->stopResidentialCampaign($lead, 'They asked for an inspection.');
+        }
         $this->enroll($lead);
         $this->notifyOffice($lead);
 
@@ -119,8 +123,9 @@ class LeadService
 
     public function enroll(Lead $lead): void
     {
+        ResidentialEmailSchema::ensure();
         $name = $this->sequenceName($lead);
-        if (! $lead->email || $name === null) {
+        if (! $lead->email || $name === null || $this->emailIsUnsubscribed($lead)) {
             return;
         }
 
@@ -208,7 +213,73 @@ class LeadService
             return null;
         }
 
-        return $commercial ? 'Commercial 12-month nurture' : 'Residential 12-month nurture';
+        if ($commercial) {
+            return 'Commercial 12-month nurture';
+        }
+
+        if ($lead->source !== 'guide' || $this->hasInspectionRequest($lead)) {
+            return null;
+        }
+
+        return 'Residential inspection emails';
+    }
+
+    public function stopResidentialCampaign(Lead $lead, string $reason): void
+    {
+        $email = strtolower(trim((string) $lead->email));
+        if ($email === '') {
+            return;
+        }
+
+        $ids = Lead::query()->whereRaw('lower(email) = ?', [$email])->pluck('id');
+        $stepIds = EmailSequence::query()
+            ->whereIn('name', ['Residential inspection emails', 'Residential 12-month nurture'])
+            ->with('steps')
+            ->get()
+            ->flatMap(fn (EmailSequence $sequence) => $sequence->steps->pluck('id'));
+
+        if ($stepIds->isEmpty() || $ids->isEmpty()) {
+            return;
+        }
+
+        EmailSend::query()
+            ->whereIn('lead_id', $ids)
+            ->whereIn('email_step_id', $stepIds)
+            ->where('status', 'scheduled')
+            ->update(['status' => 'skipped', 'error' => $reason]);
+    }
+
+    private function isInspectionRequest(Lead $lead): bool
+    {
+        return in_array($lead->source, ['website', 'chat', 'responded'], true)
+            && ! in_array($lead->type, ['commercial', 'coatings'], true);
+    }
+
+    private function hasInspectionRequest(Lead $lead): bool
+    {
+        $email = strtolower(trim((string) $lead->email));
+        if ($email === '') {
+            return false;
+        }
+
+        return Lead::query()
+            ->whereRaw('lower(email) = ?', [$email])
+            ->whereIn('source', ['website', 'chat', 'responded'])
+            ->whereNotIn('type', ['commercial', 'coatings'])
+            ->exists();
+    }
+
+    private function emailIsUnsubscribed(Lead $lead): bool
+    {
+        $email = strtolower(trim((string) $lead->email));
+        if ($email === '') {
+            return false;
+        }
+
+        return Lead::query()
+            ->whereRaw('lower(email) = ?', [$email])
+            ->whereNotNull('email_unsubscribed_at')
+            ->exists();
     }
 
     public function promote(Lead $lead, ?User $actor = null, string $reason = 'Marked as responded.'): Lead

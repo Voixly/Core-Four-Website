@@ -14,7 +14,13 @@ class Lead extends Model
     protected $fillable = [
         'name', 'email', 'phone', 'zip', 'city', 'type', 'need',
         'status', 'source', 'page_url', 'assigned_to', 'notes', 'job_id',
+        'email_unsubscribed_at',
     ];
+
+    protected function casts(): array
+    {
+        return ['email_unsubscribed_at' => 'datetime'];
+    }
 
     public function typeLabel(): string
     {

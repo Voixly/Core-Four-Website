@@ -22,7 +22,7 @@ class EmailController extends Controller
     public function index(): View
     {
         $required = [
-            'Residential 12-month nurture',
+            'Residential inspection emails',
             'Commercial 12-month nurture',
             'Residential prospect outreach',
             'Commercial prospect outreach',
@@ -44,7 +44,7 @@ class EmailController extends Controller
             }
         }
 
-        $sequences = EmailSequence::query()->with('steps')->withCount('steps')->get()->sortBy(function (EmailSequence $sequence) use ($required) {
+        $sequences = EmailSequence::query()->with(['steps' => fn ($query) => $query->where('is_active', true)])->withCount(['steps' => fn ($query) => $query->where('is_active', true)])->get()->sortBy(function (EmailSequence $sequence) use ($required) {
             $place = array_search($sequence->name, $required, true);
 
             return $place === false ? 100 : $place;
@@ -55,7 +55,7 @@ class EmailController extends Controller
 
     public function show(EmailSequence $sequence): View
     {
-        $sequence->load('steps');
+        $sequence->load(['steps' => fn ($query) => $query->where('is_active', true)]);
         $reviewMailsSent = 0;
         if (str_contains(strtolower($sequence->name), 'review')) {
             ReviewMailSchema::ensure();
@@ -77,6 +77,7 @@ class EmailController extends Controller
         $data = $request->validate([
             'delay_days' => ['required', 'integer', 'min:0', 'max:400'],
             'subject' => ['required', 'string', 'max:190'],
+            'preview' => ['nullable', 'string', 'max:190'],
             'body' => ['required', 'string'],
             'is_active' => ['nullable', 'boolean'],
         ]);

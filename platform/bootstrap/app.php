@@ -25,6 +25,7 @@ return Application::configure(basePath: dirname(__DIR__))
             'prospects',
             'prospects/',
             'resend/inbound',
+            'email/unsubscribe/*',
         ]);
         $middleware->web(append: [
             \App\Http\Middleware\EnsureTrailingSlash::class,

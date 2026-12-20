@@ -6,6 +6,7 @@ use App\Models\City;
 use App\Models\Setting;
 use App\Support\EmailReplySchema;
 use App\Support\JobNimbusSchema;
+use App\Support\ResidentialEmailSchema;
 use App\Support\ReviewMailSchema;
 use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Facades\Blade;
@@ -57,6 +58,7 @@ class AppServiceProvider extends ServiceProvider
             EmailReplySchema::ensure();
             JobNimbusSchema::ensure();
             ReviewMailSchema::ensure();
+            ResidentialEmailSchema::ensure();
         } catch (\Throwable) {
             // The chat page can add the columns on the next request.
         }

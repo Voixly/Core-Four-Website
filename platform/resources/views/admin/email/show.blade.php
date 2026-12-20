@@ -12,6 +12,7 @@
         <article class="email-step" id="step-{{ $step->id }}">
             <p class="email-step-meta">Day {{ $step->delay_days }} · {{ $step->is_active ? 'active' : 'paused' }}</p>
             <h4>{{ $step->subject }}</h4>
+            @if($step->preview)<p>{{ $step->preview }}</p>@endif
             <div class="email-step-body">{{ $step->body }}</div>
             <p>
                 <a class="btn" href="{{ route('admin.email.edit', $step) }}">Edit</a>

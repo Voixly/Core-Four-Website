@@ -6,7 +6,7 @@
     <div class="wrap review-wrap">
         <p class="kicker">Free PDFs</p>
         <h1>Guides for homeowners and property managers</h1>
-        <p class="review-lede">Leave your info, we email the file. That starts the matching 12-month sequence from the Tomball office — unsubscribe anytime.</p>
+        <p class="review-lede">Leave your info and we email the file. A residential guide starts three short notes over two weeks, unless you already asked for an inspection. Unsubscribe anytime.</p>
     </div>
 </section>
 <section class="section section--tight">

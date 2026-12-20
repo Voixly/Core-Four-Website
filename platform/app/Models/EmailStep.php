@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class EmailStep extends Model
 {
-    protected $fillable = ['email_sequence_id', 'position', 'delay_days', 'subject', 'body', 'is_active'];
+    protected $fillable = ['email_sequence_id', 'position', 'delay_days', 'subject', 'preview', 'body', 'is_active'];
 
     protected function casts(): array
     {
