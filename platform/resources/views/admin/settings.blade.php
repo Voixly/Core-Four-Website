@@ -24,7 +24,8 @@
         Last send run:
         <strong>{{ $mail['last_run_at'] ?: 'has not run yet' }}</strong>
         @if(!empty($mail['last_result']))
-            · {{ $mail['last_result']['sent'] ?? 0 }} sent,
+            · {{ $mail['last_result']['processed'] ?? 0 }} checked,
+            {{ $mail['last_result']['sent'] ?? 0 }} sent,
             {{ $mail['last_result']['skipped'] ?? 0 }} skipped,
             {{ $mail['last_result']['failed'] ?? 0 }} failed
         @endif

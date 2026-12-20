@@ -60,6 +60,17 @@ class NurtureSender
                 $query->where('scheduled_at', '>=', now()->subDays(self::OVERDUE_DAYS));
             }
 
+            $query->whereNotExists(function ($sub) {
+                $sub->selectRaw('1')
+                    ->from('email_sends as earlier_sends')
+                    ->join('email_steps as earlier_steps', 'earlier_steps.id', '=', 'earlier_sends.email_step_id')
+                    ->join('email_steps as current_steps', 'current_steps.id', '=', 'email_sends.email_step_id')
+                    ->whereColumn('earlier_sends.lead_id', 'email_sends.lead_id')
+                    ->where('earlier_sends.status', 'scheduled')
+                    ->whereColumn('earlier_steps.email_sequence_id', 'current_steps.email_sequence_id')
+                    ->whereColumn('earlier_steps.delay_days', '<', 'current_steps.delay_days');
+            });
+
             $sends = $query->limit(max(1, $limit))->get();
             $result = $empty;
             $result['held'] = $this->overdueCount();

@@ -117,6 +117,6 @@ class SettingController extends Controller
             return 'Mail is already sending. Refresh in a minute.';
         }
 
-        return $label.' checked: '.$result['sent'].' sent, '.$result['skipped'].' skipped, '.$result['failed'].' failed.';
+        return $label.' checked: '.$result['processed'].' looked at, '.$result['sent'].' sent, '.$result['skipped'].' skipped, '.$result['failed'].' failed.';
     }
 }
