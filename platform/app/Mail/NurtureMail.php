@@ -20,6 +20,8 @@ class NurtureMail extends Mailable
 
     public const RESIDENTIAL_SEQUENCE = 'Residential inspection emails';
 
+    public const RESIDENTIAL_OUTREACH = 'Residential prospect outreach';
+
     public function __construct(public EmailStep $step, public Lead $lead)
     {
     }
@@ -92,7 +94,7 @@ class NurtureMail extends Mailable
 
     protected function isResidentialCampaign(): bool
     {
-        return ($this->step->sequence?->name ?? '') === self::RESIDENTIAL_SEQUENCE;
+        return in_array($this->step->sequence?->name ?? '', [self::RESIDENTIAL_SEQUENCE, self::RESIDENTIAL_OUTREACH], true);
     }
 
     protected function cta(): array

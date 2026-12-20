@@ -31,17 +31,9 @@ class EmailController extends Controller
         ];
         try {
             (new EmailSequenceSeeder)->ensureReviewShield();
+            (new EmailSequenceSeeder)->run();
         } catch (\Throwable) {
             // The page still lists whatever emails already exist.
-        }
-
-        $present = EmailSequence::query()->whereIn('name', $required)->pluck('name');
-        if ($present->count() < count($required)) {
-            try {
-                (new EmailSequenceSeeder)->run();
-            } catch (\Throwable) {
-                // Show whatever sequences already exist.
-            }
         }
 
         $sequences = EmailSequence::query()->with(['steps' => fn ($query) => $query->where('is_active', true)])->withCount(['steps' => fn ($query) => $query->where('is_active', true)])->get()->sortBy(function (EmailSequence $sequence) use ($required) {

@@ -18,6 +18,7 @@ class EmailSequenceSeeder extends Seeder
         $this->seedResidential();
         $this->refreshResidentialCopyOnce();
         $this->refreshResidentialFirstEmailOnce();
+        $this->refreshResidentialProspectCopyOnce();
         $this->seedCommercial();
         $this->seedResidentialProspects();
         $this->seedCommercialProspects();
@@ -185,19 +186,73 @@ class EmailSequenceSeeder extends Seeder
             ]
         );
 
-        $steps = [
-            [0, 'Free roof inspection in {{city}}', "Hi {{first_name}},\n\nCore Four Roofing inspects homes across Greater Houston. If your roof in {{city}} took hail, has a leak, or is worn out, we will come look at it for free and tell you repair or replacement.\n\nCall (281) 541-0027 and ask for the free inspection. If water is coming in tonight, we are on call 24/7.\n\n— Core Four Roofing"],
-            [3, 'Hail damage you cannot see from the yard', "{{first_name}}, a Houston hail hit often looks fine from the driveway. The bruise is in the shingle, the flashing, and the soft metal. The ceiling stain shows up later, after the deck has been wet.\n\nWe will get on the roof in {{city}}, mark what the storm did, and put it in writing. The inspection is free. Call (281) 541-0027.\n\n— Core Four Roofing"],
-            [10, 'We will meet the adjuster with you', "Hi {{first_name}},\n\nIf this is a storm claim, you do not have to walk it alone. We inspect first. If a claim makes sense, we can meet the adjuster on the roof so the scope matches the damage. A lot of Texas claims get written as a patch when the roof needs to come off.\n\nCall (281) 541-0027.\n\n— Core Four Roofing"],
-            [21, 'Most replacements take 1 to 3 days', "{{first_name}}, people put the roof off because they picture a month of mess. On a normal house we tear off, dry in, and install in one to three days. You sleep in the house, and the yard is cleaned before we leave.\n\nThe first step in {{city}} is still the free inspection. Call (281) 541-0027.\n\n— Core Four Roofing"],
-            [35, 'Financing if the roof cannot wait', "Hi {{first_name}},\n\nIf the roof needs to happen this season and the cash is the holdup, we can set up financing through a lending partner. You see the payment before you sign. We do not invent a rate on the porch.\n\nCall (281) 541-0027 and we will start with the free inspection.\n\n— Core Four Roofing"],
-            [45, 'We can still come look this week', "{{first_name}}, the free inspection in {{city}} is still open. We look, we tell you repair or replace, and you decide.\n\nCall (281) 541-0027. If it is leaking tonight, say tarp and we will get there.\n\n— Core Four Roofing"],
+        $this->writeSteps($sequence, $this->residentialCampaignSteps());
+    }
+
+    /**
+     * @return list<array{0: int, 1: string, 2: string}>
+     */
+    protected function residentialCampaignSteps(): array
+    {
+        return [
+            [0, 'How did your roof hold up in the recent storms?', "A shingle in your yard is hard to miss. A loose one still on your roof is a lot harder to spot from the driveway.\n\nIf the recent storms came through your neighborhood, let us take a look before the next rain.\n\nWe’ll inspect your roof for free, show you the photos, and explain what needs attention. If everything looks good, we’ll tell you that, too."],
+            [7, 'Before you paint over that ceiling stain', "A brown spot shows up on your ceiling after a heavy rain. A few days later, it’s dry. Can you paint over it?\n\nFirst, find out how the water got in. A cracked seal around one vent can let rain in even when the rest of your roof is fine.\n\nIf a small repair will take care of it, that’s what we’ll recommend."],
+            [14, 'Want me to send you a few inspection times?', "Would morning or afternoon work better for your free roof inspection?\n\nIf we can check everything from outside, you won’t need to be home. We’ll send you the photos that same day.\n\nJust reply “morning” or “afternoon” and I’ll send you a couple of openings."],
+        ];
+    }
+
+    protected function refreshResidentialProspectCopyOnce(): void
+    {
+        try {
+            if (Setting::get('residential_prospect_email_v1') === '1') {
+                return;
+            }
+        } catch (\Throwable) {
+            return;
+        }
+
+        $sequence = EmailSequence::query()->where('name', 'Residential prospect outreach')->first();
+        if (! $sequence) {
+            return;
+        }
+
+        $sequence->update([
+            'description' => 'Three notes for a residential prospect, on day 1, day 8, and day 15. They stop when the homeowner asks for an inspection, replies, books, or unsubscribes.',
+        ]);
+
+        $previews = [
+            1 => 'Get a free check for wind and hail damage, with photos of your roof.',
+            2 => 'A dry spot doesn’t always mean the leak is gone.',
+            3 => 'You may not even need to be home.',
         ];
 
-        if ($this->replaceProspectSteps) {
-            $sequence->update(['description' => 'Sales outreach for homeowners. Free inspection, hail, insurance, timing, and financing.']);
+        foreach ($this->residentialCampaignSteps() as $index => [$delay, $subject, $body]) {
+            $sequence->steps()->updateOrCreate(
+                ['position' => $index + 1],
+                [
+                    'delay_days' => $delay,
+                    'subject' => $subject,
+                    'preview' => $previews[$index + 1],
+                    'body' => $body,
+                    'is_active' => true,
+                ]
+            );
         }
-        $this->writeSteps($sequence, $steps, $this->replaceProspectSteps);
+
+        $retired = $sequence->steps()->where('position', '>', 3)->pluck('id');
+        if ($retired->isNotEmpty()) {
+            $sequence->steps()->whereIn('id', $retired)->update(['is_active' => false]);
+            EmailSend::query()
+                ->whereIn('email_step_id', $retired)
+                ->where('status', 'scheduled')
+                ->update(['status' => 'skipped', 'error' => 'Residential outreach was replaced.']);
+        }
+
+        try {
+            Setting::put('residential_prospect_email_v1', '1');
+        } catch (\Throwable) {
+            // The outreach notes are still saved for this boot.
+        }
     }
 
     protected function seedCommercialProspects(): void

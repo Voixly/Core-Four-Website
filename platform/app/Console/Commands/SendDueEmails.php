@@ -66,7 +66,7 @@ class SendDueEmails extends Command
             return 'Unsubscribed';
         }
 
-        if ($sequenceName !== NurtureMail::RESIDENTIAL_SEQUENCE) {
+        if (! in_array($sequenceName, [NurtureMail::RESIDENTIAL_SEQUENCE, NurtureMail::RESIDENTIAL_OUTREACH], true)) {
             return null;
         }
 
