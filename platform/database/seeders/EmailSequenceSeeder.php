@@ -17,6 +17,7 @@ class EmailSequenceSeeder extends Seeder
         ResidentialEmailSchema::ensure();
         $this->seedResidential();
         $this->refreshResidentialCopyOnce();
+        $this->refreshResidentialFirstEmailOnce();
         $this->seedCommercial();
         $this->seedResidentialProspects();
         $this->seedCommercialProspects();
@@ -35,7 +36,7 @@ class EmailSequenceSeeder extends Seeder
         $sequence = $this->residentialSequence();
 
         $this->writeSteps($sequence, [
-            [0, 'Does your roof need work, or can it wait?', "One of our favorite things to tell a homeowner is, “Your roof’s in good shape. You don’t need to spend a dime.”\n\nWe’ll inspect your roof for free and walk you through the photos. If we find a problem, we’ll show you exactly where it is, what it would cost to fix, and whether it can wait."],
+            [0, 'How did your roof hold up in the recent storms?', "A shingle in your yard is hard to miss. A loose one still on your roof is a lot harder to spot from the driveway.\n\nIf the recent storms came through your neighborhood, let us take a look before the next rain.\n\nWe’ll inspect your roof for free, show you the photos, and explain what needs attention. If everything looks good, we’ll tell you that, too."],
             [7, 'Before you paint over that ceiling stain', "A brown spot shows up on your ceiling after a heavy rain. A few days later, it’s dry. Can you paint over it?\n\nFirst, find out how the water got in. A cracked seal around one vent can let rain in even when the rest of your roof is fine.\n\nIf a small repair will take care of it, that’s what we’ll recommend."],
             [14, 'Want me to send you a few inspection times?', "Would morning or afternoon work better for your free roof inspection?\n\nIf we can check everything from outside, you won’t need to be home. We’ll send you the photos that same day.\n\nJust reply “morning” or “afternoon” and I’ll send you a couple of openings."],
         ]);
@@ -77,7 +78,7 @@ class EmailSequenceSeeder extends Seeder
         ]);
 
         $steps = [
-            [0, 'Does your roof need work, or can it wait?', 'Get a straight answer and photos of your roof, free of charge.', "One of our favorite things to tell a homeowner is, “Your roof’s in good shape. You don’t need to spend a dime.”\n\nWe’ll inspect your roof for free and walk you through the photos. If we find a problem, we’ll show you exactly where it is, what it would cost to fix, and whether it can wait."],
+            [0, 'How did your roof hold up in the recent storms?', 'Get a free check for wind and hail damage, with photos of your roof.', "A shingle in your yard is hard to miss. A loose one still on your roof is a lot harder to spot from the driveway.\n\nIf the recent storms came through your neighborhood, let us take a look before the next rain.\n\nWe’ll inspect your roof for free, show you the photos, and explain what needs attention. If everything looks good, we’ll tell you that, too."],
             [7, 'Before you paint over that ceiling stain', 'A dry spot doesn’t always mean the leak is gone.', "A brown spot shows up on your ceiling after a heavy rain. A few days later, it’s dry. Can you paint over it?\n\nFirst, find out how the water got in. A cracked seal around one vent can let rain in even when the rest of your roof is fine.\n\nIf a small repair will take care of it, that’s what we’ll recommend."],
             [14, 'Want me to send you a few inspection times?', 'You may not even need to be home.', "Would morning or afternoon work better for your free roof inspection?\n\nIf we can check everything from outside, you won’t need to be home. We’ll send you the photos that same day.\n\nJust reply “morning” or “afternoon” and I’ll send you a couple of openings."],
         ];
@@ -112,6 +113,35 @@ class EmailSequenceSeeder extends Seeder
             Setting::put('residential_inspection_email_v1', '1');
         } catch (\Throwable) {
             // The new notes are still saved for this boot.
+        }
+    }
+
+    protected function refreshResidentialFirstEmailOnce(): void
+    {
+        try {
+            if (Setting::get('residential_inspection_email_v2') === '1') {
+                return;
+            }
+        } catch (\Throwable) {
+            return;
+        }
+
+        $sequence = $this->residentialSequence();
+        $sequence->steps()->updateOrCreate(
+            ['position' => 1],
+            [
+                'delay_days' => 0,
+                'subject' => 'How did your roof hold up in the recent storms?',
+                'preview' => 'Get a free check for wind and hail damage, with photos of your roof.',
+                'body' => "A shingle in your yard is hard to miss. A loose one still on your roof is a lot harder to spot from the driveway.\n\nIf the recent storms came through your neighborhood, let us take a look before the next rain.\n\nWe’ll inspect your roof for free, show you the photos, and explain what needs attention. If everything looks good, we’ll tell you that, too.",
+                'is_active' => true,
+            ]
+        );
+
+        try {
+            Setting::put('residential_inspection_email_v2', '1');
+        } catch (\Throwable) {
+            // The storm note is still saved for this boot.
         }
     }
 
