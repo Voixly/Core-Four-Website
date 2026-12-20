@@ -73,7 +73,7 @@ class SettingController extends Controller
     public function retryFailed(NurtureSender $sender): RedirectResponse
     {
         $retried = $sender->retryFailed(100);
-        $result = $sender->run(100, true);
+        $result = $sender->run(100, false);
 
         return back()->with('success', $retried.' failed emails were queued again. '.$this->runMessage($result, 'Retry'));
     }
