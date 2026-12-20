@@ -4,10 +4,14 @@
     $brandInk = '#45664f';
     $brandPaper = '#f3f0e9';
     $brandMuted = '#3d6b4a';
-    $ctaUrl = $ctaUrl ?? url('/contact-core-four-roofing/');
+    $homeUrl = \App\Support\SiteSeo::url('/');
+    $privacyUrl = \App\Support\SiteSeo::url('/privacy-policy/');
+    $ctaUrl = $ctaUrl ?? \App\Support\SiteSeo::url('/contact-core-four-roofing/');
     $ctaLabel = $ctaLabel ?? 'Get a Free Inspection';
     $preheader = $preheader ?? '';
-    $logoUrl = url('/images/email/logo-white.png');
+    $hideCta = $hideCta ?? false;
+    $unsubscribeUrl = $unsubscribeUrl ?? '';
+    $logoUrl = \App\Support\SiteSeo::url('/images/email/logo-white.png');
 @endphp
 <!DOCTYPE html>
 <html lang="en">
@@ -27,7 +31,7 @@
             <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:100%;max-width:600px;background:#ffffff;border-radius:24px;overflow:hidden">
                 <tr>
                     <td align="center" style="background:{{ $brandForest }};padding:28px 24px 24px">
-                        <a href="{{ url('/') }}" style="text-decoration:none">
+                        <a href="{{ $homeUrl }}" style="text-decoration:none">
                             <img src="{{ $logoUrl }}" width="220" alt="Core Four Roofing" style="display:block;width:220px;max-width:80%;height:auto;border:0">
                         </a>
                     </td>
@@ -40,18 +44,20 @@
                         @yield('content')
                     </td>
                 </tr>
-                @hasSection('cta')
-                    <tr>
-                        <td align="center" style="padding:8px 32px 36px">
-                            @yield('cta')
-                        </td>
-                    </tr>
-                @else
-                    <tr>
-                        <td align="center" style="padding:8px 32px 36px">
-                            <a href="{{ $ctaUrl }}" style="display:inline-block;background:{{ $brandLime }};color:{{ $brandForest }};text-decoration:none;font-weight:700;font-size:16px;line-height:1;padding:16px 28px;border-radius:999px">{{ $ctaLabel }}</a>
-                        </td>
-                    </tr>
+                @if(! $hideCta)
+                    @hasSection('cta')
+                        <tr>
+                            <td align="center" style="padding:8px 32px 36px">
+                                @yield('cta')
+                            </td>
+                        </tr>
+                    @else
+                        <tr>
+                            <td align="center" style="padding:8px 32px 36px">
+                                <a href="{{ $ctaUrl }}" style="display:inline-block;background:{{ $brandLime }};color:{{ $brandForest }};text-decoration:none;font-weight:700;font-size:16px;line-height:1;padding:16px 28px;border-radius:999px">{{ $ctaLabel }}</a>
+                            </td>
+                        </tr>
+                    @endif
                 @endif
                 <tr>
                     <td style="background:{{ $brandForest }};padding:28px 32px;text-align:center;color:#d7e4d4">
@@ -62,8 +68,11 @@
                             · 24/7 emergency
                         </p>
                         <p style="margin:0;font-size:12px;line-height:1.5;color:#9bb39a">
-                            <a href="{{ url('/') }}" style="color:#9bb39a;text-decoration:underline">corefourroofing.com</a>
-                            · <a href="{{ url('/privacy-policy/') }}" style="color:#9bb39a;text-decoration:underline">Privacy / unsubscribe</a>
+                            <a href="{{ $homeUrl }}" style="color:#9bb39a;text-decoration:underline">corefourroofing.com</a>
+                            · <a href="{{ $privacyUrl }}" style="color:#9bb39a;text-decoration:underline">Privacy</a>
+                            @if($unsubscribeUrl)
+                                · <a href="{{ $unsubscribeUrl }}" style="color:#9bb39a;text-decoration:underline">Unsubscribe</a>
+                            @endif
                         </p>
                     </td>
                 </tr>

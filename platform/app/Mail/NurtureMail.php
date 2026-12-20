@@ -72,6 +72,7 @@ class NurtureMail extends Mailable
                     'bodyText' => trim($this->personalize($this->step->body)),
                     'ctaLabel' => $ctaLabel,
                     'ctaUrl' => $ctaUrl,
+                    'hideCta' => $ctaUrl === null,
                     'unsubscribeUrl' => $this->unsubscribeUrl() ?: SiteSeo::url('/privacy-policy/'),
                 ],
             );
@@ -176,7 +177,7 @@ class NurtureMail extends Mailable
         $blocks = preg_split('/\n\s*\n/', trim($this->personalize($this->step->body))) ?: [];
 
         return collect($blocks)
-            ->map(fn (string $block) => '<p style="margin:0 0 17px">'.nl2br(e($block)).'</p>')
+            ->map(fn (string $block) => '<p style="margin:0 0 17px;color:#45664f">'.nl2br(e($block)).'</p>')
             ->implode('');
     }
 
