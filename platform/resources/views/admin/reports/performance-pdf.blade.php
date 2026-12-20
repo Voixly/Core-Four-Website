@@ -56,15 +56,15 @@
             <tr>
                 <td><div class="k">Facebook post views</div><div class="v">3,102</div><div class="d">Nov 15 – Dec 18 · 16 posts</div></td>
                 <td><div class="k">Website active users</div><div class="v">58,129</div><div class="d">98% of sessions from t.co</div></td>
-                <td><div class="k">GBP interactions</div><div class="v">82</div><div class="d">Last verified · Oct 19 – Nov 13</div></td>
+                <td><div class="k">GBP interactions</div><div class="v">64</div><div class="d">Nov 14 – Dec 17 · ↓ 18%</div></td>
                 <td><div class="k">Brand query clicks</div><div class="v">17</div><div class="d">−50% · Nov 15 – Dec 18</div></td>
             </tr>
         </table>
-        <div class="callout"><strong>Client takeaway:</strong> Search impressions rose 15% and clicks fell 24%. The homepage still takes most of the clicks. Analytics cooled, and about 98% of sessions still came from t.co. Facebook views on the new posts rose to 3,102. Listing figures are still the last verified window.</div>
+        <div class="callout"><strong>Client takeaway:</strong> Search impressions rose 15% and clicks fell 24%. The homepage still takes most of the clicks. Analytics cooled, and about 98% of sessions still came from t.co. Facebook views on the new posts rose to 3,102. The listing was viewed 311 times, and 64 people interacted with it.</div>
         <table class="split">
             <tr>
                 <td><div class="box"><h3>Social discovery</h3><p><strong>3,102</strong> Facebook views and <strong>132 clicks</strong> across 16 posts. Instagram rose to <strong>676</strong> views.</p></div></td>
-                <td><div class="box"><h3>Local presence</h3><p>From Oct 19 to Nov 13 the listing was viewed <strong>207 times, down 5%</strong>. <strong>82 people acted, up 52%</strong>, and <strong>51</strong> of those actions were direction requests.</p></div></td>
+                <td><div class="box"><h3>Local presence</h3><p>From Nov 14 to Dec 17 the listing was viewed <strong>311 times, up 8%</strong> from last year. <strong>64 people interacted, down 18%</strong>. Maps views rose 34%.</p></div></td>
             </tr>
         </table>
         <div class="box" style="margin-top:8px"><h3>Brand ownership</h3><p><em>core four roofing</em> led with <strong>17 clicks, down from 34</strong>. The average position for that query moved from <strong>3.3 to 1.2</strong>.</p></div>
@@ -72,39 +72,39 @@
 
     <div class="section">
         <div class="kicker">Google Business Profile</div>
-        <h2>Fewer people saw it. More of them acted.</h2>
-        <p>These listing figures are still Oct 19 – Nov 13. Google Business Profile was not connected for a newer pull. From Oct 19 to Nov 13 the Tomball profile was viewed <strong>207 times, down 5%</strong>. <strong>82 people did something with it, up 52% from 54</strong> — about 2 in 5 viewers. Direction requests were <strong>51</strong>. Another <strong>26 clicked through</strong> to the website and <strong>5 called</strong>. Messaging was 0.</p>
+        <h2>More people saw it. Fewer of them acted.</h2>
+        <p>From Nov 14 to Dec 17 the Tomball profile was viewed <strong>311 times, up 8%</strong> from the same dates last year. <strong>64 people interacted, down 18%</strong> — about 1 in 5 viewers. Search views were <strong>170, down 7%</strong> from 182. Maps views were <strong>141, up 34%</strong> from 105. This insights screen shows views and total interactions. It does not show the split of calls, directions, and website clicks.</p>
         <table class="cards">
             <tr>
-                <td><div class="k">Profile views</div><div class="v">207</div><div class="d">↓ 5% · Oct 19 – Nov 13</div></td>
-                <td><div class="k">People who acted</div><div class="v">82</div><div class="d">↑ 52% · about 2 in 5</div></td>
-                <td><div class="k">Direction requests</div><div class="v">51</div><div class="d">62% of actions</div></td>
-                <td><div class="k">Phone calls</div><div class="v">5</div><div class="d">3 of them on Wednesday</div></td>
+                <td><div class="k">Profile views</div><div class="v">311</div><div class="d">↑ 8% · Nov 14 – Dec 17</div></td>
+                <td><div class="k">People who acted</div><div class="v">64</div><div class="d">↓ 18% · about 1 in 5</div></td>
+                <td><div class="k">Search views</div><div class="v">170</div><div class="d">↓ 7% from 182</div></td>
+                <td><div class="k">Maps views</div><div class="v">141</div><div class="d">↑ 34% from 105</div></td>
             </tr>
         </table>
         <table class="split">
             <tr>
                 <td>
                     <div class="box">
-                        <h3>Action breakdown</h3>
+                        <h3>Views and interactions</h3>
                         <table class="row">
-                            <tr><td>Direction requests</td><td class="val">51 · 62%</td></tr>
-                            <tr><td>Website clicks</td><td class="val">26</td></tr>
-                            <tr><td>Phone calls</td><td class="val">5 · 3 on Wednesday</td></tr>
-                            <tr><td>Messages</td><td class="val">0</td></tr>
-                            <tr><td>Actions per 100 views</td><td class="val">40</td></tr>
+                            <tr><td>Profile views</td><td class="val">311 · +8%</td></tr>
+                            <tr><td>Interactions</td><td class="val">64 · −18%</td></tr>
+                            <tr><td>Search views</td><td class="val">170 · −7%</td></tr>
+                            <tr><td>Maps views</td><td class="val">141 · +34%</td></tr>
+                            <tr><td>Actions per 100 views</td><td class="val">21</td></tr>
                         </table>
                     </div>
                 </td>
                 <td>
                     <div class="box">
-                        <h3>Discovery mix · 207 views</h3>
+                        <h3>Discovery mix · 311 views</h3>
                         <table class="row">
-                            <tr><td>Maps · Desktop</td><td class="val">82 · +41%</td></tr>
-                            <tr><td>Search · Mobile</td><td class="val">53 · +56%</td></tr>
-                            <tr><td>Maps · Mobile</td><td class="val">38 · +15%</td></tr>
-                            <tr><td>Search · Desktop</td><td class="val">34 · −64%</td></tr>
-                            <tr><td>Maps, both devices</td><td class="val">120 · +32%</td></tr>
+                            <tr><td>Search · Desktop</td><td class="val">117 · −1%</td></tr>
+                            <tr><td>Maps · Desktop</td><td class="val">88 · +138%</td></tr>
+                            <tr><td>Search · Mobile</td><td class="val">53 · −17%</td></tr>
+                            <tr><td>Maps · Mobile</td><td class="val">53 · −22%</td></tr>
+                            <tr><td>Maps, both devices</td><td class="val">141 · +34%</td></tr>
                         </table>
                     </div>
                 </td>
@@ -112,9 +112,9 @@
         </table>
         <div class="box" style="margin-top:8px">
             <h3>The rating</h3>
-            <p>The profile shows <strong>4.9</strong> from <strong>108 reviews</strong>, with <strong>9+ new</strong>. This window’s insights card shows an average rating of <strong>5, up 5</strong>. Three of the five calls came on Wednesday.</p>
+            <p>The profile shows <strong>4.9</strong> from <strong>108 reviews</strong>, with <strong>9+ new</strong>. This window’s insights card shows an average rating of <strong>0</strong>.</p>
         </div>
-        <div class="callout"><strong>Client takeaway:</strong> Views slipped 5%, and interactions rose 52%. About 2 in 5 people who saw the profile took an action, and 51 of those 82 actions were direction requests. Maps views rose 32% while search views fell 32%, mostly because desktop search dropped.</div>
+        <div class="callout"><strong>Client takeaway:</strong> Views rose 8% from last year, and interactions fell 18%. About 1 in 5 people who saw the profile interacted. Maps views rose 34%, almost entirely because desktop Maps jumped 138%. Search views slipped 7%.</div>
     </div>
 
     <div class="section page-break">
@@ -319,7 +319,7 @@
         <h2>Keep the momentum</h2>
         <table class="split">
             <tr>
-                <td><div class="box"><h3>Double down on Maps</h3><p>Maps accounts for 120 of 207 listing views in this window, up 32%, and 51 of the 82 actions were direction requests. Photos, posts, and review replies keep that path full.</p></div></td>
+                <td><div class="box"><h3>Double down on Maps</h3><p>Maps accounts for 141 of 311 listing views in this window, up 34% from last year, and desktop Maps rose 138%. Photos, posts, and review replies keep that path full.</p></div></td>
                 <td><div class="box"><h3>Activate city landings</h3><p>{{ $perf['landings']['residential']['count'] + $perf['landings']['commercial']['count'] }} residential and commercial city pages are live. Next: internal links, GBP area posts, and local content so each market starts ranking.</p></div></td>
             </tr>
         </table>

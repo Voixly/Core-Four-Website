@@ -47,9 +47,9 @@
             </article>
             <article class="perf-gain">
                 <span>GBP interactions</span>
-                <b data-count="82">82</b>
-                <em>51 asked for directions</em>
-                <small>Last verified · Oct 19 – Nov 13 · up 52%</small>
+                <b data-count="64">64</b>
+                <em>311 profile views</em>
+                <small>Nov 14 – Dec 17 · down 18% vs last year</small>
             </article>
             <article class="perf-gain">
                 <span>Brand query clicks</span>
@@ -60,7 +60,7 @@
         </div>
         <div class="perf-callout">
             <strong>Client takeaway:</strong>
-            Search impressions rose 15% and clicks fell 24%. The homepage still takes most of the clicks. Analytics cooled, and about 98% of sessions still came from t.co. Facebook views on the new posts rose to 3,102. Listing figures below are still the last verified window, through Nov 13.
+            Search impressions rose 15% and clicks fell 24%. The homepage still takes most of the clicks. Analytics cooled, and about 98% of sessions still came from t.co. Facebook views on the new posts rose to 3,102. The listing was viewed 311 times, and 64 people interacted with it.
         </div>
         <div class="perf-stories">
             <article>
@@ -69,7 +69,7 @@
             </article>
             <article>
                 <h3>Local presence</h3>
-                <p>From Oct 19 to Nov 13 the Tomball listing was viewed <strong>207 times, down 5%</strong>. <strong>82 people acted, up 52%</strong>, and <strong>51 of those actions were direction requests</strong>.</p>
+                <p>From Nov 14 to Dec 17 the Tomball listing was viewed <strong>311 times, up 8%</strong> from the same dates last year. <strong>64 people interacted, down 18%</strong>. Maps views rose 34%, led by desktop.</p>
             </article>
             <article>
                 <h3>Brand ownership</h3>
@@ -80,46 +80,45 @@
 
     <section class="perf-section" id="gbp">
         <p class="perf-kicker">Google Business Profile</p>
-        <h2>Fewer people saw it. More of them acted.</h2>
-        <p class="perf-lead">These listing figures are still Oct 19 – Nov 13. Google Business Profile was not connected for a Nov 14 – Dec 18 pull. From Oct 19 to Nov 13 the Tomball profile was viewed <strong>207 times, down 5%</strong>. <strong>82 people did something with it, up 52% from 54</strong> — about 2 in 5 viewers. Direction requests were <strong>51</strong>. Another <strong>26 clicked through</strong> to the website and <strong>5 called</strong>. Messaging was 0.</p>
+        <h2>More people saw it. Fewer of them acted.</h2>
+        <p class="perf-lead">From Nov 14 to Dec 17 the Tomball profile was viewed <strong>311 times, up 8%</strong> from the same dates last year. <strong>64 people interacted, down 18%</strong> from last year — about 1 in 5 viewers. Search views were <strong>170, down 7%</strong> from 182. Maps views were <strong>141, up 34%</strong> from 105. This insights screen shows views and total interactions. It does not show the split of calls, directions, and website clicks.</p>
         <div class="perf-compare">
-            <div><span>Profile views</span><b>207</b><em>↓ 5% · Oct 19 – Nov 13</em></div>
-            <div><span>People who acted</span><b>82</b><em>↑ 52% · about 2 in 5 viewers</em></div>
-            <div><span>Direction requests</span><b>51</b><em>62% of all actions</em></div>
+            <div><span>Profile views</span><b>311</b><em>↑ 8% vs last year · Nov 14 – Dec 17</em></div>
+            <div><span>People who acted</span><b>64</b><em>↓ 18% vs last year · about 1 in 5 viewers</em></div>
+            <div><span>Maps views</span><b>141</b><em>↑ 34% · 88 of them on desktop</em></div>
         </div>
         <div class="perf-split">
             <div class="panel">
-                <h3>What people did</h3>
-                <p class="perf-sub">{{ $perf['meta']['gbp_window'] }} · 82 actions · Source: Business Profile</p>
+                <h3>Where views came from</h3>
+                <p class="perf-sub">{{ $perf['meta']['gbp_window'] }} · 311 views · Source: Business Profile</p>
                 <div class="perf-chart tall"><canvas id="gbpChart"></canvas></div>
             </div>
             <div class="panel">
-                <h3>Action breakdown</h3>
-                <p class="perf-sub">Directions first, then the website, then the phone</p>
+                <h3>Search and Maps</h3>
+                <p class="perf-sub">Compared with the same dates last year</p>
                 <div class="perf-metrics">
-                    <div><span>Direction requests</span><strong>51 <small>62% of actions</small></strong></div>
-                    <div><span>Website clicks</span><strong>26</strong></div>
-                    <div><span>Phone calls</span><strong>5 <small>3 on Wednesday</small></strong></div>
-                    <div><span>Messages</span><strong>0</strong></div>
-                    <div><span>Actions per 100 views</span><strong>40</strong></div>
+                    <div><span>Search views</span><strong>170 <small>↓ 7% from 182</small></strong></div>
+                    <div><span>Maps views</span><strong>141 <small>↑ 34% from 105</small></strong></div>
+                    <div><span>Interactions</span><strong>64 <small>↓ 18%</small></strong></div>
+                    <div><span>Actions per 100 views</span><strong>21</strong></div>
                 </div>
             </div>
         </div>
         <div class="perf-split">
             <div class="panel">
-                <h3>Where views came from</h3>
-                <p class="perf-sub">207 views · Search 87, down 32% · Maps 120, up 32%</p>
+                <h3>Views by device</h3>
+                <p class="perf-sub">311 views · Search 170 · Maps 141</p>
                 <div class="perf-chart"><canvas id="gbpViewsMixChart"></canvas></div>
             </div>
             <div class="panel">
                 <h3>Discovery mix</h3>
-                <p class="perf-sub">Change versus the previous period</p>
+                <p class="perf-sub">Change versus the same dates last year</p>
                 <div class="perf-metrics">
-                    <div><span>Maps · Desktop</span><strong>82 <small>↑ 41%</small></strong></div>
-                    <div><span>Search · Mobile</span><strong>53 <small>↑ 56%</small></strong></div>
-                    <div><span>Maps · Mobile</span><strong>38 <small>↑ 15%</small></strong></div>
-                    <div><span>Search · Desktop</span><strong>34 <small>↓ 64%</small></strong></div>
-                    <div><span>Maps, desktop and mobile</span><strong>120 <small>↑ 32% · 58% of views</small></strong></div>
+                    <div><span>Search · Desktop</span><strong>117 <small>↓ 1%</small></strong></div>
+                    <div><span>Maps · Desktop</span><strong>88 <small>↑ 138%</small></strong></div>
+                    <div><span>Search · Mobile</span><strong>53 <small>↓ 17%</small></strong></div>
+                    <div><span>Maps · Mobile</span><strong>53 <small>↓ 22%</small></strong></div>
+                    <div><span>Maps, desktop and mobile</span><strong>141 <small>↑ 34% · 45% of views</small></strong></div>
                 </div>
             </div>
         </div>
@@ -130,16 +129,16 @@
                 <div class="perf-metrics">
                     <div><span>Profile rating</span><strong>4.9 <small>108 reviews</small></strong></div>
                     <div><span>New reviews</span><strong>9+ <small>on the profile</small></strong></div>
-                    <div><span>Insights average</span><strong>5 <small>↑ 5 this window</small></strong></div>
-                    <div><span>Calls</span><strong>5 <small>Wednesday 3 · Tuesday 1 · Friday 1</small></strong></div>
+                    <div><span>Insights average</span><strong>0 <small>this window’s card</small></strong></div>
+                    <div><span>Prior verified window</span><strong>207 <small>views · Oct 19 – Nov 13</small></strong></div>
                 </div>
             </div>
             <div class="panel">
                 <h3>What this means</h3>
-                <p class="perf-sub">A smaller audience did more with the listing</p>
+                <p class="perf-sub">A larger audience did less with the listing</p>
                 <div class="perf-callout" style="margin-top:0.25rem">
                     <strong>Client takeaway:</strong>
-                    Views slipped 5%, and interactions rose 52%. About 2 in 5 people who saw the profile took an action, and 51 of those 82 actions were direction requests. Maps views rose 32% while search views fell 32%, mostly because desktop search dropped. The profile shows 4.9 from 108 reviews.
+                    Views rose 8% from last year, and interactions fell 18%. About 1 in 5 people who saw the profile interacted. Maps views rose 34%, almost entirely because desktop Maps jumped 138%. Search views slipped 7%. The profile shows 4.9 from 108 reviews.
                 </div>
             </div>
         </div>
@@ -396,7 +395,7 @@
         <div class="perf-stories">
             <article>
                 <h3>Double down on Maps</h3>
-                <p>Maps accounts for 120 of 207 listing views in this window, up 32%, and 51 of the 82 actions were direction requests. Photos, posts, and review replies are what keep that path full.</p>
+                <p>Maps accounts for 141 of 311 listing views in this window, up 34% from last year, and desktop Maps rose 138%. Photos, posts, and review replies are what keep that path full.</p>
             </article>
             <article>
                 <h3>Activate city landings</h3>
@@ -531,7 +530,7 @@ new Chart(document.getElementById('gbpChart'), {
   data: {
     labels: data.gbp.actions.labels,
     datasets: [
-      { label: 'Actions', data: data.gbp.actions.data, backgroundColor: [brand, brandMid, lime, '#45664f'], borderRadius: 6, maxBarThickness: 72 }
+      { label: 'Views', data: data.gbp.actions.data, backgroundColor: [brand, brandMid, lime, '#45664f'], borderRadius: 6, maxBarThickness: 72 }
     ]
   },
   options: {
@@ -539,7 +538,7 @@ new Chart(document.getElementById('gbpChart'), {
     plugins: { legend: { display: false } },
     scales: {
       x: { grid: { display: false } },
-      y: { title: { display: true, text: 'Actions', color: muted, font: { size: 11, weight: '600' } }, grid: { color: 'rgba(219,215,207,0.7)' }, ticks: { precision: 0 } }
+      y: { title: { display: true, text: 'Views', color: muted, font: { size: 11, weight: '600' } }, grid: { color: 'rgba(219,215,207,0.7)' }, ticks: { precision: 0 } }
     }
   }
 });

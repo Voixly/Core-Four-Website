@@ -11,11 +11,11 @@ class PerformanceReport
 
     public string $window = 'Nov 15 – Dec 18, 2026';
 
-    public string $gbpWindow = 'Oct 19 – Nov 13, 2026';
+    public string $gbpWindow = 'Nov 14 – Dec 17, 2026';
 
     public string $gaWindow = 'Nov 15 – Dec 18, 2026';
 
-    public string $ytd = 'Search, analytics, and social through Dec 18, 2026';
+    public string $ytd = 'Search, analytics, social, and listing through Dec 18, 2026';
 
     public string $prepared = 'Dec 20, 2026';
 
@@ -280,12 +280,12 @@ class PerformanceReport
             ],
             'gbp' => [
                 'actions' => [
-                    'labels' => ['Directions', 'Website', 'Calls', 'Messages'],
-                    'data' => [51, 26, 5, 0],
+                    'labels' => ['Search views', 'Maps views'],
+                    'data' => [170, 141],
                 ],
                 'views' => [
-                    'labels' => ['Maps desktop 82', 'Search mobile 53', 'Maps mobile 38', 'Search desktop 34'],
-                    'data' => [82, 53, 38, 34],
+                    'labels' => ['Search desktop 117', 'Maps desktop 88', 'Search mobile 53', 'Maps mobile 53'],
+                    'data' => [117, 88, 53, 53],
                 ],
             ],
             'sources' => [
