@@ -11,6 +11,7 @@ use App\Models\JobInvoice;
 use App\Models\JobTask;
 use App\Models\Lead;
 use App\Models\Review;
+use App\Models\Setting;
 use App\Models\User;
 use Illuminate\Http\JsonResponse;
 
@@ -32,8 +33,12 @@ class DashboardController extends ApiController
                 ->count(),
             'mail' => [
                 'scheduled' => EmailSend::query()->where('status', 'scheduled')->count(),
+                'due' => EmailSend::query()->where('status', 'scheduled')->where('scheduled_at', '<=', now())->where('scheduled_at', '>=', now()->subDays(7))->count(),
+                'overdue' => EmailSend::query()->where('status', 'scheduled')->where('scheduled_at', '<', now()->subDays(7))->count(),
                 'sent_today' => EmailSend::query()->where('status', 'sent')->whereDate('sent_at', today())->count(),
+                'sent_total' => EmailSend::query()->where('status', 'sent')->count(),
                 'failed' => EmailSend::query()->where('status', 'failed')->count(),
+                'last_run_at' => Setting::get('mail_send_last_run'),
             ],
             'recent_leads' => Lead::query()->exceptProspects()->latest()->limit(8)->get(),
             'upcoming_appointments' => JobAppointment::query()

@@ -230,6 +230,10 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:admin,agency,o
     Route::middleware('role:admin,agency')->group(function () {
         Route::get('/settings', [SettingController::class, 'edit'])->name('settings.edit');
         Route::post('/settings', [SettingController::class, 'update'])->name('settings.update');
+        Route::post('/settings/mail/send-due', [SettingController::class, 'sendDue'])->name('settings.mail.send-due');
+        Route::post('/settings/mail/send-overdue', [SettingController::class, 'sendOverdue'])->name('settings.mail.send-overdue');
+        Route::post('/settings/mail/retry-failed', [SettingController::class, 'retryFailed'])->name('settings.mail.retry-failed');
+        Route::post('/settings/mail/test', [SettingController::class, 'testMail'])->name('settings.mail.test');
     });
 });
 

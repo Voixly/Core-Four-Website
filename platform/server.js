@@ -187,13 +187,13 @@ function writeMissingEnvFile(file, env) {
   }
 }
 
-function artisan(php, args, env) {
+function artisan(php, args, env, timeoutMs = 90000) {
   return new Promise((resolve) => {
     const child = spawn(php, ['-d', 'variables_order=EGPCS', 'artisan', ...args], { cwd: appRoot, env, stdio: 'inherit' });
     const timer = setTimeout(() => {
       child.kill('SIGTERM');
       resolve(1);
-    }, 90000);
+    }, timeoutMs);
     child.on('exit', (code) => {
       clearTimeout(timer);
       resolve(code ?? 1);
@@ -310,7 +310,9 @@ async function main() {
   const sendDueMail = () => {
     if (sendingMail) return;
     sendingMail = true;
-    artisan(php, ['email:send-due'], env).finally(() => {
+    artisan(php, ['email:send-due'], env, 180000).then((code) => {
+      if (code !== 0) console.error('email:send-due exited', code);
+    }).finally(() => {
       sendingMail = false;
     });
   };

@@ -3,14 +3,20 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Mail\NurtureMail;
+use App\Models\EmailStep;
+use App\Models\Lead;
 use App\Models\Setting;
+use App\Services\NurtureSender;
+use App\Support\MailRuntime;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\View\View;
 
 class SettingController extends Controller
 {
-    public function edit(): View
+    public function edit(NurtureSender $sender): View
     {
         $keys = [
             'office_phone' => config('app.office_phone'),
@@ -24,7 +30,10 @@ class SettingController extends Controller
             'mail_from' => config('mail.from.address'),
         ];
 
-        return view('admin.settings', compact('keys'));
+        return view('admin.settings', [
+            'keys' => $keys,
+            'mail' => $sender->snapshot(),
+        ]);
     }
 
     public function update(Request $request): RedirectResponse
@@ -45,5 +54,69 @@ class SettingController extends Controller
         }
 
         return back()->with('success', 'Settings saved.');
+    }
+
+    public function sendDue(NurtureSender $sender): RedirectResponse
+    {
+        $result = $sender->run(100, false);
+
+        return back()->with('success', $this->runMessage($result, 'Due emails'));
+    }
+
+    public function sendOverdue(NurtureSender $sender): RedirectResponse
+    {
+        $result = $sender->run(100, true);
+
+        return back()->with('success', $this->runMessage($result, 'Overdue emails'));
+    }
+
+    public function retryFailed(NurtureSender $sender): RedirectResponse
+    {
+        $retried = $sender->retryFailed(100);
+        $result = $sender->run(100, true);
+
+        return back()->with('success', $retried.' failed emails were queued again. '.$this->runMessage($result, 'Retry'));
+    }
+
+    public function testMail(Request $request): RedirectResponse
+    {
+        MailRuntime::apply();
+        $email = (string) $request->user()->email;
+        $step = EmailStep::query()
+            ->where('is_active', true)
+            ->whereHas('sequence', fn ($query) => $query->where('name', NurtureMail::RESIDENTIAL_OUTREACH)->where('is_active', true))
+            ->orderBy('delay_days')
+            ->first();
+
+        if (! $step) {
+            return back()->with('error', 'The residential prospect emails are not set up yet.');
+        }
+
+        $lead = new Lead([
+            'name' => $request->user()->name,
+            'email' => $email,
+            'city' => 'Tomball',
+            'type' => 'residential',
+        ]);
+
+        try {
+            Mail::to($email)->send(new NurtureMail($step, $lead));
+        } catch (\Throwable $e) {
+            return back()->with('error', 'The test email could not be sent. '.mb_substr($e->getMessage(), 0, 180));
+        }
+
+        return back()->with('success', 'Test email sent to '.$email.'.');
+    }
+
+    /**
+     * @param  array{processed:int,sent:int,skipped:int,failed:int,held:int,reviews:int,busy:bool}  $result
+     */
+    private function runMessage(array $result, string $label): string
+    {
+        if ($result['busy']) {
+            return 'Mail is already sending. Refresh in a minute.';
+        }
+
+        return $label.' checked: '.$result['sent'].' sent, '.$result['skipped'].' skipped, '.$result['failed'].' failed.';
     }
 }

@@ -46,6 +46,11 @@ class Lead extends Model
         return $this->hasMany(LeadEvent::class)->latest();
     }
 
+    public function emailSends(): HasMany
+    {
+        return $this->hasMany(EmailSend::class)->orderBy('scheduled_at');
+    }
+
     public function reviews(): HasMany
     {
         return $this->hasMany(Review::class);

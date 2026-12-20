@@ -328,6 +328,15 @@ body.is-kanban-drag .kanban-grip {
 
 .flash.is-error { background: #fae9e8; }
 
+.mail-cards { margin-bottom: 1rem; }
+.mail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 0.9rem 0 1.2rem;
+}
+.mail-actions form { margin: 0; }
+
 .panel {
   background: var(--white);
   border: 1px solid var(--divider);

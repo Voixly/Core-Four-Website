@@ -73,7 +73,7 @@ class LeadController extends Controller
 
     public function show(Lead $lead, JobService $jobs): View
     {
-        $lead->load(['events.user', 'assignee', 'job']);
+        $lead->load(['events.user', 'assignee', 'job', 'emailSends.step.sequence']);
         $staff = User::staff()->get();
         $pipelines = Pipeline::query()->where('is_active', true)->orderBy('sort')->get();
         $suggested = $jobs->suggestPipeline($lead);

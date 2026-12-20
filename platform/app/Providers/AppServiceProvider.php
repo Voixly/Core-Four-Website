@@ -4,8 +4,10 @@ namespace App\Providers;
 
 use App\Models\City;
 use App\Models\Setting;
+use App\Services\NurtureSender;
 use App\Support\EmailReplySchema;
 use App\Support\JobNimbusSchema;
+use App\Support\MailRuntime;
 use App\Support\ResidentialEmailSchema;
 use App\Support\ReviewMailSchema;
 use Illuminate\Pagination\Paginator;
@@ -27,6 +29,25 @@ class AppServiceProvider extends ServiceProvider
         if ($this->app->environment('production')) {
             URL::forceScheme('https');
         }
+
+        try {
+            MailRuntime::apply();
+        } catch (\Throwable) {
+            // Mail can still use the cached config if the environment is incomplete.
+        }
+
+        $this->app->terminating(function () {
+            if ($this->app->runningInConsole()) {
+                return;
+            }
+            try {
+                if (Schema::hasTable('email_sends')) {
+                    app(NurtureSender::class)->catchUpIfStale();
+                }
+            } catch (\Throwable) {
+                // A later request or the Node sender can try again.
+            }
+        });
 
         Paginator::defaultView('pagination.simple');
         Paginator::defaultSimpleView('pagination.simple');

@@ -52,6 +52,20 @@
                 <button class="btn" type="submit">They responded — make a lead</button>
             </form>
         @endif
+        @if($lead->emailSends->isNotEmpty())
+            <h3 style="margin-top:1.2rem">Campaign emails</h3>
+            <table>
+                <tr><th>Email</th><th>Status</th><th>Scheduled</th><th>Sent</th></tr>
+                @foreach($lead->emailSends as $send)
+                    <tr>
+                        <td>{{ $send->step?->subject }}</td>
+                        <td>{{ $send->status }}@if($send->error)<br>{{ $send->error }}@endif</td>
+                        <td>{{ $send->scheduled_at }}</td>
+                        <td>{{ $send->sent_at ?: '—' }}</td>
+                    </tr>
+                @endforeach
+            </table>
+        @endif
         @unless($lead->source === 'hiring' || $lead->source === 'prospect')
         <form method="post" action="{{ route('admin.reviews.store') }}" style="margin-top:1rem">
             @csrf

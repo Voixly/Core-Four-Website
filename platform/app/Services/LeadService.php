@@ -58,6 +58,7 @@ class LeadService
             $this->stopResidentialCampaign($lead, 'They asked for an inspection.');
         }
         $this->enroll($lead);
+        app(NurtureSender::class)->queueLeadSend($lead);
         $this->notifyOffice($lead);
 
         return $lead;
@@ -117,6 +118,7 @@ class LeadService
         if ($switched) {
             $this->reactivateCurrentSequence($lead);
         }
+        app(NurtureSender::class)->queueLeadSend($lead);
 
         return $lead;
     }
