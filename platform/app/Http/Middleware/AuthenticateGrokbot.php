@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Support\GrokbotKey;
 use Closure;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -12,8 +13,7 @@ class AuthenticateGrokbot
     {
         $request->headers->set('Accept', 'application/json');
 
-        $expected = $this->expectedHash();
-        if ($expected === '') {
+        if (! GrokbotKey::configured()) {
             return response()->json([
                 'ok' => false,
                 'message' => 'Grokbot API is not configured.',
@@ -21,7 +21,7 @@ class AuthenticateGrokbot
         }
 
         $provided = $this->providedKey($request);
-        if ($provided === '' || ! hash_equals($expected, hash('sha256', $provided))) {
+        if (! GrokbotKey::matches($provided)) {
             return response()->json([
                 'ok' => false,
                 'message' => 'Unauthorized.',
@@ -29,18 +29,6 @@ class AuthenticateGrokbot
         }
 
         return $next($request);
-    }
-
-    private function expectedHash(): string
-    {
-        $hash = strtolower(trim((string) config('grokbot.key_hash')));
-        if ($hash !== '') {
-            return $hash;
-        }
-
-        $key = trim((string) config('grokbot.key'));
-
-        return $key === '' ? '' : hash('sha256', $key);
     }
 
     private function providedKey(Request $request): string

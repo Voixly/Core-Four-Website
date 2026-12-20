@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Api\V1;
 
+use App\Support\GrokbotKey;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
@@ -9,13 +10,10 @@ class MetaController extends ApiController
 {
     public function health(): JsonResponse
     {
-        $configured = trim((string) config('grokbot.key_hash')) !== ''
-            || trim((string) config('grokbot.key')) !== '';
-
         return response()->json([
             'ok' => true,
             'service' => 'core-four-grokbot',
-            'configured' => $configured,
+            'configured' => GrokbotKey::configured(),
         ]);
     }
 
