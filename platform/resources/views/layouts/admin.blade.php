@@ -90,6 +90,7 @@
 </div>
 <nav class="bottom-nav">
     <a class="{{ request()->routeIs('admin.dashboard') ? 'is-on' : '' }}" href="{{ route('admin.dashboard') }}"><i class="fas fa-house"></i><span>Home</span></a>
+    <a class="{{ request()->routeIs('admin.leads.*') ? 'is-on' : '' }}" href="{{ route('admin.leads.index') }}"><i class="fas fa-users"></i><span>Leads</span></a>
     <a class="{{ request()->routeIs('admin.jobs.*') ? 'is-on' : '' }}" href="{{ route('admin.jobs.index') }}"><i class="fas fa-diagram-project"></i><span>Jobs</span></a>
     <a class="{{ request()->routeIs('admin.schedule') ? 'is-on' : '' }}" href="{{ route('admin.schedule') }}"><i class="fas fa-calendar-days"></i><span>Days</span></a>
     <a class="{{ request()->routeIs('admin.chat.*') ? 'is-on' : '' }}" href="{{ route('admin.chat.index') }}"><i class="fas fa-comments"></i><span>Chat</span>

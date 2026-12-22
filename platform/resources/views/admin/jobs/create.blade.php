@@ -2,7 +2,7 @@
 @section('title', 'New job')
 @section('meta', 'Open a roofing job from the office. Website forms still stay as leads until you convert them.')
 @section('content')
-<div class="panel" style="max-width:720px">
+<div class="panel form-narrow">
     <form method="post" action="{{ route('admin.jobs.store') }}">
         @csrf
         <label>Pipeline

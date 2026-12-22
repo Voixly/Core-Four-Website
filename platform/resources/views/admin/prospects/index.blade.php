@@ -1,7 +1,7 @@
 @extends('layouts.admin')
 @section('title', 'Prospects')
+@section('meta', 'Outreach drip. They move to Leads when they respond.')
 @section('content')
-<p>These people are on the outreach drip. They move to Leads when they respond.</p>
 <form class="filters" method="get">
     <input name="q" value="{{ request('q') }}" placeholder="Search name, phone, city">
     <select name="type">

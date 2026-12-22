@@ -16,11 +16,12 @@ use Illuminate\View\View;
 
 class SettingController extends Controller
 {
-    public function edit(NurtureSender $sender): View
+    public function edit(Request $request, NurtureSender $sender): View
     {
-        $keys = [
-            'office_phone' => config('app.office_phone'),
-            'office_address' => config('app.office_address'),
+        $section = $this->section($request->query('section'));
+        $values = [
+            'office_phone' => Setting::get('office_phone', config('app.office_phone')),
+            'office_address' => Setting::get('office_address', config('app.office_address')),
             'hours' => Setting::get('hours', 'Mon–Sat 7am–7pm · Emergency 24/7'),
             'notify_emails' => Setting::get('notify_emails', ''),
             'notify_phones' => Setting::get('notify_phones', ''),
@@ -31,43 +32,58 @@ class SettingController extends Controller
         ];
 
         return view('admin.settings', [
-            'keys' => $keys,
+            'section' => $section,
+            'values' => $values,
             'mail' => $sender->snapshot(),
         ]);
     }
 
     public function update(Request $request): RedirectResponse
     {
-        $data = $request->validate([
-            'office_phone' => ['nullable', 'string', 'max:40'],
-            'office_address' => ['nullable', 'string', 'max:255'],
-            'hours' => ['nullable', 'string', 'max:190'],
-            'notify_emails' => ['nullable', 'string', 'max:255'],
-            'notify_phones' => ['nullable', 'string', 'max:255'],
-            'chat_offline' => ['nullable', 'string', 'max:255'],
-            'google_review_url' => ['nullable', 'url', 'max:500'],
-            'yelp_review_url' => ['nullable', 'url', 'max:500'],
-        ]);
+        $section = $this->section($request->input('section'));
+        $rules = match ($section) {
+            'office' => [
+                'office_phone' => ['nullable', 'string', 'max:40'],
+                'office_address' => ['nullable', 'string', 'max:255'],
+                'hours' => ['nullable', 'string', 'max:190'],
+                'chat_offline' => ['nullable', 'string', 'max:255'],
+            ],
+            'alerts' => [
+                'notify_emails' => ['nullable', 'string', 'max:255'],
+                'notify_phones' => ['nullable', 'string', 'max:255'],
+            ],
+            'reviews' => [
+                'google_review_url' => ['nullable', 'url', 'max:500'],
+                'yelp_review_url' => ['nullable', 'url', 'max:500'],
+            ],
+            default => [],
+        };
 
-        foreach ($data as $key => $value) {
+        if ($rules === []) {
+            return $this->mailRedirect();
+        }
+
+        foreach ($request->validate($rules) as $key => $value) {
             Setting::put($key, $value);
         }
 
-        return back()->with('success', 'Settings saved.');
+        return redirect()
+            ->route('admin.settings.edit', ['section' => $section])
+            ->with('success', 'Settings saved.');
     }
 
     public function sendDue(NurtureSender $sender): RedirectResponse
     {
         $result = $sender->run(100, false);
 
-        return back()->with('success', $this->runMessage($result, 'Due emails'));
+        return $this->mailRedirect()->with('success', $this->runMessage($result, 'Due emails'));
     }
 
     public function sendOverdue(NurtureSender $sender): RedirectResponse
     {
         $result = $sender->run(100, true);
 
-        return back()->with('success', $this->runMessage($result, 'Overdue emails'));
+        return $this->mailRedirect()->with('success', $this->runMessage($result, 'Overdue emails'));
     }
 
     public function retryFailed(NurtureSender $sender): RedirectResponse
@@ -75,7 +91,7 @@ class SettingController extends Controller
         $retried = $sender->retryFailed(100);
         $result = $sender->run(100, false);
 
-        return back()->with('success', $retried.' failed emails were queued again. '.$this->runMessage($result, 'Retry'));
+        return $this->mailRedirect()->with('success', $retried.' failed emails were queued again. '.$this->runMessage($result, 'Retry'));
     }
 
     public function testMail(Request $request): RedirectResponse
@@ -89,7 +105,7 @@ class SettingController extends Controller
             ->first();
 
         if (! $step) {
-            return back()->with('error', 'The residential prospect emails are not set up yet.');
+            return $this->mailRedirect()->with('error', 'The residential prospect emails are not set up yet.');
         }
 
         $lead = new Lead([
@@ -102,10 +118,20 @@ class SettingController extends Controller
         try {
             Mail::to($email)->send(new NurtureMail($step, $lead));
         } catch (\Throwable $e) {
-            return back()->with('error', 'The test email could not be sent. '.mb_substr($e->getMessage(), 0, 180));
+            return $this->mailRedirect()->with('error', 'The test email could not be sent. '.mb_substr($e->getMessage(), 0, 180));
         }
 
-        return back()->with('success', 'Test email sent to '.$email.'.');
+        return $this->mailRedirect()->with('success', 'Test email sent to '.$email.'.');
+    }
+
+    private function section(mixed $section): string
+    {
+        return in_array($section, ['mail', 'office', 'alerts', 'reviews'], true) ? $section : 'mail';
+    }
+
+    private function mailRedirect(): RedirectResponse
+    {
+        return redirect()->route('admin.settings.edit', ['section' => 'mail']);
     }
 
     /**

@@ -1,37 +1,52 @@
 @extends('layouts.admin')
 @section('title', 'Dashboard')
+@section('meta', 'Today at the Tomball office')
 @section('content')
 <div class="cards">
-    <div class="stat"><span>New leads</span><b>{{ $newLeads }}</b></div>
-    <div class="stat"><span>Open chats</span><b>{{ $openChats }}</b></div>
+    <a class="stat stat-link" href="{{ route('admin.leads.index', ['status' => 'new']) }}"><span>New leads</span><b>{{ $newLeads }}</b></a>
+    <a class="stat stat-link" href="{{ route('admin.chat.index') }}"><span>Open chats</span><b>{{ $openChats }}</b></a>
     <div class="stat"><span>Inspections today</span><b>{{ $inspections }}</b></div>
-    <div class="stat"><span>Mail today / queued / failed</span><b>{{ $mailHealth['sent'] }} / {{ $mailHealth['scheduled'] }} / {{ $mailHealth['failed'] }}</b></div>
-    <div class="stat"><span>Review Shield holds</span><b><a href="{{ route('admin.reviews.index', ['status' => 'held']) }}">{{ $heldReviews }}</a></b></div>
-    <div class="stat"><span>Open jobs</span><b><a href="{{ route('admin.jobs.index') }}">{{ $openJobs }}</a></b></div>
+    @if(auth()->user()->canManageSettings())
+        <a class="stat stat-link" href="{{ route('admin.settings.edit', ['section' => 'mail']) }}">
+            <span>Mail today</span>
+            <b>{{ $mailHealth['sent'] }}</b>
+            <small>{{ $mailHealth['scheduled'] }} queued · {{ $mailHealth['failed'] }} failed</small>
+        </a>
+    @else
+        <div class="stat">
+            <span>Mail today</span>
+            <b>{{ $mailHealth['sent'] }}</b>
+            <small>{{ $mailHealth['scheduled'] }} queued · {{ $mailHealth['failed'] }} failed</small>
+        </div>
+    @endif
+    <a class="stat stat-link" href="{{ route('admin.reviews.index', ['status' => 'held']) }}"><span>Review Shield holds</span><b>{{ $heldReviews }}</b></a>
+    <a class="stat stat-link" href="{{ route('admin.jobs.index') }}"><span>Open jobs</span><b>{{ $openJobs }}</b></a>
     <div class="stat"><span>Waiting on docs</span><b>{{ $waitingDocs }}</b></div>
     <div class="stat"><span>Emergency jobs</span><b>{{ $emergencyJobs }}</b></div>
 </div>
 <div class="grid job-split">
     <div class="panel">
-        <h3>Upcoming visits</h3>
+        <div class="panel-head">
+            <h3>Upcoming visits</h3>
+            <a href="{{ route('admin.schedule') }}">Open week</a>
+        </div>
         @forelse($upcomingAppointments as $appointment)
-            <p>
-                <a href="{{ route('admin.jobs.show', ['job' => $appointment->job, 'tab' => 'schedule']) }}"><strong>{{ $appointment->job->number }}</strong></a>
-                · {{ $appointment->label() }}
-                <br class="page-meta">{{ $appointment->starts_at->timezone(config('app.timezone'))->format('D M j, g:ia') }}
-                @if($appointment->assignee) · {{ $appointment->assignee->name }}@endif
-            </p>
+            <a class="dash-row" href="{{ route('admin.jobs.show', ['job' => $appointment->job, 'tab' => 'schedule']) }}">
+                <strong>{{ $appointment->job->number }}</strong>
+                <span>{{ $appointment->label() }}</span>
+                <small>{{ $appointment->starts_at->timezone(config('app.timezone'))->format('D M j, g:ia') }}@if($appointment->assignee) · {{ $appointment->assignee->name }}@endif</small>
+            </a>
         @empty
-            <p>Nothing on the calendar. <a href="{{ route('admin.schedule') }}">Open the week</a>.</p>
+            <p>Nothing on the calendar. <a href="{{ route('admin.schedule') }}">Open the week</a></p>
         @endforelse
     </div>
     <div class="panel">
         <h3>Open tasks</h3>
         @forelse($openTasks as $task)
-            <p>
-                <a href="{{ route('admin.jobs.show', ['job' => $task->job, 'tab' => 'tasks']) }}">{{ $task->title }}</a>
-                <span class="page-meta"> · {{ $task->job->number }}@if($task->due_on) · due {{ $task->due_on->format('M j') }}@endif</span>
-            </p>
+            <a class="dash-row" href="{{ route('admin.jobs.show', ['job' => $task->job, 'tab' => 'tasks']) }}">
+                <strong>{{ $task->title }}</strong>
+                <small>{{ $task->job->number }}@if($task->due_on) · due {{ $task->due_on->format('M j') }}@endif</small>
+            </a>
         @empty
             <p>No open job tasks.</p>
         @endforelse
@@ -40,18 +55,20 @@
 <div class="panel">
     <h3>Unpaid invoices</h3>
     @forelse($unpaidInvoices as $invoice)
-        <p>
-            <a href="{{ route('admin.jobs.show', ['job' => $invoice->job, 'tab' => 'invoices']) }}">{{ $invoice->number }}</a>
-            · ${{ number_format((float) $invoice->amount, 2) }}
-            · {{ $invoice->status }}
-            @if($invoice->due_on) · due {{ $invoice->due_on->format('M j') }}@endif
-        </p>
+        <a class="dash-row" href="{{ route('admin.jobs.show', ['job' => $invoice->job, 'tab' => 'invoices']) }}">
+            <strong>{{ $invoice->number }}</strong>
+            <span>${{ number_format((float) $invoice->amount, 2) }} · {{ $invoice->status }}</span>
+            @if($invoice->due_on)<small>Due {{ $invoice->due_on->format('M j') }}</small>@endif
+        </a>
     @empty
         <p>No open invoices.</p>
     @endforelse
 </div>
 <div class="panel">
-    <h3>Recent leads</h3>
+    <div class="panel-head">
+        <h3>Recent leads</h3>
+        <a href="{{ route('admin.leads.index') }}">All leads</a>
+    </div>
     <table>
         <tr><th>Name</th><th>Type</th><th>Source</th><th>Status</th><th></th></tr>
         @foreach($recentLeads as $lead)

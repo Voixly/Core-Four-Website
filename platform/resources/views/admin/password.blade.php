@@ -1,7 +1,7 @@
 @extends('layouts.admin')
 @section('title', 'Change password')
 @section('content')
-<div class="panel" style="max-width:480px">
+<div class="panel form-narrow">
     <h3>Your password</h3>
     <form method="post" action="{{ route('admin.password.update') }}">
         @csrf

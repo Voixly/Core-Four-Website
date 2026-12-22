@@ -1,22 +1,28 @@
 @extends('layouts.admin')
 @section('title', 'Guides')
+@section('meta', 'Downloadable PDFs for residential and commercial visitors')
 @section('content')
 <div class="panel">
-    <table>
-        <tr><th>Title</th><th>Audience</th><th>Downloads</th><th>Active</th></tr>
-        @foreach($guides as $guide)
-            <tr>
-                <td>{{ $guide->title }}</td>
-                <td>{{ $guide->audience }}</td>
-                <td>{{ $guide->downloads_count }}</td>
-                <td>
-                    <form method="post" action="{{ route('admin.guides.toggle', $guide) }}">@csrf<button class="btn" type="submit">{{ $guide->is_active ? 'On' : 'Off' }}</button></form>
-                </td>
-            </tr>
-        @endforeach
-    </table>
+    <h3>Published guides</h3>
+    @if($guides->isEmpty())
+        <p>No guides yet. Upload a PDF below.</p>
+    @else
+        <table>
+            <tr><th>Title</th><th>Audience</th><th>Downloads</th><th>Active</th></tr>
+            @foreach($guides as $guide)
+                <tr>
+                    <td>{{ $guide->title }}</td>
+                    <td>{{ $guide->audience }}</td>
+                    <td>{{ $guide->downloads_count }}</td>
+                    <td>
+                        <form method="post" action="{{ route('admin.guides.toggle', $guide) }}">@csrf<button class="btn" type="submit">{{ $guide->is_active ? 'On' : 'Off' }}</button></form>
+                    </td>
+                </tr>
+            @endforeach
+        </table>
+    @endif
 </div>
-<div class="panel">
+<div class="panel form-narrow">
     <h3>Upload a guide</h3>
     <form method="post" action="{{ route('admin.guides.store') }}" enctype="multipart/form-data">
         @csrf

@@ -1,5 +1,6 @@
 @extends('layouts.admin')
 @section('title', 'Leads')
+@section('meta', 'Website, chat, and hiring leads. Prospects stay on their own list until they respond.')
 @section('content')
 <form class="filters" method="get">
     <input name="q" value="{{ request('q') }}" placeholder="Search name, phone, city">
