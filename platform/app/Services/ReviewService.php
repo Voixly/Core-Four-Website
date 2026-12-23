@@ -11,6 +11,7 @@ use App\Models\Review;
 use App\Models\ReviewMailLog;
 use App\Models\Setting;
 use App\Models\User;
+use App\Support\ResendRateLimiter;
 use App\Support\ReviewMailSchema;
 use Database\Seeders\EmailSequenceSeeder;
 use Illuminate\Support\Facades\Mail;
@@ -123,6 +124,7 @@ class ReviewService
 
         $sent = 0;
         $failed = 0;
+        $queued = 0;
 
         foreach ($reviews as $review) {
             $result = $this->emailCustomer($review);
@@ -130,12 +132,15 @@ class ReviewService
                 $sent++;
             } elseif ($result === 'failed') {
                 $failed++;
+            } elseif ($result === 'scheduled') {
+                $queued++;
             }
         }
 
         return [
             'sent' => $sent,
             'failed' => $failed,
+            'queued' => $queued,
             'missing_email' => $missingEmail,
         ];
     }
@@ -172,7 +177,7 @@ class ReviewService
         $mail = new ReviewInviteMail($review, $first, $log);
 
         try {
-            Mail::to($review->email)->send($mail);
+            ResendRateLimiter::attempt(fn () => Mail::to($review->email)->send($mail));
             $log->update([
                 'subject' => $mail->subjectLine(),
                 'status' => 'sent',
@@ -184,15 +189,17 @@ class ReviewService
 
             return 'sent';
         } catch (\Throwable $e) {
+            $rateLimited = ResendRateLimiter::isRateLimited($e);
             $log->update([
                 'subject' => $mail->subjectLine(),
-                'status' => 'failed',
+                'status' => $rateLimited ? 'scheduled' : 'failed',
                 'error' => mb_substr($e->getMessage(), 0, 500),
-                'sent_at' => now(),
+                'scheduled_at' => $rateLimited ? now() : $log->scheduled_at,
+                'sent_at' => $rateLimited ? null : now(),
             ]);
-            $review->emailResult = 'failed';
+            $review->emailResult = $rateLimited ? 'scheduled' : 'failed';
 
-            return 'failed';
+            return $review->emailResult;
         }
     }
 
@@ -202,6 +209,18 @@ class ReviewService
     public function sendDue(): int
     {
         ReviewMailSchema::ensure();
+        ReviewMailLog::query()
+            ->where('status', 'failed')
+            ->where(function ($query) {
+                $query->where('error', 'like', '%Too many requests%')
+                    ->orWhere('error', 'like', '%10 requests per second%')
+                    ->orWhere('error', 'like', '%rate limit%');
+            })
+            ->update([
+                'status' => 'scheduled',
+                'error' => null,
+                'scheduled_at' => now(),
+            ]);
         $due = ReviewMailLog::query()
             ->with('review')
             ->where('status', 'scheduled')
@@ -221,7 +240,7 @@ class ReviewService
             $mail = new ReviewInviteMail($review, $step, $log);
 
             try {
-                Mail::to($review->email)->send($mail);
+                ResendRateLimiter::attempt(fn () => Mail::to($review->email)->send($mail));
                 $log->update([
                     'email' => $review->email,
                     'subject' => $mail->subjectLine(),
@@ -230,10 +249,12 @@ class ReviewService
                     'sent_at' => now(),
                 ]);
             } catch (\Throwable $e) {
+                $rateLimited = ResendRateLimiter::isRateLimited($e);
                 $log->update([
-                    'status' => 'failed',
+                    'status' => $rateLimited ? 'scheduled' : 'failed',
                     'error' => mb_substr($e->getMessage(), 0, 500),
-                    'sent_at' => now(),
+                    'scheduled_at' => $rateLimited ? now()->addSeconds(2) : $log->scheduled_at,
+                    'sent_at' => $rateLimited ? null : now(),
                 ]);
             }
         }

@@ -10,6 +10,7 @@ use App\Models\Setting;
 use App\Support\EmailClickSchema;
 use App\Support\EmailClickStats;
 use App\Support\MailRuntime;
+use App\Support\ResendRateLimiter;
 use App\Support\ResidentialEmailSchema;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Mail;
@@ -48,6 +49,7 @@ class NurtureSender
         try {
             MailRuntime::apply();
             ResidentialEmailSchema::ensure();
+            $this->requeueRateLimited();
 
             $query = EmailSend::query()
                 ->with(['step.sequence', 'lead'])
@@ -234,36 +236,42 @@ class NurtureSender
         }
 
         try {
-            $this->sendWithRateLimit($send);
+            ResendRateLimiter::attempt(function () use ($send) {
+                Mail::to($send->lead->email)->send(new NurtureMail($send->step, $send->lead, $send));
+            });
             $send->update(['status' => 'sent', 'sent_at' => now(), 'error' => null]);
 
             return 'sent';
         } catch (\Throwable $e) {
             $message = mb_substr($e->getMessage(), 0, 500);
-            $send->update(['status' => 'failed', 'error' => $message]);
             Setting::put('mail_send_last_error', $message);
+
+            if (ResendRateLimiter::isRateLimited($e)) {
+                $send->update(['status' => 'scheduled', 'error' => $message]);
+
+                return 'held';
+            }
+
+            $send->update(['status' => 'failed', 'error' => $message]);
 
             return 'failed';
         }
     }
 
-    private function sendWithRateLimit(EmailSend $send): void
+    private function requeueRateLimited(): void
     {
-        $attempt = 0;
-        while (true) {
-            try {
-                Mail::to($send->lead->email)->send(new NurtureMail($send->step, $send->lead, $send));
-                usleep(120000);
-
-                return;
-            } catch (\Throwable $e) {
-                $attempt++;
-                if ($attempt >= 3 || ! str_contains(strtolower($e->getMessage()), 'too many requests')) {
-                    throw $e;
-                }
-                usleep(1100000);
-            }
-        }
+        EmailSend::query()
+            ->where('status', 'failed')
+            ->where(function ($query) {
+                $query->where('error', 'like', '%Too many requests%')
+                    ->orWhere('error', 'like', '%10 requests per second%')
+                    ->orWhere('error', 'like', '%rate limit%');
+            })
+            ->update([
+                'status' => 'scheduled',
+                'error' => null,
+                'scheduled_at' => now(),
+            ]);
     }
 
     private function earlierStepWaiting(EmailSend $send): bool

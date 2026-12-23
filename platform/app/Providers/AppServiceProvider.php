@@ -9,10 +9,13 @@ use App\Support\EmailClickSchema;
 use App\Support\EmailReplySchema;
 use App\Support\JobNimbusSchema;
 use App\Support\MailRuntime;
+use App\Support\ResendRateLimiter;
 use App\Support\ResidentialEmailSchema;
 use App\Support\ReviewMailSchema;
+use Illuminate\Mail\Events\MessageSending;
 use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Facades\Blade;
+use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Facades\View;
@@ -36,6 +39,10 @@ class AppServiceProvider extends ServiceProvider
         } catch (\Throwable) {
             // Mail can still use the cached config if the environment is incomplete.
         }
+
+        Event::listen(MessageSending::class, function () {
+            ResendRateLimiter::wait();
+        });
 
         $this->app->terminating(function () {
             if ($this->app->runningInConsole()) {
