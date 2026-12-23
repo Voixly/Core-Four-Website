@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Conversation;
 use App\Models\EmailSend;
+use App\Support\EmailClickStats;
 use App\Models\Job;
 use App\Models\JobAppointment;
 use App\Models\JobDocumentRequest;
@@ -26,6 +27,7 @@ class DashboardController extends Controller
                 'scheduled' => EmailSend::query()->where('status', 'scheduled')->count(),
                 'sent' => EmailSend::query()->where('status', 'sent')->whereDate('sent_at', today())->count(),
                 'failed' => EmailSend::query()->where('status', 'failed')->count(),
+                'clicks' => EmailClickStats::forSends(EmailSend::query()),
             ],
             'recentLeads' => Lead::query()->exceptProspects()->latest()->limit(8)->get(),
             'heldReviews' => Review::query()->where('status', 'held')->count(),

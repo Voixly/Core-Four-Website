@@ -7,6 +7,8 @@ use App\Models\EmailSequence;
 use App\Models\Lead;
 use App\Models\Review;
 use App\Models\ReviewMailLog;
+use App\Support\EmailClickSchema;
+use App\Support\EmailClickStats;
 use App\Support\ReviewMailSchema;
 use Database\Seeders\EmailSequenceSeeder;
 use App\Models\User;
@@ -36,6 +38,8 @@ class ReviewController extends Controller
             ->withQueryString();
 
         ReviewMailSchema::ensure();
+        EmailClickSchema::ensure();
+        $reviewClicks = EmailClickStats::forReviewLogs(ReviewMailLog::query());
         try {
             (new EmailSequenceSeeder)->ensureReviewShield();
         } catch (\Throwable) {
@@ -52,6 +56,7 @@ class ReviewController extends Controller
             'googleClicks' => Review::query()->whereNotNull('google_clicked_at')->count(),
             'mailsSent' => ReviewMailLog::query()->where('status', 'sent')->count(),
             'mailsFailed' => ReviewMailLog::query()->where('status', 'failed')->count(),
+            'reviewClicks' => $reviewClicks,
             'mailLog' => ReviewMailLog::query()->with('review')->orderByRaw('coalesce(sent_at, scheduled_at, created_at) desc')->limit(15)->get(),
             'reviewSteps' => $reviewSteps,
             'pendingUnsent' => Review::query()
@@ -60,7 +65,7 @@ class ReviewController extends Controller
                 ->whereNotNull('email')
                 ->where('email', '!=', '')
                 ->whereDoesntHave('mailLogs', function ($query) {
-                    $query->whereIn('status', ['sent', 'scheduled']);
+                    $query->whereIn('status', ['sent', 'scheduled', 'sending']);
                 })
                 ->count(),
         ]);

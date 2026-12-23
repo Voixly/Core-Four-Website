@@ -51,6 +51,8 @@
             <div class="stat"><span>Sent today</span><b>{{ $mail['sent_today'] }}</b></div>
             <div class="stat"><span>Failed</span><b>{{ $mail['failed'] }}</b></div>
             <div class="stat"><span>Overdue held</span><b>{{ $mail['overdue'] }}</b></div>
+            <div class="stat"><span>Button clicks</span><b>{{ $mail['clicks']['clicked'] ?? 0 }}</b><small>{{ $mail['clicks']['clicks'] ?? 0 }} total taps</small></div>
+            <div class="stat"><span>Click rate</span><b>{{ $mail['clicks']['rate_label'] ?? '—' }}</b><small>{{ $mail['clicks']['clicked'] ?? 0 }} of {{ $mail['clicks']['sent'] ?? 0 }} sent emails</small></div>
         </div>
         <div class="mail-mini">
             <span>Queued later <b>{{ $mail['later'] }}</b></span>
@@ -83,7 +85,7 @@
             <p>No prospect emails have been queued yet.</p>
         @else
             <table>
-                <tr><th>Prospect</th><th>Email</th><th>Status</th><th>Scheduled</th><th>Sent</th></tr>
+                <tr><th>Prospect</th><th>Email</th><th>Status</th><th>Scheduled</th><th>Sent</th><th>Clicked</th></tr>
                 @foreach($mail['recent'] as $send)
                     <tr>
                         <td>
@@ -101,6 +103,14 @@
                         </td>
                         <td>{{ optional($send->scheduled_at)->timezone(config('app.timezone'))->format('M j, g:i a') }}</td>
                         <td>{{ $send->sent_at ? $send->sent_at->timezone(config('app.timezone'))->format('M j, g:i a') : '—' }}</td>
+                        <td>
+                            @if($send->clicked_at)
+                                {{ $send->clicked_at->timezone(config('app.timezone'))->format('M j, g:i a') }}
+                                @if(($send->click_count ?? 0) > 1)<br><span class="page-meta">{{ $send->click_count }} taps</span>@endif
+                            @else
+                                —
+                            @endif
+                        </td>
                     </tr>
                 @endforeach
             </table>

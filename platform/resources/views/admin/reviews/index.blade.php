@@ -10,6 +10,7 @@
     <a class="stat stat-link" href="{{ route('admin.reviews.index', ['status' => 'invited']) }}"><span>Invited 4–5★</span><b>{{ $invited }}</b></a>
     <a class="stat stat-link" href="{{ route('admin.reviews.index', ['status' => 'pending']) }}"><span>Waiting on rating</span><b>{{ $pending }}</b></a>
     <div class="stat"><span>Clicked Google</span><b>{{ $googleClicks }}</b></div>
+    <div class="stat"><span>Email button clicks</span><b>{{ $reviewClicks['clicked'] ?? 0 }}</b><small>{{ $reviewClicks['rate_label'] ?? '—' }} click rate</small></div>
 </div>
 
 <div class="panel">
@@ -113,7 +114,7 @@
         <p>No rating emails yet. Check “Email them the link” when you create an invite.</p>
     @else
         <table>
-            <tr><th>When</th><th>To</th><th>Subject</th><th>Result</th></tr>
+            <tr><th>When</th><th>To</th><th>Subject</th><th>Result</th><th>Clicked</th></tr>
             @foreach($mailLog as $entry)
                 <tr>
                     <td>{{ optional($entry->sent_at ?? $entry->scheduled_at)->timezone(config('app.timezone'))->format('M j, Y g:i A') }}</td>
@@ -126,6 +127,7 @@
                     </td>
                     <td>{{ $entry->subject }}</td>
                     <td>{{ $entry->resultLabel() }}</td>
+                    <td>{{ $entry->clicked_at ? $entry->clicked_at->timezone(config('app.timezone'))->format('M j, g:i a') : '—' }}</td>
                 </tr>
             @endforeach
         </table>

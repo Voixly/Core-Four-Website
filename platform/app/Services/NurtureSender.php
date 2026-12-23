@@ -7,6 +7,8 @@ use App\Models\EmailSend;
 use App\Models\EmailStep;
 use App\Models\Lead;
 use App\Models\Setting;
+use App\Support\EmailClickSchema;
+use App\Support\EmailClickStats;
 use App\Support\MailRuntime;
 use App\Support\ResidentialEmailSchema;
 use Illuminate\Support\Facades\Cache;
@@ -150,6 +152,7 @@ class NurtureSender
     public function snapshot(): array
     {
         MailRuntime::apply();
+        EmailClickSchema::ensure();
 
         $now = now();
         $fresh = $now->copy()->subDays(self::OVERDUE_DAYS);
@@ -183,6 +186,7 @@ class NurtureSender
             'sent_total' => EmailSend::query()->where('status', 'sent')->count(),
             'failed' => EmailSend::query()->where('status', 'failed')->count(),
             'skipped' => EmailSend::query()->where('status', 'skipped')->count(),
+            'clicks' => EmailClickStats::forSends(EmailSend::query()),
             'last_run_at' => Setting::get('mail_send_last_run'),
             'last_result' => is_array($decoded) ? $decoded : [],
             'last_error' => Setting::get('mail_send_last_error'),
@@ -248,7 +252,7 @@ class NurtureSender
         $attempt = 0;
         while (true) {
             try {
-                Mail::to($send->lead->email)->send(new NurtureMail($send->step, $send->lead));
+                Mail::to($send->lead->email)->send(new NurtureMail($send->step, $send->lead, $send));
                 usleep(120000);
 
                 return;

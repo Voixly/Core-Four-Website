@@ -31,6 +31,7 @@ class EnsureTrailingSlash
             && ! $request->is('chat*')
             && ! $request->is('leads')
             && ! $request->is('email/unsubscribe/*')
+            && ! $request->is('email/click/*')
             && ! $request->is('up')
             && ! str_contains($path, '.');
 

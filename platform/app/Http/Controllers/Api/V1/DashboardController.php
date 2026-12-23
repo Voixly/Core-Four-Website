@@ -13,6 +13,7 @@ use App\Models\Lead;
 use App\Models\Review;
 use App\Models\Setting;
 use App\Models\User;
+use App\Support\EmailClickStats;
 use Illuminate\Http\JsonResponse;
 
 class DashboardController extends ApiController
@@ -38,6 +39,7 @@ class DashboardController extends ApiController
                 'sent_today' => EmailSend::query()->where('status', 'sent')->whereDate('sent_at', today())->count(),
                 'sent_total' => EmailSend::query()->where('status', 'sent')->count(),
                 'failed' => EmailSend::query()->where('status', 'failed')->count(),
+                'clicks' => EmailClickStats::forSends(EmailSend::query()),
                 'last_run_at' => Setting::get('mail_send_last_run'),
             ],
             'recent_leads' => Lead::query()->exceptProspects()->latest()->limit(8)->get(),

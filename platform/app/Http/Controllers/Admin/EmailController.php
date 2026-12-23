@@ -5,11 +5,14 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Mail\NurtureMail;
 use App\Mail\ReviewInviteMail;
+use App\Models\EmailSend;
 use App\Models\EmailSequence;
 use App\Models\EmailStep;
 use App\Models\Lead;
 use App\Models\Review;
 use App\Models\ReviewMailLog;
+use App\Support\EmailClickSchema;
+use App\Support\EmailClickStats;
 use App\Support\ReviewMailSchema;
 use Database\Seeders\EmailSequenceSeeder;
 use Illuminate\Http\RedirectResponse;
@@ -36,25 +39,39 @@ class EmailController extends Controller
             // The page still lists whatever emails already exist.
         }
 
+        EmailClickSchema::ensure();
+        ReviewMailSchema::ensure();
+
         $sequences = EmailSequence::query()->with(['steps' => fn ($query) => $query->where('is_active', true)])->withCount(['steps' => fn ($query) => $query->where('is_active', true)])->get()->sortBy(function (EmailSequence $sequence) use ($required) {
             $place = array_search($sequence->name, $required, true);
 
             return $place === false ? 100 : $place;
         })->values();
 
-        return view('admin.email.index', compact('sequences'));
+        $clickStats = [];
+        foreach ($sequences as $sequence) {
+            $clickStats[$sequence->id] = $this->sequenceClicks($sequence);
+        }
+
+        return view('admin.email.index', compact('sequences', 'clickStats'));
     }
 
     public function show(EmailSequence $sequence): View
     {
+        EmailClickSchema::ensure();
         $sequence->load(['steps' => fn ($query) => $query->where('is_active', true)]);
         $reviewMailsSent = 0;
+        $clickStats = $this->sequenceClicks($sequence);
+        $stepClicks = [];
+        foreach ($sequence->steps as $step) {
+            $stepClicks[$step->id] = $this->stepClicks($sequence, $step);
+        }
         if (str_contains(strtolower($sequence->name), 'review')) {
             ReviewMailSchema::ensure();
             $reviewMailsSent = ReviewMailLog::query()->where('status', 'sent')->count();
         }
 
-        return view('admin.email.show', compact('sequence', 'reviewMailsSent'));
+        return view('admin.email.show', compact('sequence', 'reviewMailsSent', 'clickStats', 'stepClicks'));
     }
 
     public function edit(EmailStep $step): View
@@ -128,6 +145,37 @@ class EmailController extends Controller
     private function isReviewStep(EmailStep $step): bool
     {
         return str_contains(strtolower((string) $step->sequence?->name), 'review');
+    }
+
+    /**
+     * @return array{sent: int, clicked: int, clicks: int, rate: ?float, rate_label: string}
+     */
+    private function sequenceClicks(EmailSequence $sequence): array
+    {
+        if ($this->isReviewSequence($sequence)) {
+            return EmailClickStats::forReviewLogs(ReviewMailLog::query());
+        }
+
+        return EmailClickStats::forSends(
+            EmailSend::query()->whereHas('step', fn ($query) => $query->where('email_sequence_id', $sequence->id))
+        );
+    }
+
+    /**
+     * @return array{sent: int, clicked: int, clicks: int, rate: ?float, rate_label: string}
+     */
+    private function stepClicks(EmailSequence $sequence, EmailStep $step): array
+    {
+        if ($this->isReviewSequence($sequence)) {
+            return EmailClickStats::forReviewLogs(ReviewMailLog::query()->where('email_step_id', $step->id));
+        }
+
+        return EmailClickStats::forSends(EmailSend::query()->where('email_step_id', $step->id));
+    }
+
+    private function isReviewSequence(EmailSequence $sequence): bool
+    {
+        return str_contains(strtolower($sequence->name), 'review');
     }
 
     private function sampleReview(?string $name = null, ?string $email = null): Review

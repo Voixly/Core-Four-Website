@@ -115,7 +115,7 @@ class ReviewService
             ->whereNotNull('email')
             ->where('email', '!=', '')
             ->whereDoesntHave('mailLogs', function ($query) {
-                $query->whereIn('status', ['sent', 'scheduled']);
+                $query->whereIn('status', ['sent', 'scheduled', 'sending']);
             })
             ->orderBy('id')
             ->limit(200)
@@ -161,16 +161,22 @@ class ReviewService
         ReviewMailSchema::ensure();
         $steps = $this->reviewSteps();
         $first = $steps->first();
-        $mail = new ReviewInviteMail($review, $first);
+        $log = ReviewMailLog::query()->create([
+            'review_id' => $review->id,
+            'email_step_id' => $first?->id,
+            'email' => $review->email,
+            'subject' => $first?->subject,
+            'status' => 'sending',
+            'scheduled_at' => now(),
+        ]);
+        $mail = new ReviewInviteMail($review, $first, $log);
 
         try {
             Mail::to($review->email)->send($mail);
-            ReviewMailLog::query()->create([
-                'review_id' => $review->id,
-                'email_step_id' => $first?->id,
-                'email' => $review->email,
+            $log->update([
                 'subject' => $mail->subjectLine(),
                 'status' => 'sent',
+                'error' => null,
                 'sent_at' => now(),
             ]);
             $this->scheduleFollowUps($review, $steps->slice(1));
@@ -178,10 +184,7 @@ class ReviewService
 
             return 'sent';
         } catch (\Throwable $e) {
-            ReviewMailLog::query()->create([
-                'review_id' => $review->id,
-                'email_step_id' => $first?->id,
-                'email' => $review->email,
+            $log->update([
                 'subject' => $mail->subjectLine(),
                 'status' => 'failed',
                 'error' => mb_substr($e->getMessage(), 0, 500),
@@ -215,7 +218,7 @@ class ReviewService
                 continue;
             }
 
-            $mail = new ReviewInviteMail($review, $step);
+            $mail = new ReviewInviteMail($review, $step, $log);
 
             try {
                 Mail::to($review->email)->send($mail);

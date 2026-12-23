@@ -14,6 +14,10 @@
     @if($group->isNotEmpty())
         <h2>{{ $heading }}</h2>
         @if($heading === 'Review Shield')
+            @foreach($group as $sequence)
+                @php $stats = $clickStats[$sequence->id] ?? ['sent' => 0, 'clicked' => 0, 'rate_label' => '—']; @endphp
+                <p class="page-meta">{{ $stats['sent'] }} sent · {{ $stats['clicked'] }} button clicks · {{ $stats['rate_label'] }} click rate · <a href="{{ route('admin.email.show', $sequence) }}">Open the flow</a></p>
+            @endforeach
             <table>
                 <tr><th>Email</th><th>When</th><th></th></tr>
                 @foreach($group as $sequence)
@@ -31,14 +35,18 @@
             </table>
         @else
         <table>
-            <tr><th>Flow</th><th>Emails</th><th></th></tr>
+            <tr><th>Flow</th><th>Emails</th><th>Sent</th><th>Clicks</th><th>Click rate</th><th></th></tr>
             @foreach($group as $sequence)
+                @php $stats = $clickStats[$sequence->id] ?? ['sent' => 0, 'clicked' => 0, 'rate_label' => '—']; @endphp
                 <tr>
                     <td>
                         <a href="{{ route('admin.email.show', $sequence) }}"><strong>{{ $sequence->name }}</strong></a>
                         @if($sequence->description)<br><small>{{ $sequence->description }}</small>@endif
                     </td>
                     <td>{{ $sequence->steps_count }}</td>
+                    <td>{{ $stats['sent'] }}</td>
+                    <td>{{ $stats['clicked'] }}</td>
+                    <td>{{ $stats['rate_label'] }}</td>
                     <td><a class="btn" href="{{ route('admin.email.show', $sequence) }}">Open</a></td>
                 </tr>
             @endforeach

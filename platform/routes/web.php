@@ -19,6 +19,7 @@ use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\PasswordResetController;
 use App\Http\Controllers\Public\ChatWidgetController;
+use App\Http\Controllers\Public\EmailClickController;
 use App\Http\Controllers\Public\EmailUnsubscribeController;
 use App\Http\Controllers\Public\LeadFormController;
 use App\Http\Controllers\Public\PageController;
@@ -92,6 +93,10 @@ Route::get('/privacy-policy/', [PageController::class, 'privacy'])->name('privac
 Route::match(['get', 'post'], '/email/unsubscribe/{lead}', EmailUnsubscribeController::class)
     ->middleware('signed')
     ->name('email.unsubscribe');
+Route::get('/email/click/{kind}/{id}', EmailClickController::class)
+    ->middleware(['signed', 'throttle:60,1'])
+    ->where(['kind' => 'send|review', 'id' => '[0-9]+'])
+    ->name('email.click');
 Route::get('/terms/', [PageController::class, 'terms'])->name('terms');
 Route::get('/guides/', [PageController::class, 'guides'])->name('guides');
 Route::get('/guides/{slug}/', [PageController::class, 'guide'])->name('guides.show');

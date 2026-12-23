@@ -4,6 +4,8 @@ namespace App\Mail;
 
 use App\Models\EmailStep;
 use App\Models\Review;
+use App\Models\ReviewMailLog;
+use App\Support\EmailClickTracker;
 use App\Support\SiteSeo;
 use Illuminate\Bus\Queueable;
 use Illuminate\Mail\Mailable;
@@ -15,7 +17,7 @@ class ReviewInviteMail extends Mailable
 {
     use Queueable, SerializesModels;
 
-    public function __construct(public Review $review, public ?EmailStep $step = null)
+    public function __construct(public Review $review, public ?EmailStep $step = null, public ?ReviewMailLog $log = null)
     {
     }
 
@@ -39,7 +41,7 @@ class ReviewInviteMail extends Mailable
                 'title' => $subject,
                 'preheader' => 'A 10-second private rating for Core Four Roofing — not a public review yet.',
                 'bodyHtml' => $this->step ? $this->bodyHtml() : null,
-                'ctaUrl' => SiteSeo::url('/reviews/'.$this->review->token.'/'),
+                'ctaUrl' => EmailClickTracker::forReview($this->log, SiteSeo::url('/reviews/'.$this->review->token.'/')),
                 'ctaLabel' => 'Rate this job',
             ],
         );

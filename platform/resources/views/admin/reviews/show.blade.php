@@ -34,7 +34,7 @@
             <div class="panel">
                 <h3>Rating emails</h3>
                 @foreach($review->mailLogs as $entry)
-                    <p>{{ optional($entry->sent_at ?? $entry->scheduled_at)->timezone(config('app.timezone'))->format('M j, Y g:i A') }} · {{ $entry->subject }} · {{ $entry->resultLabel() }}</p>
+                    <p>{{ optional($entry->sent_at ?? $entry->scheduled_at)->timezone(config('app.timezone'))->format('M j, Y g:i A') }} · {{ $entry->subject }} · {{ $entry->resultLabel() }}@if($entry->clicked_at) · clicked {{ $entry->clicked_at->timezone(config('app.timezone'))->format('M j, g:i a') }}@endif</p>
                 @endforeach
             </div>
         @endif

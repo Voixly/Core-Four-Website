@@ -361,6 +361,7 @@ a.stat-link:hover {
   border-radius: 16px;
   padding: 1.15rem 1.2rem;
   margin-bottom: 1rem;
+  overflow-x: auto;
 }
 
 .panel h3 {
@@ -548,6 +549,7 @@ a.stat-link:hover {
   font-size: 1.2rem;
 }
 
+.email-flows { overflow-x: auto; }
 .email-flows table { margin-bottom: 0.4rem; }
 
 .email-step {

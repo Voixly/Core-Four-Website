@@ -5,6 +5,7 @@ namespace App\Providers;
 use App\Models\City;
 use App\Models\Setting;
 use App\Services\NurtureSender;
+use App\Support\EmailClickSchema;
 use App\Support\EmailReplySchema;
 use App\Support\JobNimbusSchema;
 use App\Support\MailRuntime;
@@ -80,6 +81,7 @@ class AppServiceProvider extends ServiceProvider
             JobNimbusSchema::ensure();
             ReviewMailSchema::ensure();
             ResidentialEmailSchema::ensure();
+            EmailClickSchema::ensure();
         } catch (\Throwable) {
             // The chat page can add the columns on the next request.
         }

@@ -2,8 +2,10 @@
 
 namespace App\Mail;
 
+use App\Models\EmailSend;
 use App\Models\EmailStep;
 use App\Models\Lead;
+use App\Support\EmailClickTracker;
 use App\Support\SiteSeo;
 use Illuminate\Bus\Queueable;
 use Illuminate\Mail\Mailable;
@@ -22,7 +24,7 @@ class NurtureMail extends Mailable
 
     public const RESIDENTIAL_OUTREACH = 'Residential prospect outreach';
 
-    public function __construct(public EmailStep $step, public Lead $lead)
+    public function __construct(public EmailStep $step, public Lead $lead, public ?EmailSend $send = null)
     {
     }
 
@@ -71,7 +73,7 @@ class NurtureMail extends Mailable
                     'bodyHtml' => $this->residentialBodyHtml(),
                     'bodyText' => trim($this->personalize($this->step->body)),
                     'ctaLabel' => $ctaLabel,
-                    'ctaUrl' => $ctaUrl,
+                    'ctaUrl' => EmailClickTracker::forSend($this->send, $ctaUrl),
                     'hideCta' => $ctaUrl === null,
                     'unsubscribeUrl' => $this->unsubscribeUrl() ?: SiteSeo::url('/privacy-policy/'),
                 ],
@@ -88,7 +90,7 @@ class NurtureMail extends Mailable
                 'preheader' => $this->preheader(),
                 'bodyHtml' => $this->bodyHtml(),
                 'ctaLabel' => $ctaLabel,
-                'ctaUrl' => $ctaUrl,
+                'ctaUrl' => EmailClickTracker::forSend($this->send, $ctaUrl),
             ],
         );
     }

@@ -10,13 +10,13 @@
         <a class="stat stat-link" href="{{ route('admin.settings.edit', ['section' => 'mail']) }}">
             <span>Mail today</span>
             <b>{{ $mailHealth['sent'] }}</b>
-            <small>{{ $mailHealth['scheduled'] }} queued · {{ $mailHealth['failed'] }} failed</small>
+            <small>{{ $mailHealth['scheduled'] }} queued · {{ $mailHealth['failed'] }} failed · {{ $mailHealth['clicks']['rate_label'] ?? '—' }} click rate</small>
         </a>
     @else
         <div class="stat">
             <span>Mail today</span>
             <b>{{ $mailHealth['sent'] }}</b>
-            <small>{{ $mailHealth['scheduled'] }} queued · {{ $mailHealth['failed'] }} failed</small>
+            <small>{{ $mailHealth['scheduled'] }} queued · {{ $mailHealth['failed'] }} failed · {{ $mailHealth['clicks']['rate_label'] ?? '—' }} click rate</small>
         </div>
     @endif
     <a class="stat stat-link" href="{{ route('admin.reviews.index', ['status' => 'held']) }}"><span>Review Shield holds</span><b>{{ $heldReviews }}</b></a>

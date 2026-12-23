@@ -77,13 +77,20 @@
             <div class="panel">
                 <h3>Campaign emails</h3>
                 <table>
-                    <tr><th>Email</th><th>Status</th><th>Scheduled</th><th>Sent</th></tr>
+                    <tr><th>Email</th><th>Status</th><th>Scheduled</th><th>Sent</th><th>Clicked</th></tr>
                     @foreach($lead->emailSends as $send)
                         <tr>
                             <td>{{ $send->step?->subject }}</td>
                             <td><span class="tag tag-{{ $send->status }}">{{ $send->status }}</span>@if($send->error)<br><span class="page-meta">{{ $send->error }}</span>@endif</td>
                             <td>{{ optional($send->scheduled_at)->timezone(config('app.timezone'))->format('M j, g:i a') }}</td>
                             <td>{{ $send->sent_at ? $send->sent_at->timezone(config('app.timezone'))->format('M j, g:i a') : '—' }}</td>
+                            <td>
+                                @if($send->clicked_at)
+                                    {{ $send->clicked_at->timezone(config('app.timezone'))->format('M j, g:i a') }}
+                                @else
+                                    —
+                                @endif
+                            </td>
                         </tr>
                     @endforeach
                 </table>
