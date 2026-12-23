@@ -6,7 +6,21 @@
 @endsection
 
 @section('content')
-<div class="perf ads-plan">
+@php
+    $sections = [
+        'campaigns' => 'Campaigns',
+        'why' => 'Why this',
+        'outcomes' => 'Budgets',
+        'mix' => 'Channels',
+        'geos' => 'Markets',
+        'build' => 'Build',
+        'landings' => 'Landings',
+        'launch' => '90 days',
+    ];
+    $section = array_key_exists((string) request('section'), $sections) ? request('section') : 'campaigns';
+    $sectionUrl = fn ($key) => route('admin.ads', ['section' => $key]);
+@endphp
+<div class="perf ads-plan is-paged">
     @include('admin.ads.partials.options')
     <div class="perf-hero">
         <p class="perf-kicker">Prepared {{ $ads['meta']['prepared'] }} · Residential only</p>
@@ -15,17 +29,12 @@
     </div>
 
     <nav class="perf-nav" aria-label="Ads plan sections">
-        <a href="#campaigns">Campaigns</a>
-        <a href="#why">Why this</a>
-        <a href="#outcomes">Budgets</a>
-        <a href="#mix">Channels</a>
-        <a href="#geos">Markets</a>
-        <a href="#build">Build</a>
-        <a href="#landings">Landings</a>
-        <a href="#launch">90 days</a>
+        @foreach($sections as $key => $label)
+            <a class="{{ $section === $key ? 'is-on' : '' }}" href="{{ $sectionUrl($key) }}">{{ $label }}</a>
+        @endforeach
     </nav>
 
-    <section class="perf-section" id="campaigns">
+    <section class="perf-section {{ $section === 'campaigns' ? 'is-on' : '' }}" id="campaigns">
         <p class="perf-kicker">The new focus</p>
         <h2>The four campaigns we actually run</h2>
         <p class="perf-lead">Each material is its own Search campaign so bids cannot leak. Metal funds volume. Tile is the Houston story. Stone-coated steel is the upgrade. Slate is the scarce, high-ticket pocket.</p>
@@ -55,7 +64,7 @@
         </div>
     </section>
 
-    <section class="perf-section" id="why">
+    <section class="perf-section {{ $section === 'why' ? 'is-on' : '' }}" id="why">
         <p class="perf-kicker">The recommendation</p>
         <h2>Buy the roofs other companies will not do well</h2>
         <p class="perf-lead">The old plan bought generic residential replacement. That auction is crowded with shingle shops and lead vendors. These four materials are what Core Four already photographs, posts, and installs — and they pay more per job.</p>
@@ -105,7 +114,7 @@
         </div>
     </section>
 
-    <section class="perf-section" id="outcomes">
+    <section class="perf-section {{ $section === 'outcomes' ? 'is-on' : '' }}" id="outcomes">
         <p class="perf-kicker">Modeled results</p>
         <h2>What $2k, $5k, and $10k actually buy now</h2>
         <p class="perf-lead">Conservative, month-3+ run rate. Specialty search has less volume than generic roofing, so clicks are capped on purpose. The plan still works because a closed job is modeled at $22k, not $14k.</p>
@@ -224,7 +233,7 @@
         </div>
     </section>
 
-    <section class="perf-section" id="mix">
+    <section class="perf-section {{ $section === 'mix' ? 'is-on' : '' }}" id="mix">
         <p class="perf-kicker">Channel mix</p>
         <h2>Search first. Social only after Metal and Tile are fed.</h2>
         <p class="perf-lead">Homeowners still search the material on the house when a tile cracks or a metal seam weeps. Facebook does not replace “tile roof repair The Woodlands.” It retargets the people who already looked.</p>
@@ -251,7 +260,7 @@
         </div>
     </section>
 
-    <section class="perf-section" id="geos">
+    <section class="perf-section {{ $section === 'geos' ? 'is-on' : '' }}" id="geos">
         <p class="perf-kicker">Where to spend</p>
         <h2>Suburb homeowners. Tile-heavy zips first.</h2>
         <p class="perf-lead">Presence targeting — people in or regularly in — not “interested in Houston.” Expand the ring only after north-ring Metal and Tile convert. Downtown and inside-the-Loop stay out.</p>
@@ -276,7 +285,7 @@
         </div>
     </section>
 
-    <section class="perf-section" id="build">
+    <section class="perf-section {{ $section === 'build' ? 'is-on' : '' }}" id="build">
         <p class="perf-kicker">Account build</p>
         <h2>How the account is structured</h2>
         <p class="perf-lead">One Google Ads account. Residential only. Brand protected. Four material campaigns with their own budgets. Phrase and exact until 50+ conversions exist on that material.</p>
@@ -315,7 +324,7 @@
         </div>
     </section>
 
-    <section class="perf-section" id="landings">
+    <section class="perf-section {{ $section === 'landings' ? 'is-on' : '' }}" id="landings">
         <p class="perf-kicker">Destinations</p>
         <h2>Paid clicks go to the material page — never home</h2>
         <p class="perf-lead">Metal and stone-coated steel already have pages. Tile and slate need their own before those campaigns scale. Form and click-to-call stay above the fold. “Free estimate” is fine for homeowners.</p>
@@ -348,7 +357,7 @@
         </div>
     </section>
 
-    <section class="perf-section" id="launch">
+    <section class="perf-section {{ $section === 'launch' ? 'is-on' : '' }}" id="launch">
         <p class="perf-kicker">First 90 days</p>
         <h2>How we turn it on</h2>
         <p class="perf-lead">Even if the long-term number is $10k, start with Metal + Tile in the north ring. Prove specialty CPL, then add SCS, Slate, west, and Meta. Opening four campaigns on day one is how $2k disappears.</p>
@@ -388,6 +397,7 @@
         </div>
     </section>
 
+    @include('admin.partials.section-pager', ['sections' => $sections, 'section' => $section, 'url' => $sectionUrl])
     <p class="perf-foot">Core Four Roofing · Confidential residential ads plan · Prepared {{ $ads['meta']['prepared'] }}<br>Modeled outcomes · not historical ROAS · Specialty materials · Houston suburb homeowners</p>
 </div>
 @endsection

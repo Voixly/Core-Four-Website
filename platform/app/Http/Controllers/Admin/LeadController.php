@@ -78,7 +78,10 @@ class LeadController extends Controller
         $pipelines = Pipeline::query()->where('is_active', true)->orderBy('sort')->get();
         $suggested = $jobs->suggestPipeline($lead);
 
-        return view('admin.leads.show', compact('lead', 'staff', 'pipelines', 'suggested'));
+        $sections = ['contact', 'job', 'emails', 'activity'];
+        $section = in_array(request('section'), $sections, true) ? request('section') : 'contact';
+
+        return view('admin.leads.show', compact('lead', 'staff', 'pipelines', 'suggested', 'section'));
     }
 
     public function update(Request $request, Lead $lead): RedirectResponse

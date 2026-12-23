@@ -19,7 +19,10 @@ class DashboardController extends Controller
 {
     public function __invoke(): View
     {
+        $section = in_array(request('section'), ['today', 'jobs', 'leads'], true) ? request('section') : 'today';
+
         return view('admin.dashboard', [
+            'section' => $section,
             'newLeads' => Lead::query()->exceptProspects()->where('status', 'new')->count(),
             'openChats' => Conversation::query()->where('status', 'open')->count(),
             'inspections' => Lead::query()->where('status', 'inspected')->whereDate('updated_at', today())->count(),

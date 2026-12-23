@@ -5,20 +5,31 @@
     <a class="btn btn-ghost" href="{{ url('/reviews/') }}" target="_blank" rel="noopener">Public review page</a>
 @endsection
 @section('content')
+@php
+    $tabs = [
+        'customers' => ['label' => 'Customers', 'href' => route('admin.reviews.index', array_filter(['section' => 'customers', 'q' => request('q'), 'status' => request('status')]))],
+        'invite' => ['label' => 'Invite', 'href' => route('admin.reviews.index', ['section' => 'invite'])],
+        'emails' => ['label' => 'Emails', 'href' => route('admin.reviews.index', ['section' => 'emails'])],
+    ];
+@endphp
 <div class="cards">
-    <a class="stat stat-link" href="{{ route('admin.reviews.index', ['status' => 'held']) }}"><span>Held 1–3★</span><b>{{ $held }}</b></a>
-    <a class="stat stat-link" href="{{ route('admin.reviews.index', ['status' => 'invited']) }}"><span>Invited 4–5★</span><b>{{ $invited }}</b></a>
-    <a class="stat stat-link" href="{{ route('admin.reviews.index', ['status' => 'pending']) }}"><span>Waiting on rating</span><b>{{ $pending }}</b></a>
+    <a class="stat stat-link" href="{{ route('admin.reviews.index', ['section' => 'customers', 'status' => 'held']) }}"><span>Held 1–3★</span><b>{{ $held }}</b></a>
+    <a class="stat stat-link" href="{{ route('admin.reviews.index', ['section' => 'customers', 'status' => 'invited']) }}"><span>Invited 4–5★</span><b>{{ $invited }}</b></a>
+    <a class="stat stat-link" href="{{ route('admin.reviews.index', ['section' => 'customers', 'status' => 'pending']) }}"><span>Waiting on rating</span><b>{{ $pending }}</b></a>
     <div class="stat"><span>Clicked Google</span><b>{{ $googleClicks }}</b></div>
     <div class="stat"><span>Email button clicks</span><b>{{ $reviewClicks['clicked'] ?? 0 }}</b><small>{{ $reviewClicks['rate_label'] ?? '—' }} click rate</small></div>
 </div>
 
+@include('admin.partials.page-tabs', ['label' => 'Review Shield sections', 'tabs' => $tabs, 'current' => $section])
+
+@if($section === 'customers')
 <div class="panel">
     <div class="panel-head">
         <h3>Customers</h3>
         <span class="page-meta">{{ $reviews->total() }} {{ $reviews->total() === 1 ? 'invite' : 'invites' }}</span>
     </div>
     <form class="filters" method="get">
+        <input type="hidden" name="section" value="customers">
         <input name="q" value="{{ request('q') }}" placeholder="Search name, city, job">
         <select name="status">
             <option value="">All statuses</option>
@@ -61,7 +72,9 @@
         {{ $reviews->links() }}
     @endif
 </div>
+@endif
 
+@if($section === 'invite')
 <div class="grid job-split">
     <div class="panel">
         <h3>Create an invite</h3>
@@ -104,7 +117,9 @@
         </div>
     </div>
 </div>
+@endif
 
+@if($section === 'emails')
 <div class="panel">
     <div class="panel-head">
         <h3>Recent rating emails</h3>
@@ -134,21 +149,34 @@
     @endif
 </div>
 
-<details class="panel fold-panel" id="review-emails">
-    <summary>Review email copy</summary>
+<div class="panel" id="review-emails">
+    <h3>Review email copy</h3>
     <p>Customers get these in order. The first goes when you send the link. The later ones follow on their own and stop if the customer rates.</p>
-    @forelse($reviewSteps as $step)
-        <article class="email-step" id="review-email-{{ $step->id }}">
-            <p class="email-step-meta">Email {{ $loop->iteration }} of {{ $reviewSteps->count() }} · Day {{ $step->delay_days }} · {{ $step->is_active ? 'active' : 'paused' }}</p>
-            <h4>{{ $step->subject }}</h4>
-            <div class="email-step-body">{{ $step->body }}</div>
-            <p>
-                <a class="btn" href="{{ route('admin.email.edit', $step) }}">Edit</a>
-                <a href="{{ route('admin.email.preview', $step) }}" target="_blank">Preview</a>
-            </p>
-        </article>
-    @empty
+    @if($reviewSteps->isEmpty())
         <p>The review emails are not set up yet.</p>
-    @endforelse
-</details>
+    @else
+        <div class="email-step-list">
+            @foreach($reviewSteps as $step)
+                <a class="{{ (int) $openStep === (int) $step->id ? 'is-on' : '' }}" href="{{ route('admin.reviews.index', ['section' => 'emails', 'step' => $step->id]) }}">
+                    <strong>{{ $step->subject }}</strong>
+                    <small>Email {{ $loop->iteration }} of {{ $reviewSteps->count() }} · Day {{ $step->delay_days }} · {{ $step->is_active ? 'active' : 'paused' }}</small>
+                </a>
+            @endforeach
+        </div>
+        @foreach($reviewSteps as $step)
+            @if((int) $openStep === (int) $step->id)
+                <article class="email-step" id="review-email-{{ $step->id }}">
+                    <p class="email-step-meta">Email {{ $loop->iteration }} of {{ $reviewSteps->count() }} · Day {{ $step->delay_days }} · {{ $step->is_active ? 'active' : 'paused' }}</p>
+                    <h4>{{ $step->subject }}</h4>
+                    <div class="email-step-body">{{ $step->body }}</div>
+                    <p>
+                        <a class="btn" href="{{ route('admin.email.edit', $step) }}">Edit</a>
+                        <a href="{{ route('admin.email.preview', $step) }}" target="_blank">Preview</a>
+                    </p>
+                </article>
+            @endif
+        @endforeach
+    @endif
+</div>
+@endif
 @endsection

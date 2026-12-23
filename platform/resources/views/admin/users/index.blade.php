@@ -2,6 +2,26 @@
 @section('title', 'Users')
 @section('meta', 'Admin, agency, owner, and staff logins')
 @section('content')
+@php
+    $tabs = [
+        'team' => ['label' => 'Team', 'href' => route('admin.users.index', ['section' => 'team'])],
+        'invite' => ['label' => 'Invite', 'href' => route('admin.users.index', ['section' => 'invite'])],
+    ];
+    if (auth()->user()->isAdmin() && $customers->isNotEmpty()) {
+        $tabs['customers'] = ['label' => 'Customers', 'href' => route('admin.users.index', ['section' => 'customers'])];
+    }
+    if (old('form') === 'create') {
+        $section = 'invite';
+    } elseif (is_string(old('form')) && str_starts_with(old('form'), 'user-')) {
+        $section = 'team';
+    }
+    if (! array_key_exists($section, $tabs)) {
+        $section = 'team';
+    }
+@endphp
+@include('admin.partials.page-tabs', ['label' => 'User sections', 'tabs' => $tabs, 'current' => $section])
+
+@if($section === 'invite')
 <div class="panel">
     <h3>Invite someone</h3>
     <p>They get an email with a link to set their own password. The link lasts 60 minutes, and you can send it again from their row.</p>
@@ -21,7 +41,9 @@
         <button class="btn" type="submit">Send invite</button>
     </form>
 </div>
+@endif
 
+@if($section === 'team')
 <div class="panel">
     <h3>People who can log in</h3>
     @forelse($users as $user)
@@ -88,8 +110,9 @@
         <p>No logins yet.</p>
     @endforelse
 </div>
+@endif
 
-@if(auth()->user()->isAdmin() && $customers->isNotEmpty())
+@if($section === 'customers' && auth()->user()->isAdmin() && $customers->isNotEmpty())
     <div class="panel">
         <h3>Customer portal</h3>
         @foreach($customers as $user)

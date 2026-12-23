@@ -47,6 +47,10 @@ class ReviewController extends Controller
         }
 
         $reviewSteps = EmailSequence::query()->where('name', 'Review Shield')->first()?->steps ?? collect();
+        $section = in_array($request->query('section'), ['customers', 'invite', 'emails'], true)
+            ? $request->query('section')
+            : 'customers';
+        $openStep = (int) $request->query('step', $reviewSteps->first()?->id);
 
         return view('admin.reviews.index', [
             'reviews' => $reviews,
@@ -59,6 +63,8 @@ class ReviewController extends Controller
             'reviewClicks' => $reviewClicks,
             'mailLog' => ReviewMailLog::query()->with('review')->orderByRaw('coalesce(sent_at, scheduled_at, created_at) desc')->limit(15)->get(),
             'reviewSteps' => $reviewSteps,
+            'section' => $section,
+            'openStep' => $openStep,
             'pendingUnsent' => Review::query()
                 ->where('status', 'pending')
                 ->whereNull('stars')
@@ -89,6 +95,9 @@ class ReviewController extends Controller
         }
         if ($result['failed'] > 0) {
             $parts[] = $result['failed'].' did not send.';
+        }
+        if (($result['queued'] ?? 0) > 0) {
+            $parts[] = $result['queued'].' will go out on the next mail run.';
         }
         if ($result['missing_email'] > 0) {
             $parts[] = $result['missing_email'].' '.($result['missing_email'] === 1 ? 'has' : 'have').' no email address.';
@@ -137,6 +146,7 @@ class ReviewController extends Controller
             'sent' => 'Review Shield link ready. The first note was sent. Three more follow unless they rate.',
             'rated' => 'They already rated this job, so no more emails went out.',
             'failed' => 'Review Shield link ready. The rating email did not send.',
+            'scheduled' => 'Review Shield link ready. The rating email will go out on the next mail run.',
             'skipped' => 'Review Shield link ready. Add an email address to send the rating note.',
             default => 'Review Shield link ready.',
         };

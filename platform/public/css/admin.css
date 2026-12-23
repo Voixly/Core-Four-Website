@@ -408,14 +408,17 @@ a.stat-link:hover {
 .form-grid label { margin-top: 0.45rem; }
 .form-grid .form-span { grid-column: 1 / -1; }
 
-.settings-tabs {
+.settings-tabs,
+.page-tabs {
   display: flex;
   flex-wrap: wrap;
   gap: 0.4rem;
   margin: 0 0 1rem;
 }
 
-.settings-tabs a {
+.settings-tabs a,
+.page-tabs a,
+.page-tabs button {
   text-decoration: none;
   color: var(--forest-green);
   background: var(--white);
@@ -424,12 +427,51 @@ a.stat-link:hover {
   padding: 0.5rem 0.95rem;
   font-size: 0.9rem;
   font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
 }
 
-.settings-tabs a.is-on {
+.settings-tabs a.is-on,
+.page-tabs a.is-on,
+.page-tabs button.is-on {
   background: var(--lime-green);
   border-color: var(--lime-green);
 }
+
+.form-pane[hidden] { display: none !important; }
+
+.email-step-list {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0 0 1rem;
+}
+
+.email-step-list a {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  background: var(--paper);
+  border: 1px solid var(--divider);
+  border-radius: 12px;
+  padding: 0.7rem 0.85rem;
+}
+
+.email-step-list a.is-on {
+  background: #eef6d8;
+  border-color: var(--lime-green);
+}
+
+.email-step-list strong { display: block; color: var(--forest-green); }
+.email-step-list small { color: var(--muted-green); }
+
+.section-pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.6rem;
+  margin: 1.1rem 0 0;
+}
+
+.section-pager .btn { min-width: 8rem; }
 
 .mail-status {
   display: grid;
@@ -932,6 +974,11 @@ input.lead-pick, input.lead-check-all { width: 1.15rem; height: 1.15rem; accent-
   border-radius: 999px;
 }
 .perf-nav a:hover { background: #e8efe3; color: var(--forest-green); }
+.perf-nav a.is-on {
+  background: var(--lime-green);
+  color: var(--forest-green);
+}
+.perf.is-paged .perf-section:not(.is-on) { display: none; }
 .perf-gains,
 .perf-compare,
 .perf-stories,
@@ -1135,7 +1182,9 @@ input.lead-pick, input.lead-check-all { width: 1.15rem; height: 1.15rem; accent-
   .form-grid, .mail-status { grid-template-columns: 1fr; }
   .panel-head { flex-direction: column; align-items: flex-start; }
   .panel-head a { white-space: normal; }
-  .settings-tabs a { flex: 1 1 calc(50% - 0.4rem); text-align: center; }
+  .settings-tabs a,
+  .page-tabs a,
+  .page-tabs button { flex: 1 1 calc(50% - 0.4rem); text-align: center; }
   .bottom-nav {
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -1624,6 +1673,14 @@ input.lead-pick, input.lead-check-all { width: 1.15rem; height: 1.15rem; accent-
     padding-bottom: 0.2rem;
   }
   .job-tabs a { flex: 0 0 auto; }
+  .page-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    max-width: 100%;
+    padding-bottom: 0.2rem;
+  }
+  .page-tabs a,
+  .page-tabs button { flex: 0 0 auto; }
   .ads-side-cards { display: block; }
   table.ads-side-table { display: none; }
   .job-inline { grid-template-columns: 1fr; }
@@ -1631,7 +1688,8 @@ input.lead-pick, input.lead-check-all { width: 1.15rem; height: 1.15rem; accent-
 }
 
 @media print {
-  .side, .bottom-nav, .perf-nav, .top-actions, .nav-toggle, .nav-close, .nav-backdrop { display: none !important; }
+  .side, .bottom-nav, .perf-nav, .page-tabs, .section-pager, .top-actions, .nav-toggle, .nav-close, .nav-backdrop { display: none !important; }
+  .perf.is-paged .perf-section { display: block !important; }
   .admin { display: block; }
   .main { padding: 0; }
   .perf-section, .panel, .perf-gain, .perf-stories article, .ads-campaign, .ads-tier { break-inside: avoid; }

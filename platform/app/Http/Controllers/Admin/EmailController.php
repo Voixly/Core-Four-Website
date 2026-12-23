@@ -71,7 +71,9 @@ class EmailController extends Controller
             $reviewMailsSent = ReviewMailLog::query()->where('status', 'sent')->count();
         }
 
-        return view('admin.email.show', compact('sequence', 'reviewMailsSent', 'clickStats', 'stepClicks'));
+        $openStep = (int) request('step', $sequence->steps->first()?->id);
+
+        return view('admin.email.show', compact('sequence', 'reviewMailsSent', 'clickStats', 'stepClicks', 'openStep'));
     }
 
     public function edit(EmailStep $step): View
@@ -95,10 +97,10 @@ class EmailController extends Controller
         $step->loadMissing('sequence');
 
         if (str_contains(strtolower((string) $step->sequence?->name), 'review')) {
-            return redirect()->to(route('admin.reviews.index').'#review-email-'.$step->id)->with('success', 'Email saved.');
+            return redirect()->route('admin.reviews.index', ['section' => 'emails', 'step' => $step->id])->with('success', 'Email saved.');
         }
 
-        return redirect()->to(route('admin.email.show', $step->email_sequence_id).'#step-'.$step->id)->with('success', 'Step saved.');
+        return redirect()->route('admin.email.show', ['sequence' => $step->email_sequence_id, 'step' => $step->id])->with('success', 'Step saved.');
     }
 
     public function preview(EmailStep $step)

@@ -6,7 +6,18 @@
 @endsection
 
 @section('content')
-<div class="perf ads-plan">
+@php
+    $sections = [
+        'budget' => 'Budget',
+        'setup' => 'Setup',
+        'ads' => 'Ads',
+        'places' => 'Places',
+        'launch' => '90 days',
+    ];
+    $section = array_key_exists((string) request('section'), $sections) ? request('section') : 'budget';
+    $sectionUrl = fn ($key) => route('admin.ads.chatgpt', ['section' => $key]);
+@endphp
+<div class="perf ads-plan is-paged">
     @include('admin.ads.partials.options')
     <div class="perf-hero">
         <p class="perf-kicker">Prepared {{ $ads['meta']['prepared'] }} · Residential only</p>
@@ -15,14 +26,12 @@
     </div>
 
     <nav class="perf-nav" aria-label="ChatGPT ads sections">
-        <a href="#budget">Budget</a>
-        <a href="#setup">Setup</a>
-        <a href="#ads">Ads</a>
-        <a href="#places">Places</a>
-        <a href="#launch">90 days</a>
+        @foreach($sections as $key => $label)
+            <a class="{{ $section === $key ? 'is-on' : '' }}" href="{{ $sectionUrl($key) }}">{{ $label }}</a>
+        @endforeach
     </nav>
 
-    <section class="perf-section" id="budget">
+    <section class="perf-section {{ $section === 'budget' ? 'is-on' : '' }}" id="budget">
         <p class="perf-kicker">The number</p>
         <h2>Just over the minimum, on purpose</h2>
         <p class="perf-lead">OpenAI’s minimum daily budget is $25. A $33 daily budget lands near $1,000 for the month. The platform can spend up to twice that on a single day, and it will not spend more than seven times the daily budget in a Sunday–Saturday week.</p>
@@ -41,7 +50,7 @@
         </div>
     </section>
 
-    <section class="perf-section" id="setup">
+    <section class="perf-section {{ $section === 'setup' ? 'is-on' : '' }}" id="setup">
         <p class="perf-kicker">How it is built</p>
         <h2>Conversions, not views</h2>
         <p class="perf-lead">The pixel is already on the public site. Lead created fires when an inspection request or a guide signup is saved, and the server sends the same event. Point this campaign at that event. The ad landings are the repair and installation forms, so a conversion is someone asking for a look at a house.</p>
@@ -71,7 +80,7 @@
         </div>
     </section>
 
-    <section class="perf-section" id="ads">
+    <section class="perf-section {{ $section === 'ads' ? 'is-on' : '' }}" id="ads">
         <p class="perf-kicker">The two ad groups</p>
         <h2>A leak, or a roof that is finished</h2>
         <p class="perf-lead">Both groups share the $33. Hints describe the situation. They are not keywords, and they do not keep the ad inside a city. Each ad says something the other one does not. Use a real house photo that matches the sentence.</p>
@@ -101,7 +110,7 @@
         </div>
     </section>
 
-    <section class="perf-section" id="places">
+    <section class="perf-section {{ $section === 'places' ? 'is-on' : '' }}" id="places">
         <p class="perf-kicker">Where it can show</p>
         <h2>Houston suburbs. Not the country.</h2>
         <p class="perf-lead">Search the location field and select these cities. Include the United States only as the country they sit in. A campaign left on the United States with no city spends the $1,000 nationwide. If Houston and these cities are not in the location search, do not launch.</p>
@@ -131,7 +140,7 @@
         </div>
     </section>
 
-    <section class="perf-section" id="launch">
+    <section class="perf-section {{ $section === 'launch' ? 'is-on' : '' }}" id="launch">
         <p class="perf-kicker">First 90 days</p>
         <h2>Spend it once. Then decide.</h2>
         <div class="ads-steps">
@@ -151,6 +160,7 @@
         </div>
     </section>
 
+    @include('admin.partials.section-pager', ['sections' => $sections, 'section' => $section, 'url' => $sectionUrl])
     <p class="perf-foot">Core Four Roofing · Confidential ChatGPT ads plan · Prepared {{ $ads['meta']['prepared'] }}<br>OpenAI’s published auction rules · not a lead forecast · Residential · Houston suburbs</p>
 </div>
 @endsection

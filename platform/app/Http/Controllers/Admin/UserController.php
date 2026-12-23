@@ -30,7 +30,11 @@ class UserController extends Controller
             ? User::query()->where('role', 'customer')->orderBy('name')->get()
             : collect();
 
-        return view('admin.users.index', compact('users', 'roles', 'customers'));
+        $section = in_array($request->query('section'), ['invite', 'team', 'customers'], true)
+            ? $request->query('section')
+            : 'team';
+
+        return view('admin.users.index', compact('users', 'roles', 'customers', 'section'));
     }
 
     public function store(Request $request): RedirectResponse

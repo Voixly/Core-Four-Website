@@ -14,7 +14,19 @@
         'costing' => 'Costing',
         'files' => 'Files',
     ];
+    $groups = [
+        'site' => ['label' => 'Site', 'tabs' => ['site', 'notes', 'crew']],
+        'field' => ['label' => 'Field', 'tabs' => ['schedule', 'tasks', 'photos', 'files']],
+        'money' => ['label' => 'Money', 'tabs' => ['quotes', 'changes', 'invoices', 'costing', 'warranties']],
+    ];
     $tab = array_key_exists($tab ?? '', $tabs) ? $tab : 'site';
+    $group = 'site';
+    foreach ($groups as $key => $info) {
+        if (in_array($tab, $info['tabs'], true)) {
+            $group = $key;
+            break;
+        }
+    }
     $money = fn ($n) => '$'.number_format((float) $n, 2);
 @endphp
 @section('title', $job->number)
@@ -40,9 +52,14 @@
     <div><span>Margin</span><b>{{ $job->margin() === null ? '—' : $money($job->margin()) }}</b></div>
 </div>
 
+<nav class="page-tabs" aria-label="Job groups">
+    @foreach($groups as $key => $info)
+        <a class="{{ $group === $key ? 'is-on' : '' }}" href="{{ route('admin.jobs.show', ['job' => $job, 'tab' => $info['tabs'][0]]) }}">{{ $info['label'] }}</a>
+    @endforeach
+</nav>
 <nav class="job-tabs">
-    @foreach($tabs as $key => $label)
-        <a class="{{ $tab === $key ? 'is-on' : '' }}" href="{{ route('admin.jobs.show', ['job' => $job, 'tab' => $key]) }}">{{ $label }}</a>
+    @foreach($groups[$group]['tabs'] as $key)
+        <a class="{{ $tab === $key ? 'is-on' : '' }}" href="{{ route('admin.jobs.show', ['job' => $job, 'tab' => $key]) }}">{{ $tabs[$key] }}</a>
     @endforeach
 </nav>
 
@@ -81,62 +98,73 @@
         <h3>Site and crew</h3>
         <form method="post" action="{{ route('admin.jobs.update', $job) }}">
             @csrf @method('PATCH')
-            <label>Assign
-                <select name="assigned_to">
-                    <option value="">Unassigned</option>
-                    @foreach($staff as $user)
-                        <option value="{{ $user->id }}" @selected($job->assigned_to===$user->id)>{{ $user->name }}</option>
-                    @endforeach
-                </select>
-            </label>
-            <label>Status
-                <select name="status">
-                    @foreach(\App\Models\Job::STATUSES as $status)
-                        <option value="{{ $status }}" @selected($job->status===$status)>{{ $status }}</option>
-                    @endforeach
-                </select>
-            </label>
-            <label>Payment
-                <select name="payment_path">
-                    @foreach(\App\Models\Job::PAYMENT_PATHS as $path)
-                        <option value="{{ $path }}" @selected($job->payment_path===$path)>{{ str_replace('_', ' ', $path) }}</option>
-                    @endforeach
-                </select>
-            </label>
-            <label>Urgency
-                <select name="urgency">
-                    <option value="standard" @selected($job->urgency==='standard')>Standard</option>
-                    <option value="emergency" @selected($job->urgency==='emergency')>Emergency</option>
-                </select>
-            </label>
-            <label>Roof
-                <select name="roof_type">
-                    <option value="">Unknown</option>
-                    @foreach(\App\Models\Job::ROOF_TYPES as $type)
-                        <option value="{{ $type }}" @selected($job->roof_type===$type)>{{ str_replace('_', ' ', $type) }}</option>
-                    @endforeach
-                </select>
-            </label>
-            <div class="job-inline">
-                <label>Squares <input name="squares" type="number" step="0.01" value="{{ $job->squares }}"></label>
-                <label>Stories <input name="stories" type="number" min="1" max="8" value="{{ $job->stories }}"></label>
-                <label>Pitch <input name="pitch" value="{{ $job->pitch }}" placeholder="6/12"></label>
+            <nav class="page-tabs" data-form-tabs aria-label="Site form sections">
+                <button class="is-on" type="button" data-pane="job">Job</button>
+                <button type="button" data-pane="roof">Roof</button>
+                <button type="button" data-pane="place">Place</button>
+            </nav>
+            <div class="form-pane" data-pane="job">
+                <label>Assign
+                    <select name="assigned_to">
+                        <option value="">Unassigned</option>
+                        @foreach($staff as $user)
+                            <option value="{{ $user->id }}" @selected($job->assigned_to===$user->id)>{{ $user->name }}</option>
+                        @endforeach
+                    </select>
+                </label>
+                <label>Status
+                    <select name="status">
+                        @foreach(\App\Models\Job::STATUSES as $status)
+                            <option value="{{ $status }}" @selected($job->status===$status)>{{ $status }}</option>
+                        @endforeach
+                    </select>
+                </label>
+                <label>Payment
+                    <select name="payment_path">
+                        @foreach(\App\Models\Job::PAYMENT_PATHS as $path)
+                            <option value="{{ $path }}" @selected($job->payment_path===$path)>{{ str_replace('_', ' ', $path) }}</option>
+                        @endforeach
+                    </select>
+                </label>
+                <label>Urgency
+                    <select name="urgency">
+                        <option value="standard" @selected($job->urgency==='standard')>Standard</option>
+                        <option value="emergency" @selected($job->urgency==='emergency')>Emergency</option>
+                    </select>
+                </label>
+                <label>Crew <input name="crew_name" value="{{ $job->crew_name }}"></label>
+                <label>Scheduled <input type="datetime-local" name="scheduled_at" value="{{ optional($job->scheduled_at)?->format('Y-m-d\TH:i') }}"></label>
+                <label>Customer summary
+                    <textarea name="customer_summary" rows="4">{{ $job->customer_summary }}</textarea>
+                </label>
             </div>
-            <label>Material system <input name="material_system" value="{{ $job->material_system }}"></label>
-            <label>Insurance carrier <input name="insurance_carrier" value="{{ $job->insurance_carrier }}"></label>
-            <label>Claim # <input name="claim_number" value="{{ $job->claim_number }}"></label>
-            <label>HOA <input name="hoa_name" value="{{ $job->hoa_name }}"></label>
-            <label>Crew <input name="crew_name" value="{{ $job->crew_name }}"></label>
-            <label>Address <input name="address" value="{{ $job->address }}"></label>
-            <label>City <input name="city" value="{{ $job->city }}"></label>
-            <label>ZIP <input name="zip" value="{{ $job->zip }}"></label>
-            <label>Scheduled <input type="datetime-local" name="scheduled_at" value="{{ optional($job->scheduled_at)?->format('Y-m-d\TH:i') }}"></label>
-            <label>Access notes
-                <textarea name="access_notes" rows="3">{{ $job->access_notes }}</textarea>
-            </label>
-            <label>Customer summary
-                <textarea name="customer_summary" rows="4">{{ $job->customer_summary }}</textarea>
-            </label>
+            <div class="form-pane" data-pane="roof" hidden>
+                <label>Roof
+                    <select name="roof_type">
+                        <option value="">Unknown</option>
+                        @foreach(\App\Models\Job::ROOF_TYPES as $type)
+                            <option value="{{ $type }}" @selected($job->roof_type===$type)>{{ str_replace('_', ' ', $type) }}</option>
+                        @endforeach
+                    </select>
+                </label>
+                <div class="job-inline">
+                    <label>Squares <input name="squares" type="number" step="0.01" value="{{ $job->squares }}"></label>
+                    <label>Stories <input name="stories" type="number" min="1" max="8" value="{{ $job->stories }}"></label>
+                    <label>Pitch <input name="pitch" value="{{ $job->pitch }}" placeholder="6/12"></label>
+                </div>
+                <label>Material system <input name="material_system" value="{{ $job->material_system }}"></label>
+                <label>Insurance carrier <input name="insurance_carrier" value="{{ $job->insurance_carrier }}"></label>
+                <label>Claim # <input name="claim_number" value="{{ $job->claim_number }}"></label>
+                <label>HOA <input name="hoa_name" value="{{ $job->hoa_name }}"></label>
+            </div>
+            <div class="form-pane" data-pane="place" hidden>
+                <label>Address <input name="address" value="{{ $job->address }}"></label>
+                <label>City <input name="city" value="{{ $job->city }}"></label>
+                <label>ZIP <input name="zip" value="{{ $job->zip }}"></label>
+                <label>Access notes
+                    <textarea name="access_notes" rows="3">{{ $job->access_notes }}</textarea>
+                </label>
+            </div>
             <button class="btn" type="submit">Save site</button>
         </form>
     </div>

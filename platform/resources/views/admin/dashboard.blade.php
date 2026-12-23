@@ -2,6 +2,13 @@
 @section('title', 'Dashboard')
 @section('meta', 'Today at the Tomball office')
 @section('content')
+@php
+    $tabs = [
+        'today' => ['label' => 'Today', 'href' => route('admin.dashboard', ['section' => 'today'])],
+        'jobs' => ['label' => 'Jobs', 'href' => route('admin.dashboard', ['section' => 'jobs'])],
+        'leads' => ['label' => 'Leads', 'href' => route('admin.dashboard', ['section' => 'leads'])],
+    ];
+@endphp
 <div class="cards">
     <a class="stat stat-link" href="{{ route('admin.leads.index', ['status' => 'new']) }}"><span>New leads</span><b>{{ $newLeads }}</b></a>
     <a class="stat stat-link" href="{{ route('admin.chat.index') }}"><span>Open chats</span><b>{{ $openChats }}</b></a>
@@ -24,6 +31,9 @@
     <div class="stat"><span>Waiting on docs</span><b>{{ $waitingDocs }}</b></div>
     <div class="stat"><span>Emergency jobs</span><b>{{ $emergencyJobs }}</b></div>
 </div>
+@include('admin.partials.page-tabs', ['label' => 'Dashboard sections', 'tabs' => $tabs, 'current' => $section])
+
+@if($section === 'today')
 <div class="grid job-split">
     <div class="panel">
         <div class="panel-head">
@@ -52,6 +62,9 @@
         @endforelse
     </div>
 </div>
+@endif
+
+@if($section === 'jobs')
 <div class="panel">
     <h3>Unpaid invoices</h3>
     @forelse($unpaidInvoices as $invoice)
@@ -64,6 +77,9 @@
         <p>No open invoices.</p>
     @endforelse
 </div>
+@endif
+
+@if($section === 'leads')
 <div class="panel">
     <div class="panel-head">
         <h3>Recent leads</h3>
@@ -82,4 +98,5 @@
         @endforeach
     </table>
 </div>
+@endif
 @endsection

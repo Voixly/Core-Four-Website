@@ -6,7 +6,23 @@
 @endsection
 
 @section('content')
-<div class="perf">
+@php
+    $sections = [
+        'gains' => 'Gains',
+        'gbp' => 'GBP',
+        'website' => 'Website',
+        'facebook' => 'Social',
+        'search' => 'Search',
+        'keywords' => 'Keywords',
+        'press' => 'Press',
+        'outlook' => 'Outlook',
+        'landings' => 'Landings',
+        'listings' => 'Listings',
+    ];
+    $section = array_key_exists((string) request('section'), $sections) ? request('section') : 'gains';
+    $sectionUrl = fn ($key) => route('admin.reports.show', ['slug' => 'performance', 'section' => $key]);
+@endphp
+<div class="perf is-paged">
     <div class="perf-hero">
         <p class="perf-kicker">Prepared {{ $perf['meta']['prepared'] }} · Tomball HQ</p>
         <h2>Latest window digital growth</h2>
@@ -14,21 +30,14 @@
     </div>
 
     <nav class="perf-nav" aria-label="Report sections">
-        <a href="#gains">Gains</a>
-        <a href="#gbp">GBP</a>
-        <a href="#website">Website</a>
-        <a href="#facebook">Social</a>
-        <a href="#search">Search</a>
-        <a href="#keywords">Keywords</a>
-        <a href="#press">Press</a>
-        <a href="#outlook">Outlook</a>
-        <a href="#landings">Landings</a>
-        <a href="#listings">Listings</a>
+        @foreach($sections as $key => $label)
+            <a class="{{ $section === $key ? 'is-on' : '' }}" href="{{ $sectionUrl($key) }}">{{ $label }}</a>
+        @endforeach
         <a href="{{ route('admin.ads') }}">Ads</a>
         <a href="{{ route('admin.reviews.index') }}">Reviews</a>
     </nav>
 
-    <section class="perf-section" id="gains">
+    <section class="perf-section {{ $section === 'gains' ? 'is-on' : '' }}" id="gains">
         <p class="perf-kicker">Executive summary</p>
         <h2>What we’ve gained this year</h2>
         <p class="perf-lead">Since analytics and local optimization went live mid-May, Core Four Roofing built a measurable digital footprint — across Maps, Search, the website, and Facebook brand discovery.</p>
@@ -78,7 +87,7 @@
         </div>
     </section>
 
-    <section class="perf-section" id="gbp">
+    <section class="perf-section {{ $section === 'gbp' ? 'is-on' : '' }}" id="gbp">
         <p class="perf-kicker">Google Business Profile</p>
         <h2>More people saw it. Fewer of them acted.</h2>
         <p class="perf-lead">From Nov 14 to Dec 17 the Tomball profile was viewed <strong>311 times, up 8%</strong> from the same dates last year. <strong>64 people interacted, down 18%</strong> from last year — about 1 in 5 viewers. Search views were <strong>170, down 7%</strong> from 182. Maps views were <strong>141, up 34%</strong> from 105. This insights screen shows views and total interactions. It does not show the split of calls, directions, and website clicks.</p>
@@ -143,7 +152,7 @@
         </div>
     </section>
 
-    <section class="perf-section" id="website">
+    <section class="perf-section {{ $section === 'website' ? 'is-on' : '' }}" id="website">
         <p class="perf-kicker">Website · Google Analytics 4</p>
         <h2>Still a spike, mostly from t.co</h2>
         <p class="perf-lead">From Nov 15 to Dec 18, Analytics recorded <strong>58,129 active users</strong>, <strong>67,333 new users</strong>, and <strong>58,911 sessions</strong>. <strong>57,536 sessions — about 98% — came from t.co</strong>, the Twitter link shortener. Average engagement was <strong>2.2 seconds</strong>. Direct sessions were <strong>1,049</strong>, up from 717. Google organic was <strong>100</strong>, up from 88. Paid Facebook sent 296 sessions.</p>
@@ -195,7 +204,7 @@
         </div>
     </section>
 
-    <section class="perf-section" id="facebook">
+    <section class="perf-section {{ $section === 'facebook' ? 'is-on' : '' }}" id="facebook">
         <p class="perf-kicker">Facebook &amp; Instagram · Meta</p>
         <h2>Sixteen posts, two jobs out in front</h2>
         <p class="perf-lead">From Nov 15 to Dec 18, Core Four published <strong>16 Facebook posts</strong> with <strong>3,102 views</strong>, <strong>1,604 viewers</strong>, and <strong>132 clicks</strong>. In this same export, the Oct 19 – Nov 14 posts now show 1,382 views, 733 viewers, and 29 clicks. Those earlier posts were first reported at 1,122 views; lifetime counts kept growing after that report. The Dec 17 Central Texas mid-rise post and the Dec 14 storm post did the heavy lifting. The last post in the export is Dec 17.</p>
@@ -292,7 +301,7 @@
         </div>
     </section>
 
-    <section class="perf-section" id="search">
+    <section class="perf-section {{ $section === 'search' ? 'is-on' : '' }}" id="search">
         <p class="perf-kicker">Google Search Console</p>
         <h2>Impressions up. Clicks slipped. The homepage still takes the click.</h2>
         <p class="perf-lead">Final Search Console data runs Nov 15 – Dec 18. It shows <strong>47 clicks, down 24%</strong> from 62, and <strong>10,437 impressions, up 15%</strong> from 9,097. That is about <strong>307 impressions a day</strong> and <strong>1.4 clicks a day</strong>. Average position improved from 33.7 to 32.3. <em>core four roofing</em> accounted for <strong>17</strong> of the clicks, down from 34.</p>
@@ -373,7 +382,7 @@
         </div>
     </section>
 
-    <section class="perf-section" id="keywords">
+    <section class="perf-section {{ $section === 'keywords' ? 'is-on' : '' }}" id="keywords">
         <p class="perf-kicker">Queries &amp; pages</p>
         <h2>The brand query, then the homepage</h2>
         <p class="perf-lead">Search Console attached 19 of the 47 clicks to a query. <em>core four roofing</em> led with 17. The other two named queries were <em>roofing in austin tx</em> and <em>tile roof repairs</em>, one click each. The homepage addresses took 39 clicks. Tomball, the sagging-ridge post, About, the golf-ball hail post, tile roofs, service areas, and the flat-roof lifespan post also recorded a click.</p>
@@ -409,7 +418,7 @@
         </div>
     </section>
 
-    <section class="perf-section" id="press">
+    <section class="perf-section {{ $section === 'press' ? 'is-on' : '' }}" id="press">
         <p class="perf-kicker">Press</p>
         <h2>Eight articles name Core Four</h2>
         <p class="perf-lead">A new Texas Gazette partner article ran Dec 4. Two Gazette pieces from Oct 19 were updated Nov 25 and Nov 26. Five Dock Line Magazine stories from Oct 2 to Oct 13 still name Core Four. Each link opens the story.</p>
@@ -428,7 +437,7 @@
         </div>
     </section>
 
-    <section class="perf-section" id="outlook">
+    <section class="perf-section {{ $section === 'outlook' ? 'is-on' : '' }}" id="outlook">
         <p class="perf-kicker">Forward look</p>
         <h2>Keep the momentum</h2>
         <p class="perf-lead">The foundation is in place. The gains below are the clearest proof points to carry into the next stretch — and the opportunities that will multiply them.</p>
@@ -452,7 +461,7 @@
         </div>
     </section>
 
-    <section class="perf-section" id="landings">
+    <section class="perf-section {{ $section === 'landings' ? 'is-on' : '' }}" id="landings">
         <p class="perf-kicker">Local SEO expansion</p>
         <h2>Growing residential &amp; commercial landing pages</h2>
         <p class="perf-lead">We’ve published <strong>{{ $perf['landings']['residential']['count'] + $perf['landings']['commercial']['count'] }} city landing pages</strong> — {{ $perf['landings']['residential']['count'] }} residential in Houston metro and {{ $perf['landings']['commercial']['count'] }} commercial across Houston, Austin, and Dallas–Fort Worth — so Core Four Roofing can rank for local “roofing near me” demand in every priority market.</p>
@@ -485,7 +494,7 @@
         </div>
     </section>
 
-    <section class="perf-section" id="listings">
+    <section class="perf-section {{ $section === 'listings' ? 'is-on' : '' }}" id="listings">
         <p class="perf-kicker">Citation footprint</p>
         <h2>Business listings are live across the web</h2>
         <p class="perf-lead">The Tomball HQ listing — 22955 Texas 249 Ste 26, (281) 541-0027 — is <strong>connected on {{ $perf['listings']['count'] }} directories</strong>, including Google, Apple, Bing, Yelp, Nextdoor, MapQuest, and BBB. That’s NAP consistency at scale so customers find the same name, address, and phone wherever they search.</p>
@@ -526,6 +535,7 @@
         </div>
     </section>
 
+    @include('admin.partials.section-pager', ['sections' => $sections, 'section' => $section, 'url' => $sectionUrl])
     <p class="perf-foot">Core Four Roofing · Confidential client performance report · Prepared {{ $perf['meta']['prepared'] }}<br>Sources: Google Analytics 4 · Google Search Console · Google Business Profile · Meta · Directory listings (Yext)</p>
 </div>
 @endsection
@@ -543,6 +553,14 @@ const muted = '#45664f';
 Chart.defaults.font.family = 'Poppins, sans-serif';
 Chart.defaults.color = muted;
 Chart.defaults.borderColor = 'rgba(219,215,207,0.9)';
+
+function chartCanvas(id) {
+  const el = document.getElementById(id);
+  if (!el) return null;
+  const section = el.closest('.perf-section');
+  if (section && !section.classList.contains('is-on')) return null;
+  return el;
+}
 
 function lineOpts(yTitle, reverse = false) {
   return {
@@ -565,7 +583,7 @@ function lineOpts(yTitle, reverse = false) {
   };
 }
 
-new Chart(document.getElementById('gbpChart'), {
+if (chartCanvas('gbpChart')) new Chart(chartCanvas('gbpChart'), {
   type: 'bar',
   data: {
     labels: data.gbp.actions.labels,
@@ -583,13 +601,13 @@ new Chart(document.getElementById('gbpChart'), {
   }
 });
 
-new Chart(document.getElementById('gbpViewsMixChart'), {
+if (chartCanvas('gbpViewsMixChart')) new Chart(chartCanvas('gbpViewsMixChart'), {
   type: 'doughnut',
   data: { labels: data.gbp.views.labels, datasets: [{ data: data.gbp.views.data, backgroundColor: [brand, brandMid, lime, '#45664f'], borderWidth: 0 }] },
   options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, usePointStyle: true, font: { size: 11 } } } }, cutout: '58%' }
 });
 
-new Chart(document.getElementById('gaChart'), {
+if (chartCanvas('gaChart')) new Chart(chartCanvas('gaChart'), {
   type: 'line',
   data: {
     labels: data.ga.labels,
@@ -607,7 +625,7 @@ new Chart(document.getElementById('gaChart'), {
   }
 });
 
-new Chart(document.getElementById('gaSourceChart'), {
+if (chartCanvas('gaSourceChart')) new Chart(chartCanvas('gaSourceChart'), {
   type: 'doughnut',
   data: { labels: data.sources.labels, datasets: [{ data: data.sources.data, backgroundColor: [brand, brandMid, lime, '#45664f', '#8aa890', '#dbd7cf'], borderWidth: 0 }] },
   options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, usePointStyle: true, font: { size: 11 } } } }, cutout: '58%' }
@@ -622,11 +640,13 @@ const gscMeta = {
 };
 
 function renderGsc(mode = 'position') {
+  const canvas = chartCanvas('gscChart');
+  if (!canvas) return;
   const m = gscMeta[mode];
   document.getElementById('gscTitle').textContent = m.title;
   document.getElementById('gscSub').textContent = m.sub;
   if (gscChart) gscChart.destroy();
-  gscChart = new Chart(document.getElementById('gscChart'), {
+  gscChart = new Chart(canvas, {
     type: 'line',
     data: {
       labels: data.gsc.map((d) => d.week),
@@ -635,16 +655,18 @@ function renderGsc(mode = 'position') {
     options: lineOpts(m.y, m.reverse)
   });
 }
-renderGsc('position');
-document.querySelectorAll('[data-gsc]').forEach((btn) => {
-  btn.addEventListener('click', () => {
-    document.querySelectorAll('[data-gsc]').forEach((b) => b.classList.remove('active'));
-    btn.classList.add('active');
-    renderGsc(btn.dataset.gsc);
+if (chartCanvas('gscChart')) {
+  renderGsc('position');
+  document.querySelectorAll('[data-gsc]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-gsc]').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderGsc(btn.dataset.gsc);
+    });
   });
-});
+}
 
-new Chart(document.getElementById('genaiChart'), {
+if (chartCanvas('genaiChart')) new Chart(chartCanvas('genaiChart'), {
   type: 'line',
   data: {
     labels: data.genai.map((d) => d.d),
@@ -653,13 +675,13 @@ new Chart(document.getElementById('genaiChart'), {
   options: lineOpts('Impressions')
 });
 
-new Chart(document.getElementById('deviceChart'), {
+if (chartCanvas('deviceChart')) new Chart(chartCanvas('deviceChart'), {
   type: 'doughnut',
   data: { labels: data.countries.labels, datasets: [{ data: data.countries.data, backgroundColor: [brand, brandMid, lime, '#45664f', '#8aa890', '#dbd7cf', '#7aa36a', '#c5d5b8'], borderWidth: 0 }] },
   options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, usePointStyle: true } } }, cutout: '62%' }
 });
 
-new Chart(document.getElementById('fbViewsChart'), {
+if (chartCanvas('fbViewsChart')) new Chart(chartCanvas('fbViewsChart'), {
   type: 'line',
   data: {
     labels: data.facebook.map((d) => d.d),
@@ -668,7 +690,7 @@ new Chart(document.getElementById('fbViewsChart'), {
   options: lineOpts('Post views')
 });
 
-new Chart(document.getElementById('igReachChart'), {
+if (chartCanvas('igReachChart')) new Chart(chartCanvas('igReachChart'), {
   type: 'bar',
   data: { labels: data.instagram.labels, datasets: [{ label: 'IG post views', data: data.instagram.data, backgroundColor: brandMid, borderRadius: 2 }] },
   options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { grid: { display: false }, ticks: { maxRotation: 45, autoSkip: true } }, y: { title: { display: true, text: 'Views', color: muted, font: { size: 11, weight: '600' } }, grid: { color: 'rgba(219,215,207,0.7)' } } } }

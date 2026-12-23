@@ -132,6 +132,24 @@ document.querySelectorAll('table').forEach(function (table) {
         link.addEventListener('click', function () { setOpen(false); });
     });
 })();
+document.querySelectorAll('[data-form-tabs]').forEach(function (nav) {
+    var root = nav.parentElement;
+    var buttons = Array.from(nav.querySelectorAll('[data-pane]'));
+    var panes = Array.from(root.querySelectorAll('.form-pane'));
+    var show = function (name) {
+        buttons.forEach(function (button) {
+            button.classList.toggle('is-on', button.getAttribute('data-pane') === name);
+        });
+        panes.forEach(function (pane) {
+            pane.hidden = pane.getAttribute('data-pane') !== name;
+        });
+    };
+    buttons.forEach(function (button) {
+        button.addEventListener('click', function () { show(button.getAttribute('data-pane')); });
+    });
+    var start = buttons.find(function (button) { return button.classList.contains('is-on'); }) || buttons[0];
+    if (start) show(start.getAttribute('data-pane'));
+});
 </script>
 </body>
 </html>
